@@ -820,9 +820,22 @@ _PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 async def serve_logo():
     """Serve the SarkariAI project logo SVG."""
     logo_path = os.path.join(_PROJECT_ROOT, "logo.svg")
+    if not os.path.exists(logo_path):
+        logo_path = os.path.join(_PROJECT_ROOT, "frontend", "logo.svg")
     if os.path.exists(logo_path):
         return FileResponse(logo_path, media_type="image/svg+xml")
     raise HTTPException(status_code=404, detail="Logo not found")
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+async def serve_favicon():
+    """Serve the SarkariAI tab favicon."""
+    logo_path = os.path.join(_PROJECT_ROOT, "logo.svg")
+    if not os.path.exists(logo_path):
+        logo_path = os.path.join(_PROJECT_ROOT, "frontend", "logo.svg")
+    if os.path.exists(logo_path):
+        return FileResponse(logo_path, media_type="image/svg+xml")
+    raise HTTPException(status_code=404, detail="Favicon not found")
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
