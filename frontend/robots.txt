@@ -1,0 +1,7 @@
+# robots.txt for SarkariAI
+User-agent: *
+Allow: /
+Disallow: /api/admin/
+Disallow: /api/auth/reset-password
+
+Sitemap: https://sarkari-akpd.onrender.com/sitemap.xml

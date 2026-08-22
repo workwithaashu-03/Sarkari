@@ -838,6 +838,24 @@ async def serve_favicon():
     raise HTTPException(status_code=404, detail="Favicon not found")
 
 
+@app.get("/sitemap.xml", include_in_schema=False)
+async def serve_sitemap():
+    """Serve the SEO sitemap for Google Search Console."""
+    sitemap_path = os.path.join(_PROJECT_ROOT, "frontend", "sitemap.xml")
+    if os.path.exists(sitemap_path):
+        return FileResponse(sitemap_path, media_type="application/xml")
+    raise HTTPException(status_code=404, detail="Sitemap not found")
+
+
+@app.get("/robots.txt", include_in_schema=False)
+async def serve_robots():
+    """Serve robots.txt for search engine crawlers."""
+    robots_path = os.path.join(_PROJECT_ROOT, "frontend", "robots.txt")
+    if os.path.exists(robots_path):
+        return FileResponse(robots_path, media_type="text/plain")
+    raise HTTPException(status_code=404, detail="robots.txt not found")
+
+
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 #  STATIC FRONTEND & ASSET MOUNT
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
