@@ -1,0 +1,83 @@
+{
+  "exam_id": "gsssb_cce_group_ab",
+  "title": "GSSSB Class-3 Combined Competitive Examination (CCE Group A & B Prelims)",
+  "title_gu": "ગૌણ સેવા વર્ગ-૩ સંયુક્ત સ્પર્ધાત્મક પરીક્ષા (CCE ગ્રુપ A અને B)",
+  "conducting_body": "Gujarat Subordinate Service Selection Board (GSSSB)",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "prelims",
+  "total_questions": 150,
+  "total_marks": 150.0,
+  "rules": {
+    "negative_marking": 0.25,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 120,
+    "pass_percentage": 40.0
+  },
+  "supported_languages": ["gu", "en"],
+  "subjects": [
+    {
+      "id": "reasoning_data_interpretation",
+      "name": "Reasoning and Analytical Ability",
+      "name_gu": "તાર્કિક કસોટીઓ અને બુદ્ધિમાપન",
+      "default_question_count": 40,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "coding_decoding_series", "name": "Coding-Decoding, Number & Letter Series", "name_gu": "કોડિંગ-ડિકોડિંગ અને સંખ્યા શ્રેણી", "weightage_hint": "High"},
+        {"id": "blood_relations_direction", "name": "Blood Relations, Direction & Distance", "name_gu": "લોહીના સંબંધો અને દિશા-અંતર", "weightage_hint": "High"},
+        {"id": "syllogism_venn_diagrams", "name": "Syllogism and Venn Diagrams", "name_gu": "વેન આકૃતિઓ અને તાર્કિક નિષ્કર્ષ", "weightage_hint": "High"},
+        {"id": "seating_arrangement_puzzles", "name": "Linear & Circular Seating Arrangement", "name_gu": "બેઠક વ્યવસ્થા અને પઝલ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "quantitative_aptitude",
+      "name": "Quantitative Aptitude (Mathematics)",
+      "name_gu": "સંખ્યાત્મક ક્ષમતા (ગણિત)",
+      "default_question_count": 30,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "percentages_profit_loss", "name": "Percentages, Profit and Loss, Discount", "name_gu": "ટકાવારી, નફો અને નુકસાન, વળતર", "weightage_hint": "High"},
+        {"id": "ratio_proportion_averages", "name": "Ratio, Proportion, Mixture & Averages", "name_gu": "ગુણોત્તર-પ્રમાણ અને સરેરાશ", "weightage_hint": "High"},
+        {"id": "time_work_speed_distance", "name": "Time, Work, Speed, Distance & Trains", "name_gu": "સમય-કાર્ય, ઝડપ અને અંતર (ટ્રેનના દાખલા)", "weightage_hint": "High"},
+        {"id": "simple_compound_interest", "name": "Simple & Compound Interest", "name_gu": "સાદું અને ચક્રવૃદ્ધિ વ્યાજ", "weightage_hint": "Medium"}
+      ]
+    },
+    {
+      "id": "gujarati_language",
+      "name": "Gujarati Language and Grammar",
+      "name_gu": "ગુજરાતી ભાષા અને વ્યાકરણ",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "gujarati_grammar", "name": "Sandhi, Samas, Alankar, Chhand, Jodni, Krudant", "name_gu": "સંધિ, સમાસ, અલંકાર, છંદ, જોડણી, કૃદંત", "weightage_hint": "High"},
+        {"id": "idioms_proverbs", "name": "Rudhiprayog, Kahevat, Shabd Samuh mate Ek Shabd", "name_gu": "રૂઢિપ્રયોગો, કહેવતો, શબ્દસમૂહ માટે એક શબ્દ", "weightage_hint": "High"},
+        {"id": "gujarati_literature", "name": "Renowned Gujarati Writers, Poets and Literary Works", "name_gu": "ગુજરાતી સાહિત્યકારો, તેમની કૃતિઓ અને ઉપનામો", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "english_language",
+      "name": "English Language and Grammar",
+      "name_gu": "અંગ્રેજી ભાષા અને વ્યાકરણ",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "english_tenses_voice", "name": "Tenses, Active/Passive Voice, Direct/Indirect Speech", "name_gu": "Tenses, Active/Passive Voice", "weightage_hint": "High"},
+        {"id": "articles_prepositions", "name": "Articles, Prepositions, Conjunctions", "name_gu": "Articles and Prepositions", "weightage_hint": "High"},
+        {"id": "vocabulary_idioms", "name": "Synonyms, Antonyms, Idioms and Phrasal Verbs", "name_gu": "Vocabulary and Idioms", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "general_knowledge_current_affairs",
+      "name": "General Studies, Gujarat GK & Current Affairs",
+      "name_gu": "સામાન્ય જ્ઞાન, ગુજરાત પરિચય અને વર્તમાન પ્રવાહો",
+      "default_question_count": 35,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "gujarat_gk_culture", "name": "Gujarat History, Geography, Districts and Heritage", "name_gu": "ગુજરાતનો ઇતિહાસ, ભૂગોળ, જિલ્લાઓ અને સંસ્કૃતિ", "weightage_hint": "High"},
+        {"id": "indian_constitution_basics", "name": "Constitution of India, Fundamental Rights, Panchayati Raj", "name_gu": "ભારતીય બંધારણ અને પંચાયતી રાજ", "weightage_hint": "High"},
+        {"id": "recent_current_affairs", "name": "Current Affairs (Last 6 months: Gujarat & India)", "name_gu": "છેલ્લા ૬ મહિનાના વર્તમાન પ્રવાહો", "weightage_hint": "High"}
+      ]
+    }
+  ]
+}

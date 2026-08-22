@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarkari Safar — Rank Climb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#172341;
+    --navy-2:#1f2e54;
+    --navy-3:#293b6b;
+    --paper:#f6f1e4;
+    --ink:#1b2440;
+    --saffron:#e7a63c;
+    --saffron-dim:#8a6a2c;
+    --emerald:#2f8f62;
+    --rust:#b23a2e;
+    --muted:#93a0be;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(231,166,60,0.10), transparent 45%),
+      var(--navy);
+    color:var(--paper);
+    font-family:'Work Sans', sans-serif;
+    min-height:100vh;
+    padding:32px 20px 60px;
+  }
+  .wrap{max-width:920px;margin:0 auto;}
+
+  .eyebrow{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--saffron);font-weight:600;margin-bottom:6px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(28px,4vw,40px);
+    margin:0 0 4px;
+    letter-spacing:-0.01em;
+  }
+  .sub{color:var(--muted);font-size:14.5px;margin-bottom:28px;}
+
+  .stage{
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:20px;
+  }
+  @media (max-width:720px){ .stage{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--navy-2);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:var(--radius);
+    padding:22px;
+  }
+
+  /* ---- Question panel ---- */
+  .qtop{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:18px;
+  }
+  .subject-tag{
+    font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+    background:rgba(231,166,60,0.14);color:var(--saffron);
+    padding:4px 10px;border-radius:999px;font-weight:600;
+  }
+  .streak{
+    font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:6px;
+  }
+  .streak b{color:var(--saffron);font-size:15px;}
+
+  .timer-ring{
+    --pct:100;
+    width:46px;height:46px;border-radius:50%;
+    background:conic-gradient(var(--saffron) calc(var(--pct)*1%), rgba(255,255,255,0.10) 0);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .timer-ring span{
+    width:36px;height:36px;border-radius:50%;background:var(--navy-2);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:600;color:var(--paper);
+  }
+
+  .qcard{
+    background:var(--paper);color:var(--ink);
+    border-radius:10px;padding:22px;
+  }
+  .qtext{
+    font-family:'Fraunces', serif;font-weight:600;
+    font-size:19px;line-height:1.4;margin:0 0 18px;
+  }
+  .options{display:grid;gap:10px;}
+  .opt{
+    text-align:left;padding:12px 14px;border-radius:9px;
+    border:1.5px solid rgba(27,36,64,0.14);
+    background:#fff;color:var(--ink);
+    font-family:'Work Sans',sans-serif;font-size:15px;font-weight:500;
+    cursor:pointer;transition:transform .12s ease, border-color .12s ease;
+  }
+  .opt:hover:not(:disabled){border-color:var(--saffron-dim);transform:translateY(-1px);}
+  .opt:disabled{cursor:default;}
+  .opt.correct{background:rgba(47,143,98,0.14);border-color:var(--emerald);color:#1c5a3f;}
+  .opt.wrong{background:rgba(178,58,46,0.12);border-color:var(--rust);color:#7c2a20;}
+
+  .foot-row{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:16px;font-size:13px;color:var(--muted);
+  }
+  .qnum{font-variant-numeric:tabular-nums;}
+
+  /* ---- Ladder panel ---- */
+  .ladder-head{margin-bottom:14px;}
+  .ladder-head .rank-now{
+    font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--saffron);
+  }
+  .xp-line{font-size:12.5px;color:var(--muted);margin-top:2px;}
+
+  .ladder{
+    display:flex;flex-direction:column-reverse;
+    gap:0;
+    border-left:2px solid rgba(255,255,255,0.10);
+    margin-left:8px;padding-left:18px;
+  }
+  .rung{
+    position:relative;padding:9px 0;
+    font-size:13.5px;color:var(--muted);
+  }
+  .rung::before{
+    content:'';position:absolute;left:-24px;top:50%;transform:translateY(-50%);
+    width:9px;height:9px;border-radius:50%;
+    background:var(--navy-3);border:2px solid rgba(255,255,255,0.15);
+  }
+  .rung.reached{color:var(--paper);font-weight:600;}
+  .rung.reached::before{background:var(--emerald);border-color:var(--emerald);}
+  .rung.current{color:var(--saffron);font-weight:700;}
+  .rung.current::before{background:var(--saffron);border-color:var(--saffron);box-shadow:0 0 0 4px rgba(231,166,60,0.18);}
+
+  .band{
+    height:6px;border-radius:999px;background:rgba(255,255,255,0.08);
+    margin-top:12px;overflow:hidden;
+  }
+  .band-fill{height:100%;background:var(--saffron);width:0%;transition:width .4s ease;}
+
+  /* ---- End screen ---- */
+  .end{
+    text-align:center;padding:10px 4px 4px;
+  }
+  .end .rank-badge{
+    font-family:'Fraunces',serif;font-weight:700;font-size:26px;color:var(--saffron);
+    margin:6px 0 2px;
+  }
+  .end .stat-row{
+    display:flex;justify-content:center;gap:28px;margin:20px 0;flex-wrap:wrap;
+  }
+  .end .stat b{display:block;font-size:22px;font-family:'Fraunces',serif;color:var(--paper);}
+  .end .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+  .btn{
+    background:var(--saffron);color:var(--navy);border:none;
+    font-family:'Work Sans',sans-serif;font-weight:700;font-size:14.5px;
+    padding:12px 26px;border-radius:9px;cursor:pointer;margin-top:10px;
+  }
+  .btn:hover{filter:brightness(1.06);}
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Practice Arena · Daily Round</div>
+  <h1>Sarkari Safar</h1>
+  <div class="sub">Answer fast, stay accurate — climb from Talati to Collector. 10 questions, mixed subjects.</div>
+
+  <div class="stage" id="gameStage">
+    <div class="card" id="questionPanel">
+      <div class="qtop">
+        <span class="subject-tag" id="subjectTag">General Knowledge</span>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div class="streak">🔥 Streak <b id="streakVal">0</b></div>
+          <div class="timer-ring" id="timerRing"><span id="timerVal">15</span></div>
+        </div>
+      </div>
+      <div class="qcard">
+        <p class="qtext" id="qtext">Loading question…</p>
+        <div class="options" id="options"></div>
+      </div>
+      <div class="foot-row">
+        <span class="qnum" id="qnum">Question 1 / 10</span>
+        <span id="xpGained"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ladder-head">
+        <div class="rank-now" id="rankNow">Talati-cum-Mantri</div>
+        <div class="xp-line" id="xpLine">0 XP · 50 XP to Junior Clerk</div>
+        <div class="band"><div class="band-fill" id="bandFill"></div></div>
+      </div>
+      <div class="ladder" id="ladder"></div>
+    </div>
+  </div>
+
+  <div class="card end hidden" id="endScreen">
+    <div class="eyebrow" style="text-align:center;">Round Complete</div>
+    <div class="rank-badge" id="endRank">—</div>
+    <div class="sub" id="endMsg" style="margin-bottom:0;">—</div>
+    <div class="stat-row">
+      <div class="stat"><b id="endXP">0</b><span>Total XP</span></div>
+      <div class="stat"><b id="endAcc">0%</b><span>Accuracy</span></div>
+      <div class="stat"><b id="endBest">0</b><span>Best Streak</span></div>
+    </div>
+    <button class="btn" onclick="restart()">Play Again</button>
+  </div>
+</div>
+
+<script>
+const RANKS = [
+  {name:"Talati-cum-Mantri", xp:0},
+  {name:"Junior Clerk", xp:50},
+  {name:"Senior Clerk", xp:120},
+  {name:"Nayab Mamlatdar", xp:220},
+  {name:"Mamlatdar", xp:350},
+  {name:"Section Officer", xp:500},
+  {name:"Deputy Collector", xp:700},
+  {name:"Collector", xp:950}
+];
+
+const QUESTIONS = [
+  {q:"What is the capital of Gujarat?", opts:["Ahmedabad","Surat","Gandhinagar","Vadodara"], correct:2, tag:"Gujarat GK"},
+  {q:"Which river is known as the lifeline of Gujarat?", opts:["Tapi","Narmada","Sabarmati","Mahi"], correct:1, tag:"Gujarat GK"},
+  {q:"Gujarat state was formed on which date?", opts:["1 May 1960","26 Jan 1950","15 Aug 1947","2 Oct 1960"], correct:0, tag:"Gujarat GK"},
+  {q:"Which is the largest district of Gujarat by area?", opts:["Kutch","Surat","Banaskantha","Rajkot"], correct:0, tag:"Gujarat GK"},
+  {q:"The Statue of Unity is located near which dam?", opts:["Ukai Dam","Sardar Sarovar Dam","Dharoi Dam","Kadana Dam"], correct:1, tag:"Gujarat GK"},
+  {q:"The Rann Utsav festival is held in which region?", opts:["Saurashtra","South Gujarat","Rann of Kutch","North Gujarat"], correct:2, tag:"Gujarat GK"},
+  {q:"A train covers 60 km in 45 minutes. Its speed is:", opts:["70 km/h","75 km/h","80 km/h","85 km/h"], correct:2, tag:"Quant"},
+  {q:"Find the next number: 2, 6, 12, 20, 30, ?", opts:["36","40","42","44"], correct:2, tag:"Reasoning"},
+  {q:"If 20% of a number is 50, the number is:", opts:["200","220","250","300"], correct:2, tag:"Quant"},
+  {q:"Complete the pattern: A, C, F, J, ?", opts:["M","N","O","P"], correct:2, tag:"Reasoning"}
+];
+
+let order = [], idx = 0, xp = 0, streak = 0, bestStreak = 0, correctCount = 0, answered = false;
+let timeLeft = 15, timerInterval = null;
+const DURATION = 15;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function currentRankIndex(xpVal){
+  let i = 0;
+  for(let r=0;r<RANKS.length;r++){ if(xpVal >= RANKS[r].xp) i = r; }
+  return i;
+}
+
+function renderLadder(){
+  const ladder = document.getElementById('ladder');
+  const curIdx = currentRankIndex(xp);
+  ladder.innerHTML = '';
+  RANKS.forEach((r, i) => {
+    const div = document.createElement('div');
+    div.className = 'rung' + (i < curIdx ? ' reached' : '') + (i === curIdx ? ' current' : '');
+    div.textContent = r.name;
+    ladder.appendChild(div);
+  });
+
+  document.getElementById('rankNow').textContent = RANKS[curIdx].name;
+  const next = RANKS[curIdx+1];
+  if(next){
+    const need = next.xp - xp;
+    document.getElementById('xpLine').textContent = `${xp} XP · ${need} XP to ${next.name}`;
+    const span = next.xp - RANKS[curIdx].xp;
+    const prog = span > 0 ? ((xp - RANKS[curIdx].xp) / span) * 100 : 100;
+    document.getElementById('bandFill').style.width = Math.min(100, Math.max(0,prog)) + '%';
+  } else {
+    document.getElementById('xpLine').textContent = `${xp} XP · Top rank reached`;
+    document.getElementById('bandFill').style.width = '100%';
+  }
+}
+
+function loadQuestion(){
+  answered = false;
+  document.getElementById('xpGained').textContent = '';
+  const item = QUESTIONS[order[idx]];
+  document.getElementById('subjectTag').textContent = item.tag;
+  document.getElementById('qtext').textContent = item.q;
+  document.getElementById('qnum').textContent = `Question ${idx+1} / ${QUESTIONS.length}`;
+
+  const optsWrap = document.getElementById('options');
+  optsWrap.innerHTML = '';
+  item.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.textContent = opt;
+    btn.onclick = () => selectAnswer(i, item);
+    optsWrap.appendChild(btn);
+  });
+
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  timeLeft = DURATION;
+  updateRing();
+  timerInterval = setInterval(() => {
+    timeLeft -= 0.1;
+    if(timeLeft <= 0){
+      timeLeft = 0;
+      updateRing();
+      clearInterval(timerInterval);
+      if(!answered) selectAnswer(-1, QUESTIONS[order[idx]]);
+      return;
+    }
+    updateRing();
+  }, 100);
+}
+
+function updateRing(){
+  const pct = (timeLeft / DURATION) * 100;
+  document.getElementById('timerRing').style.setProperty('--pct', pct.toFixed(1));
+  document.getElementById('timerVal').textContent = Math.ceil(timeLeft);
+}
+
+function selectAnswer(i, item){
+  if(answered) return;
+  answered = true;
+  clearInterval(timerInterval);
+
+  const buttons = document.querySelectorAll('.opt');
+  buttons.forEach((b, bi) => {
+    b.disabled = true;
+    if(bi === item.correct) b.classList.add('correct');
+    else if(bi === i) b.classList.add('wrong');
+  });
+
+  const isCorrect = i === item.correct;
+  const xpGainedEl = document.getElementById('xpGained');
+
+  if(isCorrect){
+    correctCount++;
+    streak++;
+    bestStreak = Math.max(bestStreak, streak);
+    const speedBonus = Math.round((timeLeft / DURATION) * 15);
+    const streakBonus = Math.min(streak * 2, 10);
+    const gained = 20 + speedBonus + streakBonus;
+    xp += gained;
+    xpGainedEl.textContent = `+${gained} XP`;
+    xpGainedEl.style.color = 'var(--emerald)';
+  } else {
+    streak = 0;
+    xp = Math.max(0, xp - 5);
+    xpGainedEl.textContent = i === -1 ? 'Time up · −5 XP' : '−5 XP';
+    xpGainedEl.style.color = 'var(--rust)';
+  }
+
+  document.getElementById('streakVal').textContent = streak;
+  renderLadder();
+
+  setTimeout(() => {
+    idx++;
+    if(idx < order.length){
+      loadQuestion();
+    } else {
+      endGame();
+    }
+  }, 1100);
+}
+
+function endGame(){
+  document.getElementById('gameStage').classList.add('hidden');
+  const endScreen = document.getElementById('endScreen');
+  endScreen.classList.remove('hidden');
+
+  const curIdx = currentRankIndex(xp);
+  document.getElementById('endRank').textContent = RANKS[curIdx].name;
+  document.getElementById('endXP').textContent = xp;
+  document.getElementById('endAcc').textContent = Math.round((correctCount / QUESTIONS.length) * 100) + '%';
+  document.getElementById('endBest').textContent = bestStreak;
+
+  const next = RANKS[curIdx+1];
+  document.getElementById('endMsg').textContent = next
+    ? `${next.xp - xp} XP to reach ${next.name}. Come back tomorrow to keep climbing.`
+    : `You've reached the top rank. Try tomorrow's round to hold your streak.`;
+}
+
+function restart(){
+  document.getElementById('endScreen').classList.add('hidden');
+  document.getElementById('gameStage').classList.remove('hidden');
+  order = shuffle([...Array(QUESTIONS.length).keys()]);
+  idx = 0; xp = 0; streak = 0; bestStreak = 0; correctCount = 0;
+  document.getElementById('streakVal').textContent = 0;
+  renderLadder();
+  loadQuestion();
+}
+
+order = shuffle([...Array(QUESTIONS.length).keys()]);
+renderLadder();
+loadQuestion();
+</script>
+</body>
+</html>

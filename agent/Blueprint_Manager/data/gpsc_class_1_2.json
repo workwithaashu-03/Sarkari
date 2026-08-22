@@ -1,0 +1,107 @@
+{
+  "exam_id": "gpsc_class_1_2",
+  "title": "GPSC Class 1 & 2 Combined Competitive Examination (Prelims)",
+  "title_gu": "જીપીએસસી વર્ગ ૧ અને ૨ સંયુક્ત સ્પર્ધાત્મક પરીક્ષા (પ્રાથમિક)",
+  "conducting_body": "Gujarat Public Service Commission (GPSC)",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "prelims",
+  "total_questions": 200,
+  "total_marks": 200.0,
+  "rules": {
+    "negative_marking": 0.33,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 180,
+    "pass_percentage": 40.0
+  },
+  "supported_languages": ["gu", "en"],
+  "subjects": [
+    {
+      "id": "gujarat_history",
+      "name": "History of Gujarat and India",
+      "name_gu": "ગુજરાત અને ભારતનો ઇતિહાસ",
+      "default_question_count": 30,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "indus_valley_gujarat", "name": "Indus Valley Civilization in Gujarat (Lothal, Dholavira)", "name_gu": "ગુજરાતમાં સિંધુ ખીણ સભ્યતા (લોથલ, ધોળાવીરા)", "weightage_hint": "High"},
+        {"id": "solanki_dynasty", "name": "Solanki & Vaghela Era (Golden Age of Gujarat)", "name_gu": "સોલંકી અને વાઘેલા યુગ (ગુજરાતનો સુવર્ણકાળ)", "weightage_hint": "High"},
+        {"id": "sultanate_mughal_gujarat", "name": "Gujarat Sultanate and Mughal Rule", "name_gu": "ગુજરાત સલ્તનત અને મુઘલ શાસન", "weightage_hint": "Medium"},
+        {"id": "freedom_movement_gujarat", "name": "Role of Gujarat in Freedom Struggle (Gandhi, Patel)", "name_gu": "સ્વાતંત્ર્ય સંગ્રામમાં ગુજરાતનું યોગદાન (ગાંધીજી, સરદાર પટેલ)", "weightage_hint": "High"},
+        {"id": "maha_gujarat_movement", "name": "Maha Gujarat Movement & State Formation (1960)", "name_gu": "મહાગુજરાત આંદોલન અને ગુજરાત રાજ્ય સ્થાપના", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "cultural_heritage",
+      "name": "Cultural Heritage of Gujarat & India",
+      "name_gu": "ગુજરાત અને ભારતનો સાંસ્કૃતિક વારસો",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "architecture_sculptures", "name": "Architecture & Stepwells of Gujarat (Rani ki Vav, Adalaj)", "name_gu": "ગુજરાતનું સ્થાપત્ય અને વાવ (રાણકી વાવ, અડાલજ)", "weightage_hint": "High"},
+        {"id": "folk_arts_fairs", "name": "Folk Arts, Garba, Bhavai, and Traditional Fairs", "name_gu": "લોકકલા, ગરબા, ભવાઈ અને લોકમેળાઓ (તરણેતર, વોઠા)", "weightage_hint": "High"},
+        {"id": "tribal_culture_gujarat", "name": "Tribal Culture and Heritage of Gujarat", "name_gu": "ગુજરાતની આદિવાસી સંસ્કૃતિ અને પરંપરા", "weightage_hint": "Medium"}
+      ]
+    },
+    {
+      "id": "indian_polity_constitution",
+      "name": "Indian Constitution and Polity",
+      "name_gu": "ભારતીય બંધારણ અને રાજ્યવ્યવસ્થા",
+      "default_question_count": 35,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "preamble_fundamental_rights", "name": "Preamble, Fundamental Rights & Duties, DPSP", "name_gu": "આમુખ, મૂળભૂત અધિકારો, ફરજો અને રાજ્યનીતિના માર્ગદર્શક સિદ્ધાંતો", "weightage_hint": "High"},
+        {"id": "union_state_executive", "name": "Union & State Executive, Parliament and State Legislature", "name_gu": "સંઘ અને રાજ્ય કારોબારી, સંસદ અને વિધાનમંડળ", "weightage_hint": "High"},
+        {"id": "judiciary_constitutional_bodies", "name": "Judiciary, Election Commission, CAG, UPSC, GPSC", "name_gu": "ન્યાયતંત્ર, ચૂંટણી પંચ, કેગ, યુપીએસસી, જીપીએસસી", "weightage_hint": "High"},
+        {"id": "panchayati_raj", "name": "Panchayati Raj and Local Self Government (73rd & 74th Amendments)", "name_gu": "પંચાયતી રાજ અને સ્થાનિક સ્વરાજ્ય", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "geography",
+      "name": "Geography of Gujarat and India",
+      "name_gu": "ગુજરાત અને ભારતની ભૂગોળ",
+      "default_question_count": 30,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "physical_geography_gujarat", "name": "Physiography, Mountains, River Systems of Gujarat (Narmada, Tapi, Sabarmati)", "name_gu": "ગુજરાતની પ્રાકૃતિક રચના અને નદીતંત્ર", "weightage_hint": "High"},
+        {"id": "climate_minerals_forests", "name": "Climate, Minerals, Forests and Wildlife Sanctuaries", "name_gu": "આબોહવા, ખનીજો, જંગલો અને અભયારણ્યો (ગીર, વેળાવદર)", "weightage_hint": "High"},
+        {"id": "ports_transport_gujarat", "name": "Ports, Special Economic Zones (SEZ) & Infrastructure", "name_gu": "બંદરો (કંડલા, મુન્દ્રા), સેઝ અને પરિવહન", "weightage_hint": "Medium"}
+      ]
+    },
+    {
+      "id": "economy_planning",
+      "name": "Indian Economy and Planning",
+      "name_gu": "ભારતીય અર્થતંત્ર અને આયોજન",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "budget_fiscal_policy", "name": "Union and Gujarat State Budget, Taxation & GST", "name_gu": "કેન્દ્રીય અને ગુજરાત રાજ્ય બજેટ, કરવેરા વ્યવસ્થા", "weightage_hint": "High"},
+        {"id": "agriculture_industry_gujarat", "name": "Agriculture, Dairy Industry (Amul), Industrial Hubs of Gujarat", "name_gu": "કૃષિ, ડેરી ઉદ્યોગ (અમૂલ) અને ઔદ્યોગિક નીતિ", "weightage_hint": "High"},
+        {"id": "govt_welfare_schemes", "name": "Gujarat Govt Flagship Schemes and Policies", "name_gu": "ગુજરાત સરકારની મુખ્ય યોજનાઓ અને નીતિઓ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "science_technology",
+      "name": "Science and Technology",
+      "name_gu": "સામાન્ય વિજ્ઞાન અને ટેકનોલોજી",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "space_defence_india", "name": "ISRO Space Missions & Defence Technology", "name_gu": "ઇસરો અવકાશ મિશનો અને સંરક્ષણ ટેકનોલોજી", "weightage_hint": "High"},
+        {"id": "ict_digital_governance", "name": "Information Technology, AI, Cyber Security, Digital India", "name_gu": "માહિતી ટેકનોલોજી, એઆઈ અને ડિજિટલ ગવર્નન્સ", "weightage_hint": "Medium"},
+        {"id": "environment_ecology", "name": "Ecology, Climate Change, Renewable Energy in Gujarat (Solar/Wind)", "name_gu": "પર્યાવરણ, જળવાયુ પરિવર્તન અને પુનઃપ્રાપ્ય ઊર્જા", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "current_affairs",
+      "name": "Current Affairs of National and Gujarat Significance",
+      "name_gu": "રાષ્ટ્રીય અને ગુજરાતના પ્રવાહો (કરંટ અફેર્સ)",
+      "default_question_count": 30,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "gujarat_current_events", "name": "Major Summits, MoUs, Appointments in Gujarat (Vibrant Gujarat)", "name_gu": "વાઇબ્રન્ટ ગુજરાત, નવીન નિમણૂકો અને રાજ્ય ઘટનાઓ", "weightage_hint": "High"},
+        {"id": "awards_sports_indices", "name": "National/International Awards, Sports and Global Indices", "name_gu": "રાષ્ટ્રીય-આંતરરાષ્ટ્રીય પુરસ્કારો, રમતગમત અને સૂચકાંકો", "weightage_hint": "High"}
+      ]
+    }
+  ]
+}

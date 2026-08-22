@@ -1,0 +1,151 @@
+{
+  "exam_id": "amc_smc_staff_nurse",
+  "title": "Gujarat Municipal Corporations Staff Nurse Examination (AMC / SMC / VMC / RMC / GMC)",
+  "title_gu": "અમદાવાદ / સુરત / વડોદરા / રાજકોટ મહાનગરપાલિકા સ્ટાફ નર્સ સ્પર્ધાત્મક પરીક્ષા (AMC મોડેલ - ૨૦૦ ગુણ)",
+  "conducting_body": "Gujarat Municipal Corporations (Ahmedabad AMC, Surat SMC, Vadodara VMC, Rajkot RMC)",
+  "notification_cycle": "2025-26",
+  "version": "2.0",
+  "stage": "written",
+  "department": "nursing",
+  "total_questions": 200,
+  "total_marks": 200.0,
+  "rules": {
+    "negative_marking": 0.25,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 180,
+    "pass_percentage": 40.0
+  },
+  "supported_languages": ["en", "gu"],
+  "subjects": [
+    {
+      "id": "med_surg_critical_care_hospital",
+      "name": "Paper I: Medical-Surgical Nursing, Critical Care & Hospital Procedures",
+      "name_gu": "પેપર-૧: મેડિકલ-સર્જિકલ નર્સિંગ, આઇસીયુ ક્રિટિકલ કેર અને હોસ્પિટલ પ્રક્રિયાઓ",
+      "default_question_count": 40,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "cardiovascular_renal_neuro_mc",
+          "name": "Arrhythmias, 12-Lead ECG, Blood Pressure (Sphygmomanometer & Stethoscope), Renal Failure & Stroke Care",
+          "name_gu": "ઇસીજી વિશ્લેષણ, બ્લડ પ્રેશર માપન પદ્ધતિઓ, કિડની ફેલ્યોર અને સ્ટ્રોક દર્દી સંભાળ",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "icu_trauma_ventilation_triage",
+          "name": "ICU Protocols, Mechanical Ventilation, Shock Management, Emergency Triage & Perioperative Care",
+          "name_gu": "આઇસીયુ પ્રોટોકોલ, વેન્ટિલેટર દર્દી સંભાળ, શોક સારવાર અને ઇમરજન્સી ટ્રાયાજ",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "fundamentals_infection_control_bmwm",
+      "name": "Paper I: Nursing Fundamentals, Nosocomial Infection, Hand Hygiene & Environmental Hygiene",
+      "name_gu": "પેપર-૧: નર્સિંગ ફંડામેન્ટલ્સ, હોસ્પિટલ ચેપ (નોસોકોમિયલ), હેન્ડ હાઇજીન અને પર્યાવરણીય સ્વચ્છતા",
+      "default_question_count": 35,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "nosocomial_infection_hand_hygiene",
+          "name": "Nosocomial (Hospital-Acquired) Infections, Alcohol Rub Duration (20-30 seconds), Autoclaving (Steam Under Pressure)",
+          "name_gu": "હોસ્પિટલ-જન્ય ચેપ (નોસોકોમિયલ ઇન્ફેક્શન), આલ્કોહોલ હેન્ડ રબ સમયગાળો (૨૦-૩૦ સેકન્ડ) અને ઓટોક્લેવિંગ સ્ટીમ પ્રેશર",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "bmwm_environmental_hygiene_emr",
+          "name": "Biomedical Waste Management (BMWM 2016), Cross-Infection Prevention & Electronic Medical Records (EMR) in Nursing",
+          "name_gu": "બાયોમેડિકલ કચરા નિકાલ (BMWM 2016), ક્રોસ ઇન્ફેક્શન અટકાવ અને હોસ્પિટલમાં ઇલેક્ટ્રોનિક મેડિકલ રેકોર્ડ (EMR)",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "obg_pediatric_neonatal_care",
+      "name": "Paper I: Obstetrics, Gynecological, Pediatric & Neonatal Nursing",
+      "name_gu": "પેપર-૧: પ્રસૂતિશાસ્ત્ર, સ્ત્રીરોગ, બાળરોગ અને નવજાત શિશુ સંભાળ",
+      "default_question_count": 30,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "maternal_emergencies_mc_partograph",
+          "name": "Eclampsia, PPH Management, Stages of Labor & Partograph Interpretation",
+          "name_gu": "એક્લેમ્પસિયા, સુવાવડ પછી રક્તસ્ત્રાવ (PPH), પ્રસૂતિના તબક્કા અને પાર્ટોગ્રાફ વિશ્લેષણ",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "neonatal_icu_phototherapy_apgar",
+          "name": "NICU Care, Neonatal Jaundice (Phototherapy), APGAR Score (1 & 5 mins) & Pediatric Growth Milestones",
+          "name_gu": "એનઆઇસીયુ કેર, નવજાતનો કમળો (ફોટોથેરાપી), એપ્ગાર સ્કોર અને બાળ વિકાસ તબક્કા",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "community_urban_health_schemes",
+      "name": "Paper I: Community Health, Urban Health Centres & Gujarat Flagship Schemes",
+      "name_gu": "પેપર-૧: સમુદાય આરોગ્ય, શહેરી સ્વાસ્થ્ય કેન્દ્રો અને ગુજરાત સરકારની આરોગ્ય યોજનાઓ",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "urban_health_pmjay_maa_schemes",
+          "name": "Urban Primary Health Centres (U-PHC), PMJAY-MAA Scheme, TeCHO+, MAMTA Divas & National UIP Immunization",
+          "name_gu": "અર્બન પીએચસી, પીએમજેએવાય-મા યોજના, ટેકો પ્લસ, મમતા દિવસ અને રાષ્ટ્રીય રસીકરણ કાર્યક્રમ",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "clinical_pathology_biochem_pharmacology",
+      "name": "Paper I: Clinical Pathology, Biochemistry, Hospital Pharmacology & Health Education",
+      "name_gu": "પેપર-૧: ક્લિનિકલ પેથોલોજી, બાયોકેમિસ્ટ્રી, હોસ્પિટલ ફાર્માકોલોજી અને સ્વાસ્થ્ય શિક્ષણ",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "pathology_biochem_drug_dosage",
+          "name": "Normal Blood Values, Electrolytes, IV Drop Rate Calculations, High-Alert Medications & Hospital Pharmacy Basics",
+          "name_gu": "સામાન્ય રક્ત મૂલ્યો (લેબ ટેસ્ટ), ઇલેક્ટ્રોલાઇટ્સ, આઇવી ડ્રોપ રેટ ગણતરી અને હોસ્પિટલ ફાર્મસી",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "gujarati_english_grammar_language",
+      "name": "Paper II: Gujarati & English Grammar and Language Comprehension",
+      "name_gu": "પેપર-૨: ગુજરાતી અને અંગ્રેજી ભાષા-વ્યાકરણ",
+      "default_question_count": 30,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "gujarati_grammar_amc",
+          "name": "Gujarati Grammar: Jodni, Sandhi, Samas, Alankar, Chhand, Rudhiprayog, Kahevat & Samanarthi",
+          "name_gu": "ગુજરાતી વ્યાકરણ: જોડણી, સંધિ, સમાસ, અલંકાર, છંદ, રૂઢિપ્રયોગો અને કહેવતો",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "english_grammar_comprehension_amc",
+          "name": "English Grammar: Tenses, Prepositions, Active/Passive Voice, Direct/Indirect Speech, Synonyms & Antonyms",
+          "name_gu": "અંગ્રેજી વ્યાકરણ: કાળ, પ્રિપોઝિશન, એક્ટિવ-પેસિવ વોઇસ અને સમાનાર્થી-વિરુદ્ધાર્થી શબ્દો",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "general_aptitude_reasoning_gujarat_gk",
+      "name": "Paper II: General Knowledge, Gujarat Current Affairs, Basic Reasoning & Accountancy Basics",
+      "name_gu": "પેપર-૨: સામાન્ય જ્ઞાન, ગુજરાતના વર્તમાન પ્રવાહો, તાર્કિક કસોટીઓ અને પ્રાથમિક નામા પદ્ધતિ",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "reasoning_aptitude_gk_gujarat",
+          "name": "Gujarat History, Geography, Indian Constitution, Numerical Reasoning, Percentages & Municipal Health Administration Basics",
+          "name_gu": "ગુજરાત ઇતિહાસ-ભૂગોળ, બંધારણ, સામાન્ય ગણિત-રીઝનિંગ અને મ્યુનિસિપલ આરોગ્ય વહીવટ",
+          "weightage_hint": "High"
+        }
+      ]
+    }
+  ]
+}

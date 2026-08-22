@@ -1,0 +1,75 @@
+{
+  "exam_id": "gujarat_msc_nursing",
+  "title": "Gujarat University MSc Nursing PG Entrance Examination",
+  "title_gu": "ગુજરાત યુનિવર્સિટી એમ.એસસી. નર્સિંગ પ્રવેશ પરીક્ષા (PG Entrance)",
+  "conducting_body": "Gujarat University & INC Recognized Gujarat Nursing Colleges",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "written",
+  "total_questions": 100,
+  "total_marks": 200.0,
+  "rules": {
+    "negative_marking": 0.0,
+    "marks_per_correct": 2.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 120,
+    "pass_percentage": 50.0
+  },
+  "supported_languages": ["en", "gu"],
+  "subjects": [
+    {
+      "id": "advanced_med_surg_nursing",
+      "name": "Advanced Medical-Surgical Nursing & Pathophysiology",
+      "name_gu": "ઉચ્ચ મેડિકલ-સર્જિકલ નર્સિંગ અને પેથોફિઝિયોલોજી",
+      "default_question_count": 25,
+      "marks_per_question": 2.0,
+      "topics": [
+        {"id": "cardiac_neuro_renal_icu", "name": "Hemodynamic Monitoring, Ventilator Management, ABG Interpretation & Renal Replacement", "name_gu": "હિમોડાયનેમિક મોનિટરિંગ, વેન્ટિલેટર કેર, ABG વિશ્લેષણ, ડાયાલિસિસ", "weightage_hint": "High"},
+        {"id": "oncology_emergency_transplant", "name": "Oncology Nursing (Chemotherapy, Radiation), Organ Transplantation & Shock", "name_gu": "ઓન્કોલોજી નર્સિંગ (કીમોથેરાપી), અંગ પ્રત્યારોપણ અને શોક મેનેજમેન્ટ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "obstetric_gynecological_pg",
+      "name": "Obstetrical & Gynaecological Nursing",
+      "name_gu": "પ્રસૂતિ અને સ્ત્રીરોગ ઉચ્ચ નર્સિંગ",
+      "default_question_count": 20,
+      "marks_per_question": 2.0,
+      "topics": [
+        {"id": "high_risk_obstetrics_nicu", "name": "Abnormal Labor (Dystocia), Eclampsia, PPH, Fetal Distress & High-Risk Neonatology", "name_gu": "અસામાન્ય પ્રસૂતિ, એક્લેમ્પસિયા, પીપીએચ, ગર્ભ સંકટ અને એનઆઈસીયુ સંભાળ", "weightage_hint": "High"},
+        {"id": "infertility_gynec_oncology", "name": "Infertility Management (ART), Gynecological Cancers & Contraceptive Technology", "name_gu": "વંધ્યત્વ નિવારણ (IVF/ART), ગર્ભાશયના કેન્સર અને પરિવાર નિયોજન પદ્ધતિઓ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "child_health_pediatric_pg",
+      "name": "Child Health (Paediatric) Nursing & Neonatology",
+      "name_gu": "બાળ આરોગ્ય અને નવજાત શિશુ ઉચ્ચ નર્સિંગ",
+      "default_question_count": 15,
+      "marks_per_question": 2.0,
+      "topics": [
+        {"id": "congenital_anomalies_nicu", "name": "Congenital Heart Defects (TOF, VSD), Hydrocephalus, Spina Bifida & NICU Resuscitation", "name_gu": "જન્મજાત ખામીઓ (હૃદયરોગ, હાઈડ્રોસેફાલસ), નવજાત રિસસિટેશન", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "nursing_research_statistics",
+      "name": "Nursing Research Methodology & Biostatistics",
+      "name_gu": "નર્સિંગ સંશોધન પદ્ધતિ અને બાયોસ્ટેટિસ્ટિક્સ",
+      "default_question_count": 20,
+      "marks_per_question": 2.0,
+      "topics": [
+        {"id": "research_design_sampling", "name": "Research Designs (Experimental, Quasi-experimental), Sampling Techniques, Validity & Reliability", "name_gu": "સંશોધન ડિઝાઇન, સેમ્પલિંગ પદ્ધતિઓ, વેલિડિટી અને રિલાયબિલિટી", "weightage_hint": "High"},
+        {"id": "biostatistics_tests", "name": "Measures of Central Tendency, Standard Deviation, Parametric & Non-Parametric Tests (t-test, ANOVA, Chi-Square)", "name_gu": "મધ્યક, મધ્યસ્થ, પ્રમાણિત વિચલન, ટી-ટેસ્ટ, એનોવા, કાઈ-સ્ક્વેર ટેસ્ટ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "nursing_education_management",
+      "name": "Nursing Education, Curriculum & Administration",
+      "name_gu": "નર્સિંગ શિક્ષણ શાસ્ત્ર, અભ્યાસક્રમ અને વહીવટ",
+      "default_question_count": 20,
+      "marks_per_question": 2.0,
+      "topics": [
+        {"id": "curriculum_evaluation_methods", "name": "Curriculum Development, Blooms Taxonomy, OSCE / OSPE, Clinical Teaching Methods", "name_gu": "અભ્યાસક્રમ રચના, બ્લૂમ્સ ટેક્સોનોમી, OSCE મૂલ્યાંકન પદ્ધતિઓ", "weightage_hint": "High"},
+        {"id": "nursing_management_theories", "name": "Management Theories, Leadership Styles, Quality Assurance & NABH/NABL Standards", "name_gu": "મેનેજમેન્ટ સિદ્ધાંતો, નેતૃત્વ શૈલીઓ, NABH ગુણવત્તા ધોરણો", "weightage_hint": "High"}
+      ]
+    }
+  ]
+}

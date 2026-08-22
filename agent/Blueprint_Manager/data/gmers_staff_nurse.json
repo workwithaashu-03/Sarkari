@@ -1,0 +1,178 @@
+{
+  "exam_id": "gmers_staff_nurse",
+  "title": "GMERS Medical College Hospitals Staff Nurse Recruitment Examination",
+  "title_gu": "GMERS મેડિકલ કોલેજ સંલગ્ન હોસ્પિટલ સ્ટાફ નર્સ નિયમિત ભરતી પરીક્ષા",
+  "conducting_body": "Gujarat Medical Education & Research Society (GMERS Medical Colleges & Hospitals)",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "written",
+  "department": "nursing",
+  "total_questions": 150,
+  "total_marks": 150.0,
+  "rules": {
+    "negative_marking": 0.25,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 120,
+    "pass_percentage": 40.0
+  },
+  "supported_languages": ["en", "gu"],
+  "subjects": [
+    {
+      "id": "fundamentals_ethics_first_aid",
+      "name": "Fundamentals of Nursing, Informed Consent, Ethics & Infection Control",
+      "name_gu": "નર્સિંગના પાયાના સિદ્ધાંતો, ઇન્ફોર્મ્ડ કન્સેન્ટ, નૈતિકતા અને ઇન્ફેક્શન કંટ્રોલ",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "standard_precautions_asepsis",
+          "name": "Standard Precautions (Applies to All Patients), Hand Hygiene Moments, Sterilization & Asepsis",
+          "name_gu": "સ્ટાન્ડર્ડ પ્રિકોશન્સ (દરેક દર્દી માટે લાગુ), હેન્ડ હાઇજીન પદ્ધતિઓ અને જંતુનાશક પદ્ધતિઓ",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "informed_consent_legal_ethics",
+          "name": "Informed Consent Principles (Voluntary, Competent, Understanding Risks/Benefits) & Nursing Legal Ethics",
+          "name_gu": "ઇન્ફોર્મ્ડ કન્સેન્ટ સિદ્ધાંતો (સ્વૈચ્છિક સંમતિ, જોખમો/ફાયદા સમજાવટ) અને નર્સિંગ કાયદાકીય નૈતિકતા",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "med_surg_critical_care_sncu",
+      "name": "Medical-Surgical Nursing, Critical Care & Coma Assessment",
+      "name_gu": "મેડિકલ-સર્જિકલ નર્સિંગ, ક્રિટિકલ કેર અને કોમા સ્કેલ એસેસમેન્ટ",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "glasgow_coma_scale_neuro",
+          "name": "Glasgow Coma Scale (GCS: Eye 4 + Verbal 5 + Motor 6 = 15 Max), Neurological Assessment & Stroke Triage",
+          "name_gu": "ગ્લાસગો કોમા સ્કેલ (GCS રિસ્પોન્સ સ્કોર મહત્તમ ૧૫), ન્યુરોલોજીકલ તપાસ અને સ્ટ્રોક સારવાર",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "cardiorespiratory_icu_management",
+          "name": "Acute Coronary Syndrome, ECG Monitoring, Mechanical Ventilation, Shock & Fluid Resuscitation",
+          "name_gu": "હાર્ટ એટેક (ACS), ઇસીજી મોનિટરિંગ, વેન્ટિલેટર દર્દીની સંભાળ, શોક અને આઇવી ફ્લુઇડ થેરાપી",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "obstetrics_midwifery_kmc",
+      "name": "Obstetrics, Midwifery, Preterm Care & Kangaroo Mother Care (KMC)",
+      "name_gu": "પ્રસૂતિશાસ્ત્ર, મિડવાઇફરી, પ્રી-ટર્મ શિશુ અને કાંગારૂ મધર કેર (KMC)",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "preterm_definition_kmc_sncu",
+          "name": "Preterm Infant Definition (< 37 Completed Weeks), Kangaroo Mother Care (KMC) Benefits & Temperature Regulation",
+          "name_gu": "પ્રી-ટર્મ બાળકની વ્યાખ્યા (૩૭ અઠવાડિયા પહેલાં જન્મ), કાંગારૂ મધર કેર (KMC) અને હાઇપોથર્મિયા નિવારણ",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "sncu_protocols_obstetric_emergencies",
+          "name": "Special Newborn Care Unit (SNCU) Protocols, PPH Management, Eclampsia & High-Risk Antenatal Care",
+          "name_gu": "સ્પેશિયલ ન્યૂબોર્ન કેર યુનિટ (SNCU) પ્રોટોકોલ, સુવાવડ પછીનો રક્તસ્ત્રાવ (PPH) અને એક્લેમ્પસિયા સારવાર",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "pediatric_nursing_milestones",
+      "name": "Pediatric Nursing, Neonatal Resuscitation & Growth Milestones",
+      "name_gu": "બાળરોગ નર્સિંગ, નવજાત શિશુ રિસસિટેશન અને બાળ વિકાસના તબક્કા",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "nrp_apgar_congenital",
+          "name": "Neonatal Resuscitation Protocol (NRP), APGAR Scoring at 1 and 5 mins, Congenital Anomalies & Phototherapy",
+          "name_gu": "નવજાત શિશુ પુનર્જીવન પ્રોટોકોલ (NRP), એપ્ગાર સ્કોર (૧ અને ૫ મિનિટ), જન્મજાત ખામીઓ અને કમળામાં ફોટોથેરાપી",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "pediatric_nutrition_macronutrients",
+          "name": "Pediatric Growth Charts, Macronutrients (Proteins, Carbs, Fats) vs Micronutrients & PEM Management",
+          "name_gu": "બાળ વિકાસ ચાર્ટ, મેક્રોન્યુટ્રિઅન્ટ્સ (પ્રોટીન, કાર્બોહાઇડ્રેટ્સ) અને કુપોષણ (PEM/SAM) વ્યવસ્થાપન",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "community_health_nursing",
+      "name": "Community Health Nursing & Gujarat Health Programs",
+      "name_gu": "સમુદાય આરોગ્ય નર્સિંગ અને ગુજરાત સરકારના આરોગ્ય કાર્યક્રમો",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "immunization_schemes_pmjay",
+          "name": "National UIP Schedule, Cold Chain Maintenance, PMJAY-MAA Scheme, TeCHO+ & Mamta Divas",
+          "name_gu": "રાષ્ટ્રીય રસીકરણ (UIP), કોલ્ડ ચેઇન જાળવણી, પીએમજેએવાય-મા યોજના અને મમતા દિવસ",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "mental_health_psychiatric_nursing",
+      "name": "Mental Health & Psychiatric Nursing",
+      "name_gu": "માનસિક આરોગ્ય અને મનોચિકિત્સા નર્સિંગ",
+      "default_question_count": 10,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "psychiatric_disorders_pharmacology",
+          "name": "Schizophrenia, Bipolar Disorder, Major Depression, Therapeutic Nurse-Patient Relationship & Psychopharmacology",
+          "name_gu": "સ્કિઝોફ્રેનિયા, બાઇપોલર ડિસઓર્ડર, ડિપ્રેશન, ઉપચારાત્મક વાતચીત અને મનોરોગની દવાઓ",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "pharmacology_microbiology_anatomy",
+      "name": "Medical Sciences: Pharmacology, Microbiology, Anatomy & Physiology",
+      "name_gu": "મેડિકલ સાયન્સ: ફાર્માકોલોજી, માઇક્રોબાયોલોજી, એનાટોમી અને ફિઝિયોલોજી",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "drug_calculations_antidotes_iv",
+          "name": "IV Drop Rate Calculation Formulas, High-Alert Emergency Drugs, Antidotes & Pediatric Dosage Rules",
+          "name_gu": "આઇવી ડ્રોપ રેટ ગણતરી, હાઇ-એલર્ટ ઇમરજન્સી દવાઓ, એન્ટિડોટ્સ અને બાળ માત્રા ગણતરી",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "microbiology_hospital_sterilization",
+          "name": "Hospital Acquired Pathogens, Autoclaving, Disinfectants, Culture Sensitivity & Diagnostic Specimen Handling",
+          "name_gu": "હોસ્પિટલ ઇન્ફેક્શન પેથોજન્સ, ઓટોક્લેવિંગ, જંતુનાશકો અને ડાયગ્નોસ્ટિક સેમ્પલ કલેક્શન",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "gujarati_language_general_knowledge",
+      "name": "Gujarati Language, Grammar, General Knowledge & Current Affairs",
+      "name_gu": "ગુજરાતી ભાષા, વ્યાકરણ, સામાન્ય જ્ઞાન અને વર્તમાન પ્રવાહો",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "gujarati_grammar_section",
+          "name": "Gujarati Grammar: Jodni, Sandhi, Samas, Alankar, Chhand, Rudhiprayog & Kahevat",
+          "name_gu": "ગુજરાતી વ્યાકરણ: જોડણી, સંધિ, સમાસ, અલંકાર, છંદ, રૂઢિપ્રયોગો અને કહેવતો",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "gujarat_gk_health_current",
+          "name": "Gujarat History, Geography, Indian Constitution, Health Days & Current National Events",
+          "name_gu": "ગુજરાત ઇતિહાસ, ભૂગોળ, ભારતીય બંધારણ, સ્વાસ્થ્ય દિવસો અને રાષ્ટ્રીય વર્તમાન પ્રવાહો",
+          "weightage_hint": "High"
+        }
+      ]
+    }
+  ]
+}

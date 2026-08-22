@@ -1,0 +1,111 @@
+{
+  "exam_id": "gpssb_fhw_anm",
+  "title": "GPSSB Female Health Worker (FHW / ANM Class-3 Examination)",
+  "title_gu": "ગુજરાત પંચાયત સેવા પસંદગી મંડળ ફીમેલ હેલ્થ વર્કર (FHW / ANM વર્ગ-૩ પરીક્ષા)",
+  "conducting_body": "Gujarat Panchayat Service Selection Board (GPSSB)",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "written",
+  "total_questions": 200,
+  "total_marks": 200.0,
+  "rules": {
+    "negative_marking": 0.25,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 180,
+    "pass_percentage": 40.0
+  },
+  "supported_languages": ["gu"],
+  "subjects": [
+    {
+      "id": "maternal_child_health_midwifery",
+      "name": "Maternal Health, Midwifery & Antenatal Care",
+      "name_gu": "માતૃ આરોગ્ય, પ્રસૂતિ વિદ્યા અને સગર્ભાવસ્થા સંભાળ",
+      "default_question_count": 30,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "anc_checkups_mamta_card", "name": "Antenatal Checkups (Minimum 4 ANC), Mamta Card Entry & Iron-Folic Acid (IFA)", "name_gu": "સગર્ભા તપાસ (ઓછામાં ઓછી ૪ ANC), મમતા કાર્ડ અને આયર્ન-ફોલિક એસિડ ગોળીઓ", "weightage_hint": "High"},
+        {"id": "danger_signs_pregnancy", "name": "High Risk Signs (Eclampsia, Severe Anemia, Bleeding) & Safe Institutional Delivery", "name_gu": "સગર્ભાવસ્થાના ભયજનક ચિહ્નો (ઝેરી કંપવા, એનિમિયા) અને સંસ્થાકીય સુવાવડ", "weightage_hint": "High"},
+        {"id": "postnatal_care_pnc", "name": "Postnatal Visits (PNC), Exclusive Breastfeeding & Cord Care", "name_gu": "સુવાવડ પછીની મુલાકાતો (PNC), માત્ર સ્તનપાન (૬ મહિના) અને નાળની સંભાળ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "child_health_uip_immunization",
+      "name": "Child Health, Immunization (UIP) & Nutrition",
+      "name_gu": "બાળ આરોગ્ય, રાષ્ટ્રીય રસીકરણ (UIP) અને પોષણ",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "uip_schedule_anm", "name": "Complete Vaccine Schedule: BCG, OPV, Pentavalent, Rotavirus, PCV, MR, TD", "name_gu": "સંપૂર્ણ રસીકરણ પત્રક: બીસીજી, પોલિયો, પેન્ટાવેલન્ટ, રોટા, પીસીવી, એમઆર, ટીડી", "weightage_hint": "High"},
+        {"id": "cold_chain_vaccine_vials", "name": "Cold Chain Equipment (ILR, Vaccine Carrier, Ice Packs) & Vaccine Vial Monitor (VVM)", "name_gu": "કોલ્ડ ચેઇન સાધનો (આઇએલઆર, વેક્સિન કેરિયર) અને વેક્સિન વાયલ મોનિટર (VVM)", "weightage_hint": "High"},
+        {"id": "child_nutrition_ors", "name": "Diarrhea (ORS & Zinc Therapy), Pneumonia Identification & SAM/MAM Nutrition", "name_gu": "ઝાડા-ઊલટીમાં ઓઆરએસ-ઝિંક, ન્યુમોનિયા ઓળખ અને કુપોષણ (સામ/મામ) નિવારણ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "gujarat_flagship_health_schemes",
+      "name": "Gujarat State Flagship Health Welfare Schemes",
+      "name_gu": "ગુજરાત સરકારની મુખ્ય આરોગ્ય અને કલ્યાણકારી યોજનાઓ",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "pmjay_maa_yojana", "name": "PMJAY-MAA Yojana: ₹10 Lakh Cashless Medical Cover & Eligibility", "name_gu": "પીએમજેએવાય-મા યોજના: ₹૧૦ લાખ સુધીની કેશલેસ સારવાર સહાય", "weightage_hint": "High"},
+        {"id": "chiranjeevi_balsakha", "name": "Chiranjeevi Yojana (Institutional Delivery) & Bal Sakha Yojana (Pediatric Care)", "name_gu": "ચિરંજીવી યોજના (મફત સંસ્થાકીય ડિલિવરી) અને બાલસખા યોજના", "weightage_hint": "High"},
+        {"id": "kpsy_techo_mamta_divas", "name": "Kasturba Poshan Sahay (KPSY Cash Assistance), TeCHO+ App Tracking, Mamta Divas (VHND)", "name_gu": "કસ્તૂરબા પોષણ સહાય યોજના, TeCHO+ મોબાઇલ એપ્લિકેશન, મમતા દિવસ (VHND)", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "national_health_programs_first_aid",
+      "name": "National Health Programs, Family Planning & First Aid",
+      "name_gu": "રાષ્ટ્રીય આરોગ્ય કાર્યક્રમો, કુટુંબ કલ્યાણ અને પ્રાથમિક સારવાર",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "family_planning_methods", "name": "Contraceptives: Chhaya, Antara, Mala-N, Condoms, Copper-T (PPIUCD)", "name_gu": "ગર્ભનિરોધક પદ્ધતિઓ: છાયા ગોળીઓ, અંતરા ઇન્જેક્શન, કોપર-ટી (PPIUCD)", "weightage_hint": "High"},
+        {"id": "communicable_disease_control", "name": "National TB Elimination Program (NTEP/Nikshay), NVBDCP (Malaria), NLEP (Leprosy)", "name_gu": "રાષ્ટ્રીય ક્ષય નિર્મૂલન (NTEP/નિક્ષય), મેલેરિયા નિયંત્રણ અને રક્તપિત્ત", "weightage_hint": "High"},
+        {"id": "first_aid_disinfection", "name": "First Aid for Bites, Burns, Hemorrhage & Well Chlorination", "name_gu": "સાપ કરડવા/દાઝવા પર પ્રાથમિક સારવાર અને પીવાના પાણીનું ક્લોરિનેશન", "weightage_hint": "Medium"}
+      ]
+    },
+    {
+      "id": "general_knowledge_gujarat",
+      "name": "General Knowledge & Current Affairs",
+      "name_gu": "સામાન્ય જ્ઞાન અને ગુજરાત પરિચય",
+      "default_question_count": 35,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "gk_gujarat_panchayat", "name": "Gujarat History, Geography, Panchayati Raj, Constitution Basics", "name_gu": "ગુજરાતનો ઇતિહાસ, ભૂગોળ, પંચાયતી રાજ અને ભારતનું બંધારણ", "weightage_hint": "High"},
+        {"id": "current_events_fhw", "name": "State & National Current Affairs (Health, Awards, Governance)", "name_gu": "ગુજરાતના તાજેતરના પ્રવાહો અને યોજનાઓ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "general_mathematics_reasoning",
+      "name": "General Mathematics and Reasoning",
+      "name_gu": "સામાન્ય ગણિત અને તાર્કિક ક્ષમતા",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "basic_arithmetic_fhw", "name": "Percentages, Averages, Profit & Loss, Ratio & Simplification", "name_gu": "ટકાવારી, સરેરાશ, નફો-ખોટ, ગુણોત્તર અને સાદુરૂપ", "weightage_hint": "High"},
+        {"id": "logical_reasoning_fhw", "name": "Number Series, Coding-Decoding, Relations, Direction", "name_gu": "સંખ્યા શ્રેણી, કોડિંગ-ડિકોડિંગ, સંબંધો", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "gujarati_language_grammar",
+      "name": "Gujarati Language and Grammar",
+      "name_gu": "ગુજરાતી ભાષા અને વ્યાકરણ",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "gujarati_grammar_fhw", "name": "Jodni, Sandhi, Samas, Alankar, Chhand, Rudhiprayog, Kahevat", "name_gu": "જોડણી, સંધિ, સમાસ, અલંકાર, છંદ, રૂઢિપ્રયોગો, કહેવતો", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "english_language_grammar",
+      "name": "English Language and Grammar",
+      "name_gu": "અંગ્રેજી ભાષા અને વ્યાકરણ",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "english_basics_fhw", "name": "Articles, Prepositions, Tenses, Synonyms & Antonyms", "name_gu": "Articles, Prepositions, Tenses, Vocabulary", "weightage_hint": "High"}
+      ]
+    }
+  ]
+}

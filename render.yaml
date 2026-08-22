@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: sarkariai-exam-portal
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python index.py
+    envVars:
+      - key: DEBUG_MODE
+        value: "false"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ADMIN_API_KEY
+        value: "gujarat_exam_admin_secret_key_2026"
+      - key: ALLOWED_ORIGINS
+        value: "*"

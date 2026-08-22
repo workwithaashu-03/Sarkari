@@ -1,0 +1,175 @@
+{
+  "exam_id": "phc_staff_nurse_gujarat",
+  "title": "Gujarat PHC Staff Nurse Recruitment Examination (Arogya Sathi)",
+  "title_gu": "ગુજરાત PHC (પ્રાથમિક આરોગ્ય કેન્દ્ર) સ્ટાફ નર્સ ભરતી સ્પર્ધાત્મક પરીક્ષા",
+  "conducting_body": "Health & Family Welfare Department, Government of Gujarat (Arogya Sathi Portal)",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "written",
+  "department": "nursing",
+  "total_questions": 150,
+  "total_marks": 150.0,
+  "rules": {
+    "negative_marking": 0.0,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 90,
+    "pass_percentage": 40.0
+  },
+  "supported_languages": ["en", "gu"],
+  "subjects": [
+    {
+      "id": "community_health_national_programs",
+      "name": "Community Health Nursing, Primary Health Care & National Health Programs",
+      "name_gu": "સમુદાય આરોગ્ય નર્સિંગ, પ્રાથમિક આરોગ્ય સંભાળ અને રાષ્ટ્રીય સ્વાસ્થ્ય કાર્યક્રમો",
+      "default_question_count": 35,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "phc_subcentre_norms_structure",
+          "name": "Rural Health Infrastructure: Sub-Centre (3000-5000), PHC (20000-30000) & CHC Block Level Functions",
+          "name_gu": "ગ્રામીણ આરોગ્ય માળખું: સબ-સેન્ટર (૩૦૦૦-૫૦૦૦), પીએચસી (૨૦૦૦૦-૩૦૦૦૦) અને સીએચસી ભૂમિકાઓ",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "epidemiology_surveillance_programs",
+          "name": "National Health Missions (NHM), NTEP (TB/Nikshay), NVBDCP (Malaria, Dengue) & IDSP Disease Surveillance",
+          "name_gu": "રાષ્ટ્રીય સ્વાસ્થ્ય મિશન (NHM), ક્ષય નિયંત્રણ (NTEP/નિક્ષય), મેલેરિયા-ડેન્ગ્યુ અને રોગચાળો નિયંત્રણ (IDSP)",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "vhsnd_sanitation_safe_water",
+          "name": "Village Health Sanitation & Nutrition Day (VHSND), Water Purification, ORS & Diarrheal Dehydration",
+          "name_gu": "ગામ સ્વાસ્થ્ય સ્વચ્છતા અને પોષણ દિવસ (VHSND), પાણી શુદ્ધીકરણ, ઓઆરએસ (ORS) અને ડિહાઇડ્રેશન સારવાર",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "mch_immunization_rch",
+      "name": "Maternal & Child Health (MCH), Immunization Schedule & RCH Services",
+      "name_gu": "માતા અને બાળ આરોગ્ય (MCH), રસીકરણ સમયપત્રક અને પ્રજનન-બાળ સ્વાસ્થ્ય સેવાઓ",
+      "default_question_count": 30,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "uip_schedule_cold_chain_phc",
+          "name": "Universal Immunization Programme (UIP): Pentavalent, MR, IPV, Rotavirus, BCG, OPV & Cold Chain Equipment (ILR)",
+          "name_gu": "સાર્વત્રિક રસીકરણ કાર્યક્રમ (UIP): પેન્ટાવેલેન્ટ, એમઆર, રોટાવાયરસ, બીસીજી અને કોલ્ડ ચેઇન આઇસલાઇન્ડ રેફ્રિજરેટર",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "antenatal_postnatal_delivery_schemes",
+          "name": "Antenatal Care (ANC 4 visits), Postnatal Care (PNC), Colostrum Importance, Janani Suraksha Yojana (JSY) & JSSK",
+          "name_gu": "સગર્ભાવસ્થા તપાસ (ANC), સુવાવડ પછી સંભાળ (PNC), પ્રથમ ધાવણ (કોલોસ્ટ્રમ), જનની સુરક્ષા યોજના (JSY) અને JSSK",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "gujarat_mch_schemes_techo",
+          "name": "TeCHO+ Application Tracking, Mamta Divas, Chiranjeevi Yojana, Bal Sakha & KPSY Gujarat Schemes",
+          "name_gu": "ટેકો પ્લસ (TeCHO+) ડિજિટલ ટ્રેકિંગ, મમતા દિવસ, ચિરંજીવી યોજના, બાળ સખા અને કસ્તૂરબા પોષણ યોજના (KPSY)",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "fundamentals_of_nursing_clinical",
+      "name": "Fundamentals of Nursing, Infection Control & First Aid",
+      "name_gu": "નર્સિંગના પાયાના સિદ્ધાંતો, ઇન્ફેક્શન કંટ્રોલ અને પ્રાથમિક સારવાર",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "vital_signs_nursing_process",
+          "name": "Vital Signs Normal Ranges (Adult/Pediatric), Nursing Process Steps & Physical Assessment",
+          "name_gu": "વાઇટલ સાઇન્સ સામાન્ય પ્રમાણ (તાપમાન, નાડી, શ્વાસોચ્છવાસ, બ્લડ પ્રેશર) અને નર્સિંગ પ્રક્રિયા",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "injection_routes_asepsis_bmwm",
+          "name": "Routes of Drug Administration (IM Ventrogluteal/Deltoid, SC, IV), Aseptic Technique & BMWM 2016 Color Coding",
+          "name_gu": "ઇન્જેક્શન આપવાની રીતો (આઇએમ, એસસી, આઇવી), જંતુમુક્ત પદ્ધતિ અને બાયોમેડિકલ કચરો નિકાલ નિયમો",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "medical_surgical_nursing",
+      "name": "Medical-Surgical Nursing, Anatomy, Physiology & Pharmacology",
+      "name_gu": "મેડિકલ-સર્જિકલ નર્સિંગ, શરીર રચના-ક્રિયા વિજ્ઞાન અને ઔષધશાસ્ત્ર",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "common_medical_disorders_endocrine",
+          "name": "Diabetes Mellitus (Insulin / Pancreas role), Hypertension, COPD, Asthma, Anemia & Normal Lab Values",
+          "name_gu": "ડાયાબિટીસ (ઇન્સ્યુલિન/સ્વાદુપિંડ ભૂમિકા), હાઈપરટેન્શન, અસ્થમા, એનિમિયા અને સામાન્ય લેબ રિપોર્ટ",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "pharmacology_first_aid_emergency",
+          "name": "Basic Life Support (CPR), Emergency Antidotes, Snake Bite / Dog Bite ARV Prophylaxis & Drug Dosages",
+          "name_gu": "પ્રાથમિક જીવન રક્ષક સારવાર (CPR), ઇમરજન્સી એન્ટિડોટ્સ, સર્પદંશ અને હડકવા રસીકરણ પ્રોટોકોલ",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "mental_health_pediatric_nursing",
+      "name": "Pediatric Growth & Development, IMNCI & Mental Health Basics",
+      "name_gu": "બાળ વિકાસ અને બાળરોગ, IMNCI પ્રોટોકોલ અને માનસિક સ્વાસ્થ્ય",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "pediatric_milestones_imnci",
+          "name": "Growth Milestones, Under-5 Mortality Reduction, IMNCI Triage, APGAR Scoring & Malnutrition (SAM/MAM)",
+          "name_gu": "બાળ વિકાસના તબક્કા, ૫ વર્ષ નીચે બાળમૃત્યુ ઘટાડો, IMNCI ગાઈડલાઈન્સ, એપ્ગાર સ્કોર અને કુપોષણ",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "community_mental_health_basics",
+          "name": "Mental Health Screening in Primary Care: Depression, Anxiety, Substance Abuse & Community Counseling",
+          "name_gu": "પ્રાથમિક સ્તરે માનસિક સ્વાસ્થ્ય સ્ક્રીનિંગ: ડિપ્રેશન, ચિંતા, વ્યસન મુક્તિ અને પરામર્શ",
+          "weightage_hint": "Medium"
+        }
+      ]
+    },
+    {
+      "id": "general_knowledge_panchayati_raj",
+      "name": "General Knowledge, Panchayati Raj, Constitution & Gujarat Affairs",
+      "name_gu": "સામાન્ય જ્ઞાન, પંચાયતી રાજ, ભારતનું બંધારણ અને ગુજરાતના વર્તમાન પ્રવાહો",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "panchayati_raj_governance",
+          "name": "Panchayati Raj System (3-tier structure: Gram, Taluka, District Panchayat), 73rd Amendment & Rural Governance",
+          "name_gu": "પંચાયતી રાજ વ્યવસ્થા (ગ્રામ, તાલુકા, જિલ્લા પંચાયત ત્રિ-સ્તરીય માળખું) અને ૭૩મો બંધારણીય સુધારો",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "gujarat_geography_polity_gk",
+          "name": "Gujarat History, Geography, Capitals, Boundaries, National Parks & Indian Constitution Fundamentals",
+          "name_gu": "ગુજરાતનો ઇતિહાસ, ભૂગોળ, સરહદો, પાટનગર, રાષ્ટ્રીય ઉદ્યાનો અને ભારતીય બંધારણના મૂળભૂત સિદ્ધાંતો",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "gujarati_language_grammar",
+      "name": "Gujarati Language Comprehension & Grammar",
+      "name_gu": "ગુજરાતી ભાષા અને વ્યાકરણ",
+      "default_question_count": 10,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "gujarati_grammar_vocabulary",
+          "name": "Jodni, Sandhi, Samas, Alankar, Chhand, Rudhiprayog, Kahevat, Samanarthi & Viruddharthi",
+          "name_gu": "જોડણી, સંધિ, સમાસ, અલંકાર, છંદ, રૂઢિપ્રયોગો, કહેવતો, સમાનાર્થી અને વિરુદ્ધાર્થી શબ્દો",
+          "weightage_hint": "High"
+        }
+      ]
+    }
+  ]
+}

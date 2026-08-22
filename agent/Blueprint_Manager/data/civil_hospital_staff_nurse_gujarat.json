@@ -1,0 +1,175 @@
+{
+  "exam_id": "civil_hospital_staff_nurse_gujarat",
+  "title": "Gujarat Civil Hospital Staff Nurse Examination (COH Pattern — Ahmedabad / Surat / Vadodara / Rajkot)",
+  "title_gu": "ગુજરાત સિવિલ હોસ્પિટલ સ્ટાફ નર્સ સ્પર્ધાત્મક પરીક્ષા (COH પેટર્ન — અમદાવાદ / સુરત / વડોદરા / રાજકોટ)",
+  "conducting_body": "Commissionerate of Health (COH), Medical Services & Medical Education, Gujarat",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "written",
+  "department": "nursing",
+  "total_questions": 210,
+  "total_marks": 210.0,
+  "rules": {
+    "negative_marking": 0.25,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 240,
+    "pass_percentage": 40.0
+  },
+  "supported_languages": ["en", "gu", "hi"],
+  "subjects": [
+    {
+      "id": "med_surg_tertiary_icu_burns",
+      "name": "Paper I: Medical-Surgical Nursing, Critical Care, Burns & Emergency Shock",
+      "name_gu": "પેપર-૧: મેડિકલ-સર્જિકલ નર્સિંગ, ક્રિટિકલ કેર, દાઝેલા દર્દીની સારવાર અને ઇમરજન્સી શોક સંભાળ",
+      "default_question_count": 30,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "hypovolemic_shock_urine_output",
+          "name": "Hypovolemic Shock Management (Leg Elevation, Vital Monitoring), Normal Urine Output (≥ 0.5 mL/kg/hr) & Fluid Therapy",
+          "name_gu": "હાઇપોવોલેમિક શોક સારવાર (પગ ઊંચા રાખવા, વાઇટલ્સ મોનિટરિંગ), સામાન્ય યુરીન આઉટપુટ (≥ ૦.૫ મિલી/કિલો/કલાક) અને આઇવી ફ્લુઇડ",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "burns_rule_of_nines_parkland",
+          "name": "Burns Surface Area Estimation (Rule of Nines), Parkland Fluid Resuscitation Formula (4 mL/kg/%BSA) & Wound Dressings",
+          "name_gu": "દાઝેલા દર્દીની તપાસ (રૂલ ઓફ ૯), પાર્કલેન્ડ ફ્લુઇડ રિસસિટેશન ફોર્મ્યુલા અને પાટાપીંડી પદ્ધતિઓ",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "ecg_leads_postop_atelectasis",
+          "name": "12-Lead ECG Electrode Placement (V1 at 4th ICS Right Sternal Border) & Post-op Deep Breathing / Coughing (Atelectasis Prevention)",
+          "name_gu": "૧૨-લીડ ઇસીજી ઇલેક્ટ્રોડ ગોઠવણી (V1 ચોથી ઇન્ટરકોસ્ટલ સ્પેસ) અને ઓપરેશન પછી શ્વાસોચ્છવાસ કસરતો (ન્યુમોનિયા અટકાવ)",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "fundamentals_infection_control_first_aid",
+      "name": "Paper I: Fundamentals of Nursing, Catheterization, Infection Control & First Aid",
+      "name_gu": "પેપર-૧: નર્સિંગના પાયાના સિદ્ધાંતો, કેથેટરાઇઝેશન, ઇન્ફેક્શન કંટ્રોલ અને પ્રાથમિક સારવાર",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "foley_catheter_iv_cannula",
+          "name": "Foley Indwelling Urinary Catheter Protocol, IV Cannula Color Gauges & Sterile Catheter Insertion Care",
+          "name_gu": "ફોલી કેથેટર પ્રોટોકોલ (મૂત્રાશય નિકાલ), આઇવી કેન્યુલા કલર ગેજ અને જંતુમુક્ત કેથેટર સંભાળ",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "asepsis_bmwm_hospital_safety",
+          "name": "Biomedical Waste Management (BMWM 2016) Color Bins, Needle Stick Injury Protocol & Autoclaving Standards",
+          "name_gu": "બાયોમેડિકલ કચરા નિકાલ (BMWM 2016), સોય વાગવાની ઇજામાં સુરક્ષા પગલાં અને ઓટોક્લેવિંગ ધોરણો",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "obstetrics_midwifery_gynae",
+      "name": "Paper I: Midwifery, Obstetrical Nursing & Tertiary Maternal Care",
+      "name_gu": "પેપર-૧: મિડવાઇફરી, પ્રસૂતિશાસ્ત્ર અને તૃતીય કક્ષાની માતા સંભાળ",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "eclampsia_pph_partograph",
+          "name": "Eclampsia Management (MgSO4 Toxicity & Calcium Gluconate Antidote), Postpartum Hemorrhage (PPH) & Partograph Alert Lines",
+          "name_gu": "એક્લેમ્પસિયા (MgSO4 પ્રોટોકોલ અને કેલ્શિયમ ગ્લુકોનેટ એન્ટિડોટ), PPH રક્તસ્ત્રાવ અને પાર્ટોગ્રાફ એલર્ટ લાઇન",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "pediatric_neonatal_icu",
+      "name": "Paper I: Pediatric & Neonatal Intensive Care Nursing (NICU)",
+      "name_gu": "પેપર-૧: બાળરોગ અને એનઆઇસીયુ (NICU) ક્રિટિકલ કેર નર્સિંગ",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "neonatal_resuscitation_phototherapy",
+          "name": "Neonatal Resuscitation Program (NRP), APGAR Scoring at 1 and 5 minutes, Neonatal Jaundice & Phototherapy Protocols",
+          "name_gu": "નવજાત શિશુ પુનર્જીવન (NRP), એપ્ગાર સ્કોર, નવજાતનો કમળો અને ફોટોથેરાપી સારવાર પદ્ધતિ",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "community_health_nursing",
+      "name": "Paper I: Community Health Nursing & Gujarat State Health Schemes",
+      "name_gu": "પેપર-૧: સમુદાય આરોગ્ય નર્સિંગ અને ગુજરાત રાજ્યની સ્વાસ્થ્ય યોજનાઓ",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "uip_cold_chain_pmjay",
+          "name": "National UIP Immunization, Vaccine Cold Chain Storage, PMJAY-MAA Scheme & Communicable Disease Control",
+          "name_gu": "રાષ્ટ્રીય રસીકરણ (UIP), કોલ્ડ ચેઇન સંગ્રહ, પીએમજેએવાય-મા યોજના અને ચેપી રોગોનું નિયંત્રણ",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "mental_health_psychiatric",
+      "name": "Paper I: Mental Health & Psychiatric Nursing",
+      "name_gu": "પેપર-૧: માનસિક આરોગ્ય અને મનોચિકિત્સા નર્સિંગ",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "psychiatric_disorders_therapy",
+          "name": "Major Psychiatric Disorders (Schizophrenia, Depression, Bipolar), Therapeutic Communication & Psychotropic Drugs",
+          "name_gu": "માનસિક રોગો (સ્કિઝોફ્રેનિયા, ડિપ્રેશન), નર્સ-દર્દી વાતચીત પદ્ધતિઓ અને મનોચિકિત્સા દવાઓ",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "gujarati_grammar_paper2",
+      "name": "Paper II: Gujarati Grammar (વ્યાકરણ - 40 Marks Quota)",
+      "name_gu": "પેપર-૨: ગુજરાતી વ્યાકરણ (૪૦ ગુણ)",
+      "default_question_count": 40,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "sandhi_samas_alankar_chhand",
+          "name": "Sandhi, Samas, Alankar, Chhand, Jodni, Krudant, Nipat, Vakya Parivartan (Kartari, Karmani, Prerak)",
+          "name_gu": "સંધિ, સમાસ, અલંકાર, છંદ, જોડણી, કૃદંત, નિપાત અને વાક્ય પરિવર્તન (કર્તરિ, કર્મણિ, ભાવે, પ્રેરક)",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "gujarati_comprehension_literature",
+      "name": "Paper II: Gujarati Literature & Reading Comprehension (સાહિત્ય - 30 Marks)",
+      "name_gu": "પેપર-૨: ગુજરાતી સાહિત્ય અને ગદ્યાર્થગ્રહણ (૩૦ ગુણ)",
+      "default_question_count": 30,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "gujarati_authors_poets_works",
+          "name": "Famous Gujarati Authors, Poets, Pen Names (Takhallus), Literary Awards (Gyanpith, Sahitya Akademi) & Unseen Passages",
+          "name_gu": "પ્રખ્યાત ગુજરાતી સાહિત્યકારો, કવિઓ, તખલ્લુસ (ઉપનામ), સાહિત્યિક પુરસ્કારો અને અપરિચિત ગદ્યખંડ",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "gujarati_idioms_vocabulary",
+      "name": "Paper II: Gujarati Idioms, Proverbs & Vocabulary (શબ્દભંડોળ - 20 Marks)",
+      "name_gu": "પેપર-૨: રૂઢિપ્રયોગો, કહેવતો અને શબ્દભંડોળ (૨૦ ગુણ)",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "rudhiprayog_kahevat_shabd",
+          "name": "Rudhiprayog, Kahevat, Shabd Samuh Mate Ek Shabd, Samanarthi & Viruddharthi Words",
+          "name_gu": "રૂઢિપ્રયોગો, કહેવતો, શબ્દસમૂહ માટે એક શબ્દ, સમાનાર્થી અને વિરુદ્ધાર્થી શબ્દો",
+          "weightage_hint": "High"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+# Complete Guide: All Nursing Exams for BSc Nursing Candidates (Gujarat Focus)
+
+*Compiled from official notifications and current exam-prep sources, August 2026. Syllabi and vacancy numbers change every recruitment cycle — always cross-check the latest official notification (OJAS, GPSSB, GSSSB, NHM Gujarat, respective board websites) before final preparation.*
+
+---
+
+## HOW THIS GUIDE IS ORGANIZED
+
+1. **Part A — Gujarat State-Level Government Exams** (state govt, panchayat, municipal, PSU hospitals)
+2. **Part B — Gujarat Higher Education Entrance Exams** (MSc Nursing, PhD Nursing, teaching posts)
+3. **Part C — Central/All-India Exams open to Gujarat-based BSc Nursing candidates** (Railways, ESIC, AIIMS, Army, Central Armed Police Forces, PSU hospitals)
+4. **Part D — Registration/Licensing exam** (Gujarat Nursing Council)
+5. Quick-reference subject list common to almost every nursing exam
+
+---
+
+## PART A — GUJARAT STATE-LEVEL EXAMS
+
+### A1. GSSSB Staff Nurse (Class-III) — Gujarat Subordinate Service Selection Board
+**Conducting body:** GSSSB | **Eligibility:** BSc Nursing (Regular) or GNM Diploma
+**Pattern:** 210 marks, 210 MCQs, 3 hours, negative marking 0.25 per wrong answer.
+
+- **Part A – General Studies (90 marks):** Gujarati Language, English Language, Reasoning (Blood Relations, Venn Diagrams, Data Interpretation, Data Sufficiency), Quantitative Aptitude (Number Systems, Percentage, Profit & Loss, Ratio, Time & Work), General Knowledge (Gujarat + India), Current Affairs (health-sector focus)
+- **Part B – Nursing Technical Subjects (120 marks):** Fundamentals of Nursing, Medical-Surgical Nursing, Midwifery & Obstetrical Nursing, Paediatric Nursing, Mental Health/Psychiatric Nursing, Community Health Nursing
+
+*(Note: a 2026 GSSSB notification also ran a separate Staff Nurse–Ayurveda stream with the same pattern but Ayurvedic Nursing technical content — check the specific advertisement number.)*
+
+### A2. Gujarat Commissionerate of Health (COH) Staff Nurse
+**Conducting body:** Commissionerate of Health, Govt. of Gujarat
+**Eligibility:** BSc Nursing (Regular) / GNM Diploma; ANM/FHW with 10 yrs regular govt/panchayat service also eligible
+**Pattern:** Two papers — Paper I (Hindi + English) and Paper II (Gujarati only), 120 minutes each, 0.25 negative marking.
+
+- **Nursing Subjects (Paper I core):** Fundamentals of Nursing, Medical Surgical Nursing, Midwifery & Paediatric Nursing, Mental Health & Psychiatric Nursing, Community Health Nursing
+- **Gujarati Language Paper (Paper II):** Gujarati Language (30), Gujarati Grammar (40), Gujarati Literature (30)
+
+### A3. GMERS (Gujarat Medical Education & Research Society) Staff Nurse
+**Conducting body:** Individual GMERS Medical College Hospitals (Valsad, Sola, Gandhinagar, Vadodara, Junagadh, Himmatnagar, Rajpipla, Porbandar, Dharpur-Patan, etc.)
+**Eligibility:** BSc Nursing / GNM, valid Gujarat Nursing Council registration
+**Selection:** Varies by hospital and post type — many contract-basis posts (e.g., under National/State health programmes) are **merit-based on qualification/experience with NO written exam**, via document verification through the Arogyasathi portal. Regular/permanent GMERS cadre posts may include a written test similar to COH/GSSSB pattern. Always check the specific hospital's advertisement.
+
+### A4. GPSC Nursing Services (Class-1/Class-2) — Nursing Superintendent, Nursing Tutor/Lecturer
+**Conducting body:** Gujarat Public Service Commission
+**Eligibility:** BSc Nursing / MSc Nursing (for teaching cadre posts, MSc Nursing + INC eligibility required), with specified years of clinical/teaching experience
+**Posts under this umbrella:** Nursing Superintendent, Lecturer (Senior Scale) – Gujarat Nursing Services Class-1, Lecturer (Selection Scale) – Gujarat Nursing Services Class-1, Matron, Deputy Nursing Superintendent
+**Pattern:** GPSC posts generally follow Prelim (objective) + Mains (may be objective or descriptive depending on post) + Interview. Class-1/2 technical posts are usually a single objective paper of ~100–200 marks covering:
+
+- Core Nursing subjects relevant to the post (Nursing Administration & Management, Nursing Education, Medical-Surgical Nursing, Community Health Nursing, Obstetric & Gynaecological Nursing, Paediatric Nursing, Psychiatric Nursing, Nursing Research & Statistics)
+- General Knowledge of Gujarat & India, Current Affairs
+- General Gujarati & English
+
+*(Exact syllabus is published separately for each advertisement number on gpsc.gujarat.gov.in — download the specific "SLB" syllabus PDF for the post you're targeting.)*
+
+### A5. GPSC Psychiatrist/Specialist & other Class-1 Health & Medical Services posts
+Occasionally GPSC releases specialist nursing-adjacent posts (e.g., Public Health Nurse Class-1/2 supervisory cadre) — eligibility and pattern mirror A4; check GPSC's live advertisement list each cycle.
+
+### A6. NHM Gujarat — Community Health Officer (CHO)
+**Conducting body:** National Health Mission, Gujarat (State Health Society)
+**Eligibility:** BSc Nursing / Post Basic BSc Nursing (GNM candidates need Certificate in Community Health bridge course), registered with Gujarat Nursing Council
+**Role:** Mid-level healthcare provider at Health & Wellness Centres (Ayushman Arogya Mandir) under Ayushman Bharat
+**Pattern:** Written CBT exam (MCQ), state-specific weightage.
+
+- Basic Nursing concepts, patient care & nursing ethics
+- Human body structure & functions (Anatomy/Physiology)
+- Pharmacology — drug administration, dosage, side effects
+- Public Health, Epidemiology, Health promotion
+- Pre/post-operative care, wound management, infection control
+- Maternal & Child Health — antenatal/postnatal care
+- Child Health & Paediatric diseases
+- Mental Health disorders, counselling, psychiatric care
+- Health education & communication skills
+- Government health schemes, National Health Programmes, current healthcare developments
+
+### A7. NHM Gujarat / GPSSB — Other allied nursing-adjacent posts
+BSc Nursing candidates are also eligible (depending on notification) for:
+- **ANM / Multi-Purpose Health Worker (Female)** posts — though normally diploma-level, BSc Nursing candidates are not barred
+- **Health Supervisor / Female Health Supervisor**
+- **District/Taluka Programme posts** under National programmes (RBSK — Rashtriya Bal Swasthya Karyakram, NTEP-TB, NVBDCP) — these are contractual with qualification-based or light-MCQ selection
+
+Syllabus overlaps heavily with A6 (Community Health Nursing + General Knowledge + Gujarati/English).
+
+### A8. Municipal Corporation Staff Nurse Exams (AMC, SMC, VMC, RMC)
+**Conducting bodies:** Ahmedabad Municipal Corporation (AMC), Surat Municipal Corporation (SMC), Vadodara Municipal Corporation (VMC), Rajkot Municipal Corporation (RMC) — each recruits independently for their municipal hospitals/health posts (Staff Nurse, FHW, MPHW, Lab Technician etc.)
+**Eligibility:** BSc Nursing / GNM + Gujarat Nursing Council registration
+**Pattern (AMC example):** 200 questions / 180 minutes, two papers — Paper I (Nursing technical) + Paper II (English/Gujarati language)
+
+- **Nursing technical syllabus:** Fundamentals of Nursing, Medical-Surgical Nursing, Nursing Management, Community Health Nursing, Environmental Hygiene, Computers in Nursing, Paediatric Nursing, Psychiatric/Mental Health Nursing, Microbiology, Psychology, Clinical Pathology, Pharmacology, Biochemistry, Personal Hygiene, Health Education & Community Pharmacy
+- **Language paper:** English grammar & comprehension, Gujarati grammar & comprehension
+
+### A9. GSSSB / Gujarat State Nursing Tutor & Paramedical Lecturer posts
+Periodically advertised for GNM/ANM training school tutors. Eligibility: BSc Nursing + teaching experience, sometimes MSc Nursing preferred. Pattern similar to A1/A4 with added emphasis on Nursing Education & Teaching Methodology.
+
+### A10. Gujarat Cooperative Milk / PSU & Corporate Hospital nurse recruitment
+Non-government but Gujarat-based large employers (e.g., corporate/trust hospitals such as Civil Hospital-run trusts, private university hospitals) run their own written test + interview, generally modelled on the AMC/GSSSB technical syllabus. These are institution-specific, not centrally standardized.
+
+---
+
+## PART B — GUJARAT HIGHER-EDUCATION / PG ENTRANCE EXAMS (for career progression)
+
+### B1. Gujarat University PG Nursing Entrance Exam (MSc Nursing)
+**Conducting body:** Gujarat University (Ahmedabad), on behalf of INC-affiliated colleges across Gujarat
+**Eligibility:** BSc Nursing / BSc (Hons) Nursing / Post Basic BSc Nursing with min. 55% (50% for reserved categories), Gujarat Nursing Council registration
+**Pattern:** Computer-based or classroom MCQ test, English medium only, syllabus as per Indian Nursing Council (INC) + Gujarat University UG syllabus, single-response objective (2 marks correct, 0 for wrong/blank/multiple).
+
+**Specializations/subjects tested (candidate chooses specialty at counselling, questions drawn from BSc Nursing core subjects):**
+- Medical-Surgical Nursing
+- Obstetrics & Gynaecological Nursing
+- Child Health (Paediatric) Nursing
+- Mental Health (Psychiatric) Nursing
+- Community Health Nursing
+- Nursing Education
+- Nursing Management/Administration
+- Research & Biostatistics fundamentals
+
+### B2. Other Gujarat university PG Nursing entrances
+Several Gujarat private/deemed universities (Sumandeep Vidyapeeth-Vadodara, Vidhyadeep University-Surat, VNSGU-Surat, CHARUSAT, Parul University, GTU-affiliated colleges) conduct their own MSc Nursing entrance under the same broad INC-syllabus framework, or admit via merit of UG marks + institutional test. Check each university's admission cell directly.
+
+### B3. PhD Nursing / MPhil Nursing entrance (Gujarat universities)
+For candidates with MSc Nursing, Gujarat University and select private universities conduct a Research Entrance Test (RET) covering: Research Methodology & Biostatistics, Nursing specialty knowledge, and a research proposal/interview.
+
+---
+
+## PART C — CENTRAL / ALL-INDIA EXAMS OPEN TO GUJARAT CANDIDATES
+
+*(Not Gujarat-specific, but heavily used by Gujarat BSc Nursing graduates for government-sector jobs; included since "all possible exams a BSc Nursing candidate can appear for" naturally includes these.)*
+
+### C1. AIIMS NORCET (Nursing Officer Recruitment Common Eligibility Test)
+**Eligibility:** BSc Nursing OR GNM + 1 yr experience, registered nurse
+**Pattern:** Two stages —
+- **Prelims:** 100 MCQs / 100 marks / negative marking 1/3 — 80 Nursing + 20 General Knowledge & Aptitude (qualifying only)
+- **Mains:** 160 MCQs / 160 marks, purely Nursing subjects, 4 sections of 45 min each (forms merit list)
+
+**Nursing subjects covered:** Fundamentals of Nursing, Medical-Surgical Nursing (+ Pathology & Pharmacology), Nursing Education, Paediatric Nursing, Mental Health Nursing, Nursing Management, Nursing Research & Statistics, Obstetrics & Gynaecological Nursing, Community Health Nursing, Anatomy, Physiology, Psychology, Sociology, Nutrition & Dietetics, Microbiology, Biochemistry
+**General Awareness/Aptitude (Prelims only):** Current Affairs, Percentage/Profit-Loss/Ratio/Time-Distance, Reasoning, Indian Polity/Geography/Science basics
+
+### C2. RRB (Railway Recruitment Board) Staff Nurse / Nursing Superintendent
+**Eligibility:** GNM or BSc Nursing, Nursing Council registration
+**Pattern:** CBT, 100 questions/100 marks, 90 min, negative marking 1/3
+- **Professional (Nursing) Knowledge — 70 marks:** Anatomy & Physiology, Microbiology, Biochemistry, Fundamentals of Nursing, Medical-Surgical Nursing, Midwifery & Gynaecological Nursing, Paediatric Nursing, Mental Health Nursing, Community Health Nursing, Environmental Hygiene, Nutrition, Pharmacology, Nursing Management
+- **General Aptitude — 30 marks:** General Intelligence & Reasoning, General Science, General Arithmetic, Current Affairs
+
+### C3. ESIC (Employees' State Insurance Corporation) Staff Nurse / Nursing Officer
+**Eligibility:** BSc Nursing (or GNM+experience per post), Nursing Council registration
+**Pattern:** Objective MCQ, negative marking 0.25–0.33 depending on post
+- **Technical (Nursing):** Anatomy & Physiology, Microbiology, Psychology, Sociology, Fundamentals of Nursing, First Aid, Personal & Environmental Hygiene, Health Education & Communication, Nutrition, Community Health Nursing, Medical-Surgical Nursing I & II, Mental Health/Psychiatric Nursing, Computers in Nursing
+- **General/English section** as per post level
+
+### C4. UPSC ESIC Nursing Officer (Central recruitment via UPSC/SSC)
+Similar syllabus to C3 but includes an expanded list: Nursing Foundation, Medical-Surgical Nursing (Pathology + Pharmacology), Nursing Education (incl. e-technology), Paediatric Nursing, Mental Health Nursing, Nursing Management, Nursing Research & Statistics, Obstetrics & Gynae Nursing, Community Health Nursing, Anatomy, Physiology, Psychology, Sociology, Nutrition, Microbiology, Biochemistry.
+
+### C5. Military Nursing Service (MNS) — Indian Army
+Two distinct pathways relevant to a BSc-qualified candidate:
+1. **MNS BSc (Hons) Nursing course entry** (for 12th-pass candidates via NEET-UG score + ToGIGE CBT + interview) — this is an *entry route into* BSc Nursing, not for candidates who already hold the degree.
+2. **Direct Nursing Officer/Staff Nurse recruitment in Armed Forces Medical Services (AFMS) hospitals** — separate periodic notifications for BSc Nursing graduates with Nursing Council registration; selection via written test (Nursing subjects) + interview + medical fitness.
+
+*(ToGIGE test itself — General Intelligence + General English, 10+2 PCB-level science — applies only to the student-entry route above, not to already-qualified BSc Nurses seeking direct officer recruitment.)*
+
+### C6. Central Armed Police Forces / Defence Nursing Officer posts (BSF, CRPF, CISF, Coast Guard Composite Hospitals)
+Periodic notifications for Nursing Officer/Staff Nurse in CAPF-run hospitals; eligibility BSc Nursing/GNM + registration; written test on core nursing subjects similar to C3, plus General Knowledge and physical/medical standards specific to paramilitary hospitals.
+
+### C7. PSU/Autonomous Hospital Nurse recruitment (pan-India, open to Gujarat candidates)
+Examples: PGIMER, RML Hospital, Safdarjung Hospital, ONGC Hospital, SAIL/steel-plant hospitals, ISRO/DRDO medical wings, Employees' Provident Fund Organisation hospitals. Each conducts its own written test broadly mirroring the AIIMS/ESIC nursing-subject syllabus above.
+
+### C8. SSC / UPSC combined nursing-adjacent posts
+Occasionally SSC and other central boards include Nursing Officer vacancies within combined "paramedical" or "scientific assistant" recruitment drives — always institution-specific; syllabus follows the standard nursing-subject list.
+
+---
+
+## PART D — REGISTRATION / LICENSING
+
+### D1. Gujarat Nursing Council (GNC) Registration
+Not a competitive "exam" in the recruitment sense, but **mandatory** before practicing or applying to any post above: BSc Nursing graduates must register with the Gujarat Nursing Council (state nursing council) after their INC-recognized degree to receive an RNRM (Registered Nurse & Registered Midwife) number. This registration number is a prerequisite eligibility document for every exam listed in Parts A–C.
+
+### D2. Certificate in Community Health (CPHC) Bridge Course
+Required (if not already covered by the BSc curriculum) before appearing for CHO (A6) roles in some notifications — offered via IGNOU/state health mission partner institutes.
+
+---
+
+## QUICK-REFERENCE: SUBJECTS THAT REPEAT ACROSS NEARLY EVERY NURSING EXAM
+
+| Category | Subjects |
+|---|---|
+| **Core clinical nursing** | Fundamentals of Nursing, Medical-Surgical Nursing, Community Health Nursing, Obstetric & Gynaecological/Midwifery Nursing, Paediatric Nursing, Mental Health/Psychiatric Nursing |
+| **Basic sciences** | Anatomy, Physiology, Microbiology, Biochemistry, Pharmacology, Pathology, Nutrition & Dietetics |
+| **Behavioural/allied** | Psychology, Sociology |
+| **Professional/management** | Nursing Education, Nursing Management/Administration, Nursing Research & Statistics, Computers in Nursing |
+| **General/aptitude papers** | General Knowledge (India + Gujarat for state exams), Current Affairs, Reasoning, Quantitative Aptitude, English Language, Gujarati Language (state exams only) |
+
+**Bottom line for exam strategy:** if you master your BSc Nursing core subjects (Fundamentals, Med-Surg, OBG, Paeds, Psychiatric, Community Health) plus Anatomy/Physiology/Pharmacology/Microbiology and keep Gujarati + English + basic GK/reasoning sharp, you're syllabus-ready for roughly 90% of every exam listed above — the differences are mostly in weightage and the state-language paper.
+
+---
+*Sources: GSSSB, GPSC, NHM Gujarat, Gujarat University, AMC, AIIMS, RRB, ESIC and Indian Army official notifications and current (2026) exam-prep aggregator sites (Toppersexam, Adda247, Testbook, PW, nprep, freshersnow) — cross-verify against the live official PDF for your target exam before finalizing your study plan.*

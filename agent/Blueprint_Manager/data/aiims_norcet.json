@@ -1,0 +1,63 @@
+{
+  "exam_id": "aiims_norcet",
+  "title": "AIIMS NORCET Nursing Officer Recruitment Common Eligibility Test",
+  "title_gu": "એમ્સ નોરસેટ (AIIMS NORCET) નર્સિંગ ઓફિસર રાષ્ટ્રીય ભરતી પરીક્ષા",
+  "conducting_body": "All India Institute of Medical Sciences (AIIMS New Delhi / Rajkot / Pan-India)",
+  "notification_cycle": "NORCET-7 / 2025-26",
+  "version": "1.0",
+  "stage": "prelims_mains",
+  "total_questions": 100,
+  "total_marks": 100.0,
+  "rules": {
+    "negative_marking": 0.333,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 90,
+    "pass_percentage": 50.0
+  },
+  "supported_languages": ["en", "gu", "hi"],
+  "subjects": [
+    {
+      "id": "norcet_clinical_nursing_core",
+      "name": "Clinical Nursing Core (Med-Surg, ICU, OT & Critical Care)",
+      "name_gu": "ક્લિનિકલ નર્સિંગ કોર (મેડિકલ-સર્જિકલ, ICU, ઓપરેશન થિયેટર)",
+      "default_question_count": 35,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "norcet_cvs_neuro_emergency", "name": "ECG Interpretation, Cardiac Arrest Algorithms (ACLS), Stroke Management (rtPA), GCS Coma Scale", "name_gu": "ઇસીજી વિશ્લેષણ, ACLS અલ્ગોરિધમ્સ, સ્ટ્રોક અને કોમા સ્કેલ", "weightage_hint": "High"},
+        {"id": "norcet_fluids_burns_abg", "name": "Acid-Base Disorders (ABG Analysis), Parkland Formula (Burns), IV Fluids & Electrolyte Imbalances", "name_gu": "એસિડ-બેઝ અસંતુલન (ABG), દાઝેલા દર્દીની સારવાર, ઇલેક્ટ્રોલાઇટ વિકૃતિઓ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "norcet_obstetrics_pediatrics",
+      "name": "Obstetric, Gynecological, Pediatric & Neonatal Nursing",
+      "name_gu": "મિડવાઇફરી, ગાયનેકોલોજી, બાળરોગ અને એનઆઈસીયુ નર્સિંગ",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "norcet_eclampsia_pph_partograph", "name": "Eclampsia (MgSO4 Toxicity & Antidote), PPH Management, Partograph Interpretation, APGAR Score", "name_gu": "એક્લેમ્પસિયા MgSO4 પ્રોટોકોલ, PPH રક્તસ્ત્રાવ, પાર્ટોગ્રાફ અને અપ્ગાર સ્કોર", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "norcet_pharmacology_infections",
+      "name": "Clinical Pharmacology, Dosages & Infection Control",
+      "name_gu": "ક્લિનિકલ ફાર્માકોલોજી, દવા માત્રા ગણતરી અને ચેપ નિયંત્રણ",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "norcet_drug_calculations_antidotes", "name": "IV Drop Rate Calculation, Emergency Drug Antidotes (Naloxone, Atropine, Protamine), High Alert Drugs", "name_gu": "દવા માત્રા/ડ્રોપ રેટ ગણતરી, ઇમરજન્સી એન્ટિડોટ્સ (નેલોક્ઝોન, એટ્રોપિન)", "weightage_hint": "High"},
+        {"id": "norcet_bmwm_sterilization", "name": "BMWM 2016 Color Bins, Hospital Acquired Infections (HAI/VAP/CAUTI/CLABSI), Autoclaving", "name_gu": "બાયોમેડિકલ કચરા નિકાલ, હોસ્પિટલ ચેપ અટકાવ (VAP/CAUTI), ઓટોક્લેવિંગ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "norcet_general_awareness_aptitude",
+      "name": "General Awareness, Clinical Reasoning & Quantitative Aptitude",
+      "name_gu": "સામાન્ય જ્ઞાન, તાર્કિક કસોટી અને ગણિત (20 Marks Prelims Quota)",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "norcet_health_current_reasoning", "name": "National Health Schemes (Ayushman Bharat PMJAY), Logical Reasoning, Blood Relations, Percentages", "name_gu": "રાષ્ટ્રીય આરોગ્ય યોજનાઓ, તર્કશક્તિ, સંબંધો અને ગણિત", "weightage_hint": "High"}
+      ]
+    }
+  ]
+}

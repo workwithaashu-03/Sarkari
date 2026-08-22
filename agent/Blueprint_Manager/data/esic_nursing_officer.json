@@ -1,0 +1,62 @@
+{
+  "exam_id": "esic_nursing_officer",
+  "title": "ESIC / UPSC Nursing Officer Recruitment Examination",
+  "title_gu": "ઈએસઆઈસી (ESIC) / યુપીએસસી નર્સિંગ ઓફિસર ભરતી પરીક્ષા",
+  "conducting_body": "Employees State Insurance Corporation (ESIC) & UPSC",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "written",
+  "total_questions": 125,
+  "total_marks": 125.0,
+  "rules": {
+    "negative_marking": 0.333,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 120,
+    "pass_percentage": 45.0
+  },
+  "supported_languages": ["en", "gu", "hi"],
+  "subjects": [
+    {
+      "id": "esic_nursing_foundation_medsurg",
+      "name": "Nursing Foundations, Medical-Surgical Nursing & ICU Care",
+      "name_gu": "નર્સિંગ ફાઉન્ડેશન, મેડિકલ-સર્જિકલ નર્સિંગ અને ક્રિટિકલ કેર",
+      "default_question_count": 45,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "esic_vitals_wound_cpr", "name": "Vital Signs, Wound Healing (Surgical Asepsis), CPR BLS/ACLS Guidelines, Fluid Therapy", "name_gu": "વાઇટલ સાઇન્સ, ઘા રુઝાવવાની સંભાળ, સીપીઆર અને ફ્લુઇડ થેરાપી", "weightage_hint": "High"},
+        {"id": "esic_cardiac_resp_neuro", "name": "Acute Coronary Syndrome, COPD, Mechanical Ventilation, Shock & Stroke Management", "name_gu": "હૃદયરોગ, શ્વસનતંત્ર, વેન્ટિલેટર સંભાળ અને સ્ટ્રોક સારવાર", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "esic_mch_pediatrics",
+      "name": "Maternal & Child Health, Midwifery & Pediatric Resuscitation",
+      "name_gu": "માતૃ અને બાળ આરોગ્ય, મિડવાઇફરી અને પીડિયાટ્રિક રિસસિટેશન",
+      "default_question_count": 35,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "esic_labor_eclampsia_pph", "name": "Normal & High-Risk Obstetrics (Eclampsia, PPH, Placenta Previa), Neonatal Care, APGAR Score", "name_gu": "સગર્ભાવસ્થા, એક્લેમ્પસિયા, પીપીએચ, નવજાત શિશુ અપ્ગાર સ્કોર", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "esic_community_health_esic_act",
+      "name": "Community Health Nursing, Epidemiology & ESI Act Benefits",
+      "name_gu": "કમ્યુનિટી હેલ્થ, રોગચાળો નિયંત્રણ અને ESI એક્ટ સ્વાસ્થ્ય લાભો",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "esic_schemes_occupational_health", "name": "ESI Act Cash & Medical Benefits, Occupational Diseases, UIP Immunization Schedule, BMWM 2016", "name_gu": "ESI એક્ટ લાભો, વ્યવસાયિક રોગો, રસીકરણ કાર્યક્રમ અને બાયોમેડિકલ કચરા નિકાલ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "esic_general_awareness_reasoning",
+      "name": "General Awareness, Aptitude & Basic Sciences",
+      "name_gu": "સામાન્ય જ્ઞાન, રીઝનિંગ, સામાન્ય વિજ્ઞાન (20 Marks)",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "esic_gk_reasoning_sciences", "name": "Anatomy/Physiology Basics, Pharmacology Dosage Rules, Logical Reasoning, Current Healthcare Events", "name_gu": "શરીરરચના, ફાર્માકોલોજી ગણતરી, રીઝનિંગ અને કરંટ અફેર્સ", "weightage_hint": "High"}
+      ]
+    }
+  ]
+}

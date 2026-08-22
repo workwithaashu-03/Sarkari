@@ -1,0 +1,76 @@
+{
+  "exam_id": "nhm_gujarat_cho",
+  "title": "NHM Gujarat Community Health Officer (CHO) Recruitment Exam",
+  "title_gu": "રાષ્ટ્રીય સ્વાસ્થ્ય મિશન ગુજરાત - કોમ્યુનિટી હેલ્થ ઓફિસર (CHO) ભરતી પરીક્ષા",
+  "conducting_body": "National Health Mission (NHM) Gujarat State Health Society",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "written",
+  "total_questions": 100,
+  "total_marks": 100.0,
+  "rules": {
+    "negative_marking": 0.25,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 120,
+    "pass_percentage": 50.0
+  },
+  "supported_languages": ["en", "gu"],
+  "subjects": [
+    {
+      "id": "maternal_child_health_cho",
+      "name": "Maternal & Child Health (RMNCH+A)",
+      "name_gu": "માતા અને બાળ સ્વાસ્થ્ય સંભાળ (RMNCH+A)",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "anc_pnc_tracking", "name": "Antenatal & Postnatal Care, TeCHO+ Registration, High-Risk Pregnancy", "name_gu": "સગર્ભા-ધાત્રી માતાઓની સંભાળ, ટેકો પ્લસ એપ નોંધણી, જોખમી સગર્ભાવસ્થા", "weightage_hint": "High"},
+        {"id": "newborn_imnci", "name": "Newborn Care, IMNCI Protocols, Kangaroo Mother Care & Low Birth Weight", "name_gu": "નવજાત શિશુ સંભાળ, IMNCI ગાઈડલાઈન્સ, કાંગારૂ મધર કેર (KMC)", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "communicable_non_communicable_diseases",
+      "name": "Communicable & Non-Communicable Diseases (NCDs)",
+      "name_gu": "ચેપી અને બિનચેપી રોગોનું નિયંત્રણ (NCD)",
+      "default_question_count": 25,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "ncd_screening", "name": "NCD Screening (Hypertension, Diabetes, Oral/Breast/Cervical Cancer Screening)", "name_gu": "બિનચેપી રોગોની તપાસ (હાઈપરટેન્શન, ડાયાબિટીસ, કેન્સર સ્ક્રીનિંગ)", "weightage_hint": "High"},
+        {"id": "national_programs_tb_malaria", "name": "NTEP (TB), National Vector Borne Disease Control (NVBDCP), Leprosy, HIV", "name_gu": "રાષ્ટ્રીય ક્ષય નિયંત્રણ (NTEP), મેલેરિયા, ડેન્ગ્યુ, રક્તપિત્ત", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "immunization_nutrition_sanitation",
+      "name": "Universal Immunization (UIP), Nutrition & Environmental Health",
+      "name_gu": "સાર્વત્રિક રસીકરણ (UIP), પોષણ અને પર્યાવરણીય સ્વચ્છતા",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "uip_cold_chain", "name": "National Immunization Schedule (UIP), Cold Chain Equipment (ILR, Deep Freezer)", "name_gu": "રાષ્ટ્રીય રસીકરણ કાર્યક્રમ, કોલ્ડ ચેઈન સાધનો, રસીકરણ પદ્ધતિઓ", "weightage_hint": "High"},
+        {"id": "poshan_anemia_mukta", "name": "POSHAN Abhiyaan, Anemia Mukt Bharat (IFA Tablets), SAM/MAM Child Nutrition", "name_gu": "પોષણ અભિયાન, એનિમિયા મુક્ત ભારત (આયર્ન ગોળીઓ), કુપોષણ નિવારણ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "gujarat_flagship_health_schemes",
+      "name": "Gujarat Flagship Health Schemes & HWC Leadership",
+      "name_gu": "ગુજરાત સરકારની આરોગ્ય યોજનાઓ અને આયુષ્માન આરોગ્ય મંદિર સંચાલન",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "pmjay_maa_chiranjeevi", "name": "PMJAY-MA (₹10 Lakh Cashless), Chiranjeevi Yojana, Bal Sakha, KPSY Schemes", "name_gu": "પીએમજેએવાય-મા યોજના (₹૧૦ લાખ સહાય), ચિરંજીવી, બાળ સખા યોજના", "weightage_hint": "High"},
+        {"id": "hwc_ayushman_mandir", "name": "Ayushman Arogya Mandir (HWC) Service Packages, Teleconsultation (e-Sanjeevani)", "name_gu": "આયુષ્માન આરોગ્ય મંદિર સેવાઓ, ઈ-સંજીવની ટેલિકન્સલ્ટેશન", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "first_aid_emergency_triage",
+      "name": "Basic Life Support, Emergency Triage & Essential Pharmacology",
+      "name_gu": "ઇમરજન્સી સારવાર, પ્રાથમિક સારવાર (BLS) અને આવશ્યક દવાઓ",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "bls_anaphylaxis_shock", "name": "BLS CPR, Shock Management, Snake Bite & Dog Bite (ARV Schedule), Poisoning First Aid", "name_gu": "સીપીઆર, સર્પદંશ-હડકવા રસીકરણ, વિષબાધા અને આંચકીની પ્રાથમિક સારવાર", "weightage_hint": "High"},
+        {"id": "essential_drugs_hwc", "name": "HWC Essential Drug List (EDL), Dosage Calculations & Safe Injection Practices", "name_gu": "આવશ્યક દવાઓ, દવા માત્રા ગણતરી અને સલામત ઇન્જેક્શન પદ્ધતિ", "weightage_hint": "High"}
+      ]
+    }
+  ]
+}

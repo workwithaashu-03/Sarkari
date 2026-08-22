@@ -1,0 +1,43 @@
+{
+  "exam_id": "rrb_staff_nurse",
+  "title": "RRB Railway Staff Nurse / Nursing Superintendent Examination",
+  "title_gu": "રેલ્વે ભરતી બોર્ડ (RRB) સ્ટાફ નર્સ / નર્સિંગ સુપરિન્ટેન્ડેન્ટ પરીક્ષા",
+  "conducting_body": "Railway Recruitment Control Board (Ministry of Railways, Govt of India)",
+  "notification_cycle": "CEN 04/2025-26",
+  "version": "1.0",
+  "stage": "cbt",
+  "total_questions": 100,
+  "total_marks": 100.0,
+  "rules": {
+    "negative_marking": 0.333,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 90,
+    "pass_percentage": 40.0
+  },
+  "supported_languages": ["en", "gu", "hi"],
+  "subjects": [
+    {
+      "id": "rrb_nursing_technical_core",
+      "name": "Professional Nursing Knowledge (70 Marks Core)",
+      "name_gu": "પ્રોફેશનલ નર્સિંગ જ્ઞાન (૭૦ માર્ક્સ ટેકનિકલ)",
+      "default_question_count": 70,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "rrb_anatomy_medsurg", "name": "Anatomy & Physiology, Medical Surgical Nursing, First Aid & Emergency Triaging", "name_gu": "શરીર રચના-ક્રિયા વિજ્ઞાન, મેડિકલ-સર્જિકલ નર્સિંગ અને ઇમરજન્સી ટ્રાયેજ", "weightage_hint": "High"},
+        {"id": "rrb_midwifery_pediatrics", "name": "Midwifery, Gynaecological Nursing, Child Health, Immunization & Cold Chain", "name_gu": "મિડવાઇફરી, ગાયનેકોલોજી, બાળ આરોગ્ય અને રસીકરણ", "weightage_hint": "High"},
+        {"id": "rrb_community_pharmacology", "name": "Community Health Nursing, Epidemiology, Nutrition, Pharmacology & Infection Control", "name_gu": "કમ્યુનિટી હેલ્થ, રોગચાળો, પોષણ, દવાઓ અને ચેપ નિયંત્રણ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "rrb_general_aptitude_reasoning",
+      "name": "General Aptitude, Reasoning & Arithmetic (30 Marks)",
+      "name_gu": "સામાન્ય ગણિત, રીઝનિંગ, સામાન્ય વિજ્ઞાન અને કરંટ અફેર્સ (૩૦ માર્ક્સ)",
+      "default_question_count": 30,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "rrb_arithmetic_reasoning", "name": "Number Systems, BODMAS, Percentages, Ratio, Analogies, Coding-Decoding, General Science & Current Affairs", "name_gu": "અંકગણિત, તાર્કિક કસોટી, સામાન્ય વિજ્ઞાન અને વર્તમાન પ્રવાહો", "weightage_hint": "High"}
+      ]
+    }
+  ]
+}

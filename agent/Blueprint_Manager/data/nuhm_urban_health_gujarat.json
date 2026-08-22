@@ -1,0 +1,130 @@
+{
+  "exam_id": "nuhm_urban_health_gujarat",
+  "title": "NUHM Gujarat Urban Health Society Staff Nurse Recruitment & Interview Preparation",
+  "title_gu": "રાષ્ટ્રીય શહેરી સ્વાસ્થ્ય મિશન (NUHM) ગુજરાત અર્બન હેલ્થ સોસાયટી સ્ટાફ નર્સ ભરતી અને ઇન્ટરવ્યૂ તૈયારી",
+  "conducting_body": "National Urban Health Mission (NUHM) & Urban Health Society (UHS Gujarat Municipal Corporations)",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "written",
+  "department": "nursing",
+  "total_questions": 100,
+  "total_marks": 100.0,
+  "rules": {
+    "negative_marking": 0.0,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 90,
+    "pass_percentage": 40.0
+  },
+  "supported_languages": ["en", "gu"],
+  "subjects": [
+    {
+      "id": "nuhm_structure_urban_health",
+      "name": "NUHM Architecture, Urban Health Facilities & Community Governance",
+      "name_gu": "NUHM સંસ્થાકીય માળખું, શહેરી આરોગ્ય કેન્દ્રો અને સામુદાયિક વ્યવસ્થાપન",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "uphc_uchc_population_norms",
+          "name": "NUHM Launch Year (2013), Urban Primary Health Centre (U-PHC: 50,000-60,000) & Urban CHC (First Referral Unit: 2.5 Lakh Population)",
+          "name_gu": "NUHM શરૂઆત (૨૦૧૩), અર્બન પીએચસી (૫૦૦૦૦-૬૦૦૦૦ વસ્તી) અને અર્બન સીએચસી (પ્રથમ રેફરલ યુનિટ: ૨.૫ લાખ વસ્તી)",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "mahila_arogya_samiti_urban_asha",
+          "name": "Mahila Arogya Samiti (MAS at Slum/Community Level), Urban ASHA Norms (1 per 1000-2500 people / 200-500 households)",
+          "name_gu": "મહિલા આરોગ્ય સમિતિ (સ્લમ/વોર્ડ સ્તરે), અર્બન આશા કાર્યકર ધોરણો (૧૦૦૦-૨૫૦૦ વસ્તી અથવા ૨૦૦-૫૦૦ પરિવારો દીઠ ૧)",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "community_health_preventive_promotive",
+      "name": "Community Health Nursing & Preventive/Promotive Care in Urban Settings",
+      "name_gu": "શહેરી વિસ્તારોમાં સમુદાય આરોગ્ય નર્સિંગ અને નિવારક-પ્રોત્સાહક આરોગ્ય સેવાઓ",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "uphc_preventive_services_core",
+          "name": "Core U-PHC Preventive Services: Immunization, ANC Clinics, NCD Screening & Outbreak Response (Not Tertiary Surgeries)",
+          "name_gu": "અર્બન પીએચસી મુખ્ય સેવાઓ: રસીકરણ, સગર્ભા તપાસ, NCD સ્ક્રીનિંગ અને રોગચાળો નિયંત્રણ (તૃતીય સર્જરી નહીં)",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "vector_borne_waterborne_urban",
+          "name": "Urban Epidemiology: Dengue, Malaria, Chikungunya, Typhoid, Hepatitis, Water Quality & Urban Sanitation",
+          "name_gu": "શહેરી રોગચાળો નિયંત્રણ: ડેન્ગ્યુ, મેલેરિયા, ચિકનગુનિયા, ટાઇફોઇડ, કમળો, પીવાના પાણી શુદ્ધતા અને સ્વચ્છતા",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "mch_rch_urban_immunization",
+      "name": "Maternal & Child Health (MCH), RCH Services & Urban Outreach Sessions",
+      "name_gu": "માતા-બાળ આરોગ્ય (MCH), પ્રજનન-બાળ સ્વાસ્થ્ય સેવાઓ અને શહેરી આઉટરીચ સત્રો",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "urban_immunization_uip_cold_chain",
+          "name": "Universal Immunization (UIP), Slum Special Immunization Drives, Vaccine Vial Monitor (VVM) & Cold Chain",
+          "name_gu": "સાર્વત્રિક રસીકરણ (UIP), સ્લમ વિસ્તાર રસીકરણ અભિયાન, વેક્સીન વાયલ મોનિટર (VVM) અને કોલ્ડ ચેઇન",
+          "weightage_hint": "High"
+        },
+        {
+          "id": "antenatal_postnatal_techo_gujarat",
+          "name": "Antenatal / Postnatal Care Tracking, TeCHO+ Application, High-Risk Pregnancy Identification & Breastfeeding Counseling",
+          "name_gu": "સગર્ભા-ધાત્રી સંભાળ ટ્રેકિંગ, ટેકો પ્લસ એપ, જોખમી સગર્ભાવસ્થા ઓળખ અને સ્તનપાન પરામર્શ",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "ncd_screening_urban_clinics",
+      "name": "Non-Communicable Diseases (NCDs) Screening & Urban Health Wellness Centres",
+      "name_gu": "બિનચેપી રોગો (NCD) તપાસ અને અર્બન હેલ્થ એન્ડ વેલનેસ સેન્ટર્સ",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "ncd_screening_protocols_cancers",
+          "name": "Hypertension, Diabetes Mellitus Screening, Oral / Breast / Cervical Cancer Screening Protocols & Referral Pathways",
+          "name_gu": "હાઈપરટેન્શન, ડાયાબિટીસ તપાસ, મોં/સ્તન/ગર્ભાશયના મુખના કેન્સર સ્ક્રીનિંગ અને રેફરલ વ્યવસ્થા",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "fundamentals_first_aid_pharmacology",
+      "name": "Fundamentals of Nursing, Emergency First Aid & Essential Clinical Pharmacology",
+      "name_gu": "નર્સિંગ ફંડામેન્ટલ્સ, ઇમરજન્સી પ્રાથમિક સારવાર અને આવશ્યક દવાઓ",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "first_aid_cpr_essential_drugs",
+          "name": "Basic Life Support (CPR), Anaphylaxis Management, Essential Drug List (EDL) in Urban Health & Safe Injection Practices",
+          "name_gu": "પ્રાથમિક જીવન રક્ષક સારવાર (CPR), એનાફિલેક્સિસ સારવાર, શહેરી પીએચસી આવશ્યક દવાઓ અને સલામત ઇન્જેક્શન",
+          "weightage_hint": "High"
+        }
+      ]
+    },
+    {
+      "id": "slum_health_vulnerable_populations_iec",
+      "name": "Slum Health, Vulnerable Urban Populations & Health Education / IEC Skills",
+      "name_gu": "સ્લમ વિસ્તારોની આરોગ્ય સમસ્યાઓ, વંચિત વસ્તી અને સ્વાસ્થ્ય શિક્ષણ (IEC) કૌશલ્ય",
+      "default_question_count": 10,
+      "marks_per_question": 1.0,
+      "topics": [
+        {
+          "id": "urban_slum_vulnerabilities_iec",
+          "name": "Target Groups (Urban Poor, Migrant Workers, Ragpickers), Information-Education-Communication (IEC) Strategies & Arogya Sathi Portal Recruitment Norms",
+          "name_gu": "લક્ષિત જૂથો (શહેરી ગરીબો, સ્થળાંતરિત મજૂરો), સ્વાસ્થ્ય શિક્ષણ (IEC) વ્યૂહરચના અને આરોગ્ય સાથી પોર્ટલ ભરતી નિયમો",
+          "weightage_hint": "High"
+        }
+      ]
+    }
+  ]
+}

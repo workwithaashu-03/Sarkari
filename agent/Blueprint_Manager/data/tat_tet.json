@@ -1,0 +1,66 @@
+{
+  "exam_id": "tat_tet",
+  "title": "Gujarat TET / TAT (Teacher Eligibility & Aptitude Test)",
+  "title_gu": "ગુજરાત ટેટ / ટાટ (શિક્ષક યોગ્યતા કસોટી)",
+  "conducting_body": "State Examination Board, Gandhinagar (SEB)",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "prelims",
+  "total_questions": 150,
+  "total_marks": 150.0,
+  "rules": {
+    "negative_marking": 0.25,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 90,
+    "pass_percentage": 60.0
+  },
+  "supported_languages": ["gu", "hi", "en"],
+  "subjects": [
+    {
+      "id": "child_pedagogy",
+      "name": "Child Development and Pedagogy",
+      "name_gu": "બાળ વિકાસ અને શિક્ષણના સિદ્ધાંતો (શિક્ષણ અભિયોગ્યતા)",
+      "default_question_count": 40,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "psychology_learning", "name": "Educational Psychology, Learning Theories (Piaget, Vygotsky)", "name_gu": "શિક્ષણ મનોવિજ્ઞાન અને અધ્યયન સિદ્ધાંતો", "weightage_hint": "High"},
+        {"id": "inclusive_education_nep", "name": "Inclusive Education, Special Needs & NEP 2020", "name_gu": "સમાવેશી શિક્ષણ અને નવી રાષ્ટ્રીય શિક્ષણ નીતિ ૨૦૨૦", "weightage_hint": "High"},
+        {"id": "evaluation_methods", "name": "Continuous & Comprehensive Evaluation (CCE), Bloom's Taxonomy", "name_gu": "સતત અને સર્વગ્રાહી મૂલ્યાંકન પદ્ધતિ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "language_1_gujarati",
+      "name": "Language I (Gujarati Medium & Grammar)",
+      "name_gu": "ભાષા-૧ (ગુજરાતી ભાષા અને વ્યાકરણ)",
+      "default_question_count": 35,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "pedagogy_language_gu", "name": "Gujarati Language Teaching Methodologies", "name_gu": "ગુજરાતી ભાષા શિક્ષણ પદ્ધતિઓ", "weightage_hint": "High"},
+        {"id": "grammar_comprehension_gu", "name": "Gujarati Grammar, Comprehension, Poetry Interpretation", "name_gu": "ગુજરાતી વ્યાકરણ અને ગદ્યાર્થગ્રહણ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "language_2_english",
+      "name": "Language II (English Language & Pedagogy)",
+      "name_gu": "ભાષા-૨ (અંગ્રેજી ભાષા અને પદ્ધતિ)",
+      "default_question_count": 35,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "english_pedagogy", "name": "Principles of Language Teaching (ELT)", "name_gu": "English Language Teaching Principles", "weightage_hint": "High"},
+        {"id": "english_grammar_reading", "name": "English Grammar, Vocabulary & Reading Comprehension", "name_gu": "English Grammar and Vocabulary", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "mathematics_science_social",
+      "name": "General Knowledge, Math/Science & Social Studies",
+      "name_gu": "સામાન્ય જ્ઞાન, ગણિત/વિજ્ઞાન અથવા સામાજિક વિજ્ઞાન",
+      "default_question_count": 40,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "basic_sciences_maths", "name": "NCERT/GCERT Science & Mathematics Concepts (Class 6-10)", "name_gu": "ધોરણ ૬ થી ૧૦ નું સામાન્ય ગણિત અને વિજ્ઞાન", "weightage_hint": "High"},
+        {"id": "social_studies_civics", "name": "History, Geography, Indian Constitution and Environment", "name_gu": "ઇતિહાસ, નાગરિક શાસ્ત્ર અને પર્યાવરણ", "weightage_hint": "High"}
+      ]
+    }
+  ]
+}

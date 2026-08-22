@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SarkariAI — AI-powered exam practice platform for GPSC, GSSSB, GPSSB Talati, Gujarat Police, TET/TAT, and major nursing recruitment exams. Practice, simulate, and climb the Sarkari career ladder.">
+  <meta name="theme-color" content="#072044">
+  <meta name="author" content="Aashu Baria">
+  <meta property="og:title" content="SarkariAI — Gujarat Sarkari Exam Practice">
+  <meta property="og:description" content="AI-powered MCQ practice, full exam simulation, and Rank Climb gamification for all Gujarat government competitive exams.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SarkariAI">
+  <title>SarkariAI — Gujarat Sarkari Exam Practice</title>
+
+  <!-- Google Fonts: Inter & Noto Sans Gujarati -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <!-- Favicon — SarkariAI logo mark -->
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- Skip link for accessibility -->
+  <a href="#app-outlet" class="sr-only" style="position:fixed;top:0;left:0;z-index:9999;padding:1rem;background:#072044;color:white">
+    Skip to main content
+  </a>
+
+  <!-- App Header -->
+  <header class="app-header" id="app-header" role="banner"></header>
+
+  <!-- Main Content Outlet -->
+  <main id="app-outlet" role="main" aria-live="polite"></main>
+
+  <!-- Site Footer -->
+  <footer class="app-footer" role="contentinfo" id="app-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="logo.svg" alt="SarkariAI Logo" class="footer-logo-img" width="28" height="28">
+        <span class="footer-brand">SarkariAI</span>
+      </div>
+      <div class="footer-center">
+        <span class="footer-copy">
+          &copy; 2026 SarkariAI. All rights reserved.
+        </span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-author">
+          Made by <strong>Aashu Baria</strong>
+        </span>
+        <a href="mailto:ashubaria2004@gmail.com" class="footer-contact" title="Contact Aashu Baria">
+          ashubaria2004@gmail.com
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Google Identity Services (Official Google OAuth SDK) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- Core Scripts (order matters) -->
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/router.js"></script>
+
+  <!-- Page Modules -->
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/exam-detail.js"></script>
+  <script src="js/pages/simulation-setup.js"></script>
+  <script src="js/pages/simulation-exam.js"></script>
+  <script src="js/pages/simulation-report.js"></script>
+  <script src="js/pages/practice-setup.js"></script>
+  <script src="js/pages/practice-exam.js"></script>
+  <script src="js/pages/practice-summary.js"></script>
+  <script src="js/pages/custom-exam-builder.js"></script>
+  <script src="js/pages/auth.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/pages/profile.js"></script>
+  <script src="js/pages/history.js"></script>
+  <script src="js/pages/session-review.js"></script>
+  <script src="js/pages/admin-dashboard.js"></script>
+  <script src="js/pages/rank-climb.js"></script>
+
+  <!-- App Bootstrap -->
+  <script src="js/app.js"></script>
+</body>
+</html>
+

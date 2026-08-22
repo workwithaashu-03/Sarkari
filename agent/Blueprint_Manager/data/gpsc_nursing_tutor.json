@@ -1,0 +1,86 @@
+{
+  "exam_id": "gpsc_nursing_tutor",
+  "title": "GPSC Nursing Tutor / Lecturer in Nursing (Class-2) Competitive Examination",
+  "title_gu": "જીપીએસસી નર્સિંગ ટ્યુટર / લેક્ચરર (વર્ગ-૨) સ્પર્ધાત્મક પરીક્ષા",
+  "conducting_body": "Gujarat Public Service Commission (GPSC) & Gujarat Nursing Services",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "prelims",
+  "total_questions": 300,
+  "total_marks": 300.0,
+  "rules": {
+    "negative_marking": 0.33,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 180,
+    "pass_percentage": 40.0
+  },
+  "supported_languages": ["en", "gu"],
+  "subjects": [
+    {
+      "id": "advanced_nursing_practice",
+      "name": "Advanced Nursing Practice & Applied Basic Sciences",
+      "name_gu": "એડવાન્સ્ડ નર્સિંગ પ્રેક્ટિસ અને માનવ શરીરવિજ્ઞાન",
+      "default_question_count": 50,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "nursing_theories_models", "name": "Nursing Theories (Nightingale, Orem, Roy, Peplau) & Evidence-Based Practice", "name_gu": "નર્સિંગ થિયરીઓ અને એવિડન્સ-બેઝ્ડ પ્રેક્ટિસ", "weightage_hint": "High"},
+        {"id": "applied_pathophysiology_pharma", "name": "Applied Pathophysiology, Genetics, Pharmacokinetics & Pharmacodynamics", "name_gu": "પેથોફિઝિયોલોજી અને ફાર્માકોલોજીકલ સિદ્ધાંતો", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "nursing_education_curriculum",
+      "name": "Nursing Education, Curriculum & Bloom's Evaluation",
+      "name_gu": "નર્સિંગ શિક્ષણ, અભ્યાસક્રમ રચના અને મૂલ્યાંકન પદ્ધતિ",
+      "default_question_count": 50,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "curriculum_design_methods", "name": "Curriculum Development (INC Guidelines), Microteaching & Clinical Teaching Methods", "name_gu": "અભ્યાસક્રમ વિકાસ (INC નિયમો), માઇક્રોટીચિંગ અને ક્લિનિકલ શિક્ષણ", "weightage_hint": "High"},
+        {"id": "assessment_osce_cce", "name": "Evaluation: OSCE/OSPE, Bloom's Taxonomy Cognitive Mapping, Item Analysis & Standardized Tests", "name_gu": "મૂલ્યાંકન: OSCE/OSPE, બ્લૂમ્સ ટેક્સોનોમી અને પ્રશ્નપત્ર પૃથક્કરણ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "nursing_research_biostatistics",
+      "name": "Nursing Research Methodology & Biostatistics",
+      "name_gu": "નર્સિંગ સંશોધન પદ્ધતિ અને બાયોસ્ટેટિસ્ટિક્સ",
+      "default_question_count": 40,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "research_designs_sampling", "name": "Quantitative & Qualitative Research Designs, Sampling Techniques, Reliability & Validity", "name_gu": "સંશોધન ડિઝાઇન, સેમ્પલિંગ પદ્ધતિઓ અને વિશ્વસનીયતા-માન્યતા", "weightage_hint": "High"},
+        {"id": "biostatistics_inferential", "name": "Measures of Central Tendency, Probability, Parametric & Non-Parametric Tests (t-test, Chi-square)", "name_gu": "આંકડાશાસ્ત્ર (સરેરાશ, પ્રમાણિત વિચલન, ટી-ટેસ્ટ, કાઇ-સ્ક્વેર ટેસ્ટ)", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "specialized_clinical_nursing",
+      "name": "Specialized Clinical Nursing (Med-Surg, OBG, Peds, Psychiatry, Community)",
+      "name_gu": "વિશિષ્ટ ક્લિનિકલ નર્સિંગ શાખાઓ",
+      "default_question_count": 40,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "specialty_clinical_care", "name": "Critical Care, Maternal-Fetal Medicine, High-Risk Pediatrics, Community Epidemiology", "name_gu": "ક્રિટિકલ કેર, માતૃ-શિશુ વિશિષ્ટ સંભાળ અને રોગશાસ્ત્ર", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "nursing_management_administration",
+      "name": "Nursing Management, Leadership & Quality Assurance (NABH)",
+      "name_gu": "નર્સિંગ વહીવટ, નેતૃત્વ અને ગુણવત્તા ખાતરી (NABH)",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "staffing_nabh_ethics", "name": "Staffing Norms (INC/SIU), Material Management, Budgeting, NABH Standards & Legal Issues", "name_gu": "સ્ટાફિંગ નિયમો (INC), બજેટિંગ, NABH માપદંડો અને કાનૂની જોગવાઈઓ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "general_studies_gujarat_polity",
+      "name": "General Studies: Constitution, Gujarat History & Geography (Part-A)",
+      "name_gu": "સામાન્ય અભ્યાસ: બંધારણ, ગુજરાતનો ઇતિહાસ અને ભૂગોળ (ભાગ-A)",
+      "default_question_count": 100,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "constitution_governance_gs", "name": "Constitution of India, Fundamental Rights, Directive Principles, Public Administration", "name_gu": "ભારતીય બંધારણ, મૂળભૂત અધિકારો, માર્ગદર્શક સિદ્ધાંતો અને વહીવટ", "weightage_hint": "High"},
+        {"id": "gujarat_heritage_geography_gs", "name": "Gujarat History, Cultural Heritage, Geography & Natural Resources", "name_gu": "ગુજરાતનો ઇતિહાસ, સંસ્કૃતિ અને પ્રાકૃતિક ભૂગોળ", "weightage_hint": "High"},
+        {"id": "current_events_health_policy_gs", "name": "National and Gujarat Current Affairs, State Health Policies & Flagship Programs", "name_gu": "રાષ્ટ્રીય-રાજ્ય પ્રવાહો અને સ્વાસ્થ્ય નીતિઓ", "weightage_hint": "High"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "exam_id": "gujarat_police_lrd",
+  "title": "Gujarat Police Recruitment Board (Lokrakshak / Constable Exam)",
+  "title_gu": "ગુજરાત પોલીસ કોન્સ્ટેબલ (લોકરક્ષક દળ - LRD)",
+  "conducting_body": "Gujarat Police Recruitment Board (GPRB)",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "written",
+  "total_questions": 200,
+  "total_marks": 200.0,
+  "rules": {
+    "negative_marking": 0.25,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 180,
+    "pass_percentage": 40.0
+  },
+  "supported_languages": ["gu"],
+  "subjects": [
+    {
+      "id": "reasoning_data_interpretation",
+      "name": "Reasoning and Data Interpretation",
+      "name_gu": "તાર્કિક કસોટીઓ અને ડેટા ઇન્ટરપ્રિટેશન",
+      "default_question_count": 60,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "analytical_reasoning", "name": "Analogy, Classification, Series, Coding-Decoding", "name_gu": "સંખ્યા શ્રેણી, કોડિંગ-ડિકોડિંગ અને સામ્યતા", "weightage_hint": "High"},
+        {"id": "spatial_logical", "name": "Venn Diagrams, Blood Relation, Clock & Calendar", "name_gu": "વેન આકૃતિ, લોહીના સંબંધો, ઘડિયાળ અને કેલેન્ડર", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "quantitative_aptitude",
+      "name": "Quantitative Aptitude",
+      "name_gu": "સંખ્યાત્મક ક્ષમતા (ગણિત)",
+      "default_question_count": 40,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "arithmetic_police", "name": "Number System, Percentage, Profit-Loss, Speed & Time", "name_gu": "સંખ્યા પદ્ધતિ, ટકાવારી, નફો-ખોટ, ઝડપ અને અંતર", "weightage_hint": "High"},
+        {"id": "averages_work", "name": "Averages, Work and Time, Area and Perimeter", "name_gu": "સરેરાશ, સમય-કાર્ય, ક્ષેત્રફળ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "constitution_police_law",
+      "name": "Constitution of India and Public Administration",
+      "name_gu": "ભારતીય બંધારણ અને જાહેર વહીવટ",
+      "default_question_count": 50,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "fundamental_rights_duties", "name": "Fundamental Rights, Fundamental Duties, DPSP, Emergency", "name_gu": "મૂળભૂત હકો, ફરજો, માર્ગદર્શક સિદ્ધાંતો અને કટોકટી", "weightage_hint": "High"},
+        {"id": "police_machinery_administration", "name": "Gujarat Police System, District Administration, Home Dept", "name_gu": "ગુજરાત પોલીસ વ્યવસ્થા અને જિલ્લા વહીવટ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "general_knowledge_gujarat",
+      "name": "General Knowledge, Gujarat History & Science",
+      "name_gu": "સામાન્ય જ્ઞાન, ગુજરાતનો ઇતિહાસ અને સામાન્ય વિજ્ઞાન",
+      "default_question_count": 50,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "gujarat_history_freedom", "name": "Gujarat History, Freedom Struggle, Sardar Patel", "name_gu": "ગુજરાતનો ઇતિહાસ, સ્વાતંત્ર્ય લડત અને સરદાર પટેલ", "weightage_hint": "High"},
+        {"id": "general_science_ecology", "name": "Everyday Science, Environment, Cyber Crime Awareness", "name_gu": "રોજિંદુ વિજ્ઞાન, પર્યાવરણ અને સાયબર ક્રાઈમ જાગૃતિ", "weightage_hint": "High"},
+        {"id": "police_current_affairs", "name": "National and Gujarat Current Affairs", "name_gu": "તાજેતરના વર્તમાન પ્રવાહો", "weightage_hint": "High"}
+      ]
+    }
+  ]
+}

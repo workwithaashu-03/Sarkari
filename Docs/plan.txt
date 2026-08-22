@@ -1,0 +1,18 @@
+Batch mode (all questions → then evaluate)
+This mirrors what actually happens in GPSC/GSSSB/Talati/Police exams: no feedback until the paper is submitted, fixed time limit, negative marking applied across the whole attempt. If someone is doing a "mock test," this is the mode that has to be the default — it builds real exam stamina, timing discipline, and the psychological pressure of not knowing if you're right, which is a real skill for these exams. Anything that gives feedback mid-attempt isn't actually simulating the exam anymore.
+
+Per-question immediate feedback (answer → right/wrong → explanation → next)
+This is a learning/drill mode, not an exam simulation. Educational-psychology research on feedback timing generally favors immediate feedback for skill-building and retention, especially for someone still weak on a topic — you correct the misconception right when it's fresh instead of forgetting why you picked the wrong option ten questions later. It's the right mode for "I want to drill Gujarat history until I stop messing it up," not for "I want to know if I'd pass."
+
+So: two modes, same backend, different delivery layer
+
+This is the clean part — you don't need two different generation pipelines. The LangGraph agent from the earlier plan produces the same structured output either way (question, options, correct answer, explanation, marks). The only thing that changes is how the frontend/API layer reveals that data:
+
+	Exam Simulation mode	Drill / Practice mode
+When correctness is shown	After full submission	Right after each answer
+When explanation is shown	With the final report card	Immediately, per question
+Timer / negative marking	Applied across whole attempt, exam-accurate	Optional, usually off or per-question
+Session state needed	Buffer of user answers until submit	Running score + current index
+Best default for	"Give me a real mock paper"	"Help me fix my weak topics"
+
+One implementation detail that matters a lot for cost and latency: generate the explanations up front, during question creation, not at grading time. Don't call Gemini again when the user answers — you already have the correct answer and explanation sitting in the question object from generation. Grading in either mode then becomes a trivial comparison against pre-generated data, not a live model call, so per-question feedback feels instant instead of waiting on an LLM round-trip after every answer.

@@ -1,0 +1,67 @@
+{
+  "exam_id": "gpssb_talati",
+  "title": "GPSSB Talati cum Mantri (Panchayat Secretary Examination)",
+  "title_gu": "તલાટી કમ મંત્રી (પંચાયત મંત્રી પરીક્ષા)",
+  "conducting_body": "Gujarat Panchayat Service Selection Board (GPSSB)",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "prelims",
+  "total_questions": 100,
+  "total_marks": 100.0,
+  "rules": {
+    "negative_marking": 0.30,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 60,
+    "pass_percentage": 40.0
+  },
+  "supported_languages": ["gu"],
+  "subjects": [
+    {
+      "id": "gujarat_gk_panchayat",
+      "name": "General Knowledge & Panchayati Raj",
+      "name_gu": "સામાન્ય જ્ઞાન અને પંચાયતી રાજ",
+      "default_question_count": 35,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "panchayat_acts_gujarat", "name": "Gujarat Panchayat Act 1993, 3-Tier System, Gram Sabha", "name_gu": "ગુજરાત પંચાયત અધિનિયમ ૧૯૯૩ અને ગ્રામસભા", "weightage_hint": "High"},
+        {"id": "gujarat_districts_rivers", "name": "Gujarat Districts, Rivers, Sanctuaries, Landmarks", "name_gu": "ગુજરાતના જિલ્લાઓ, નદીઓ અને અભયારણ્યો", "weightage_hint": "High"},
+        {"id": "govt_rural_schemes", "name": "Rural Development and Agriculture Welfare Schemes", "name_gu": "ગ્રામીણ વિકાસ અને સરકારી કલ્યાણકારી યોજનાઓ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "gujarati_grammar_literature",
+      "name": "Gujarati Language, Grammar and Literature",
+      "name_gu": "ગુજરાતી ભાષા, વ્યાકરણ અને સાહિત્ય",
+      "default_question_count": 35,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "talati_grammar", "name": "Jodni, Sandhi, Samas, Alankar, Chhand, Krudant, Nipat", "name_gu": "જોડણી, સંધિ, સમાસ, અલંકાર, છંદ, કૃદંત, નિપાત", "weightage_hint": "High"},
+        {"id": "talati_literature", "name": "Middle & Modern Gujarati Literature, Authors, Pen Names", "name_gu": "મધ્યકાલીન અને અર્વાચીન સાહિત્યકારો અને ઉપનામો", "weightage_hint": "High"},
+        {"id": "proverbs_phrases", "name": "Kahevat and Rudhiprayog", "name_gu": "કહેવતો અને રૂઢિપ્રયોગો", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "english_grammar",
+      "name": "English Grammar",
+      "name_gu": "અંગ્રેજી વ્યાકરણ",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "basic_grammar_tenses", "name": "Tenses, Prepositions, Articles, Pronouns", "name_gu": "Tenses, Prepositions, Articles", "weightage_hint": "High"},
+        {"id": "basic_vocab", "name": "Synonyms, Antonyms, One Word Substitution", "name_gu": "Synonyms & Antonyms", "weightage_hint": "Medium"}
+      ]
+    },
+    {
+      "id": "general_mathematics",
+      "name": "General Mathematics",
+      "name_gu": "સામાન્ય ગણિત",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "basic_arithmetic", "name": "Simplification, LCM-HCF, Percentage, Average", "name_gu": "સાદુરૂપ, લ.સા.અ.-ગુ.સા.અ., ટકાવારી, સરેરાશ", "weightage_hint": "High"},
+        {"id": "commercial_maths", "name": "Profit-Loss, Simple Interest, Ratio and Proportion", "name_gu": "નફો-ખોટ, સાદું વ્યાજ, ગુણોત્તર-પ્રમાણ", "weightage_hint": "High"}
+      ]
+    }
+  ]
+}

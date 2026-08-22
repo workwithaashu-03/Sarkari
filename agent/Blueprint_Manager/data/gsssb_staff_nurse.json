@@ -1,0 +1,133 @@
+{
+  "exam_id": "gsssb_staff_nurse",
+  "title": "GSSSB / COH Gujarat Staff Nurse Class-3 Competitive Examination",
+  "title_gu": "ગૌણ સેવા પસંદગી મંડળ / આરોગ્ય કમિશનર કચેરી સ્ટાફ નર્સ વર્ગ-૩ સ્પર્ધાત્મક પરીક્ષા",
+  "conducting_body": "Gujarat Subordinate Service Selection Board (GSSSB) & Health & Family Welfare Dept",
+  "notification_cycle": "2025-26",
+  "version": "1.0",
+  "stage": "written",
+  "total_questions": 200,
+  "total_marks": 200.0,
+  "rules": {
+    "negative_marking": 0.25,
+    "marks_per_correct": 1.0,
+    "unattempted_penalty": 0.0,
+    "duration_minutes": 180,
+    "pass_percentage": 40.0
+  },
+  "supported_languages": ["en", "gu"],
+  "subjects": [
+    {
+      "id": "fundamentals_of_nursing",
+      "name": "Fundamentals of Nursing, Ethics & First Aid",
+      "name_gu": "નર્સિંગના પાયાના સિદ્ધાંતો, નૈતિકતા અને પ્રાથમિક સારવાર",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "nursing_process_vitals", "name": "Nursing Process, Vital Signs & Physical Assessment", "name_gu": "નર્સિંગ પ્રક્રિયા, વાઇટલ સાઇન્સ (તાપમાન, નાડી, શ્વાસોચ્છવાસ, BP)", "weightage_hint": "High"},
+        {"id": "asepsis_infection_control", "name": "Asepsis, Hand Hygiene (WHO 5 Moments), Sterilization & BMWM 2016", "name_gu": "ચેપ નિયંત્રણ, જંતુનાશક પદ્ધતિઓ અને બાયોમેડિકલ વેસ્ટ નિયમો", "weightage_hint": "High"},
+        {"id": "cpr_iv_first_aid", "name": "BLS / CPR Algorithms, IV Fluid Therapy, Oxygen Administration", "name_gu": "સીપીઆર (CPR), આઇવી ફ્લુઇડ થેરાપી અને ઓક્સિજન સંભાળ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "medical_surgical_nursing",
+      "name": "Medical-Surgical Nursing & Critical Care",
+      "name_gu": "મેડિકલ-સર્જિકલ નર્સિંગ અને ક્રિટિકલ કેર (ICU)",
+      "default_question_count": 20,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "cardiovascular_respiratory", "name": "Cardiovascular (MI, ECG, Hypertension) & Respiratory Disorders (COPD, Asthma)", "name_gu": "હૃદય અને શ્વસનતંત્રના રોગો (હાર્ટ એટેક, ઇસીજી, અસ્થમા)", "weightage_hint": "High"},
+        {"id": "renal_endocrine_neuro", "name": "Renal (CKD, Dialysis), Endocrine (Diabetes Mellitus) & Neuro (Stroke, GCS Scale)", "name_gu": "કિડની, ડાયાબિટીસ અને મગજના રોગો (સ્ટ્રોક, GCS સ્કેલ)", "weightage_hint": "High"},
+        {"id": "burns_perioperative", "name": "Burns Management (Rule of 9s, Parkland Formula) & Peri-operative Nursing", "name_gu": "દાઝેલા દર્દીની સારવાર (રૂલ ઓફ ૯) અને ઓપરેશન પહેલાં/પછીની સંભાળ", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "obstetrics_gynecology_nursing",
+      "name": "Obstetrics & Gynaecological Nursing (Midwifery)",
+      "name_gu": "મિડવાઇફરી અને સ્ત્રીરોગ નર્સિંગ (પ્રસૂતિ સંભાળ)",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "antenatal_labor_stages", "name": "Antenatal Care (ANC), Fetal Monitoring, Stages of Normal Labor", "name_gu": "સગર્ભાવસ્થા સંભાળ (ANC), ગર્ભની તપાસ અને પ્રસૂતિના તબક્કા", "weightage_hint": "High"},
+        {"id": "high_risk_pregnancy_pph", "name": "High Risk Pregnancy (Preeclampsia, Eclampsia, GDM) & Postpartum Hemorrhage (PPH)", "name_gu": "જોખમી સગર્ભાવસ્થા (ઝેરી કંપવા/એક્લેમ્પસિયા) અને સુવાવડ પછી રક્તસ્ત્રાવ (PPH)", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "pediatric_nursing",
+      "name": "Child Health & Paediatric Nursing",
+      "name_gu": "બાળ આરોગ્ય અને બાળરોગ નર્સિંગ",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "neonatal_resuscitation_apgar", "name": "Neonatal Resuscitation (NRP), APGAR Score, Newborn Assessment", "name_gu": "નવજાત શિશુની સંભાળ (NRP), એપ્ગાર (APGAR) સ્કોર", "weightage_hint": "High"},
+        {"id": "growth_development_imnci", "name": "Growth Milestones, Congenital Anomalies, IMNCI & Pediatric Dosages", "name_gu": "બાળ વિકાસના તબક્કા, જન્મજાત ખામીઓ અને IMNCI માર્ગદર્શિકા", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "community_health_nursing",
+      "name": "Community Health Nursing & Gujarat Health Schemes",
+      "name_gu": "સમુદાય આરોગ્ય નર્સિંગ અને ગુજરાત સરકારની આરોગ્ય યોજનાઓ",
+      "default_question_count": 15,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "national_immunization_uip", "name": "National UIP Immunization Timetable & Cold Chain (ILR)", "name_gu": "રાષ્ટ્રીય રસીકરણ સમયપત્રક (UIP) અને કોલ્ડ ચેઇન વ્યવસ્થા", "weightage_hint": "High"},
+        {"id": "gujarat_health_schemes_sn", "name": "PMJAY-MAA, Chiranjeevi Yojana, Bal Sakha, KPSY, TeCHO+, Mamta Divas", "name_gu": "પીએમજેએવાય-મા યોજના, ચિરંજીવી, બાલસખા, કસ્તૂરબા પોષણ, TeCHO+ એપ", "weightage_hint": "High"},
+        {"id": "epidemiology_communicable", "name": "Epidemiology, Vector-Borne Diseases (Malaria, Dengue), TB (NTEP)", "name_gu": "રોગચાળો નિયંત્રણ (મેલેરિયા, ડેન્ગ્યુ) અને ટીબી (NTEP/નિક્ષય)", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "mental_health_nursing",
+      "name": "Mental Health & Psychiatric Nursing",
+      "name_gu": "માનસિક આરોગ્ય અને મનોચિકિત્સા નર્સિંગ",
+      "default_question_count": 10,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "psychiatric_disorders_therapy", "name": "Schizophrenia, Mood Disorders, Depression, Anxiety & Therapeutic Communication", "name_gu": "સ્કિઝોફ્રેનિયા, ડિપ્રેશન, ચિંતા અને વાતચીતની પદ્ધતિઓ", "weightage_hint": "High"},
+        {"id": "psychopharmacology_ect", "name": "Psychotropic Drugs (Lithium, Antipsychotics, SSRIs) & Electroconvulsive Therapy (ECT)", "name_gu": "માનસિક રોગોની દવાઓ (લિથિયમ) અને ઇસીટી (ECT) પદ્ધતિ", "weightage_hint": "Medium"}
+      ]
+    },
+    {
+      "id": "pharmacology_nutrition",
+      "name": "Pharmacology, Drug Calculations & Nutrition",
+      "name_gu": "ઔષધશાસ્ત્ર (ફાર્માકોલોજી), ડ્રગ ગણતરી અને આહારશાસ્ત્ર",
+      "default_question_count": 5,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "dosage_calculations_routes", "name": "Drug Dosage & IV Drop Rate Calculations, Emergency Antidotes", "name_gu": "દવાની માત્રા અને ડ્રોપ રેટ ગણતરી, ઇમરજન્સી એન્ટિડોટ્સ (દા.ત. હેપરિન/વોરફેરિન)", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "gujarati_language_grammar",
+      "name": "Gujarati Language and Grammar (Paper-2)",
+      "name_gu": "ગુજરાતી ભાષા અને વ્યાકરણ (પેપર-૨)",
+      "default_question_count": 40,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "gujarati_grammar_sn", "name": "Sandhi, Samas, Alankar, Chhand, Jodni, Krudant, Nipat", "name_gu": "સંધિ, સમાસ, અલંકાર, છંદ, જોડણી, કૃદંત, નિપાત", "weightage_hint": "High"},
+        {"id": "idioms_proverbs_sn", "name": "Rudhiprayog, Kahevat, Shabd Samuh, Samanarthi, Viruddharthi", "name_gu": "રૂઢિપ્રયોગો, કહેવતો, શબ્દસમૂહ માટે એક શબ્દ, સમાનાર્થી", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "general_knowledge_health_affairs",
+      "name": "General Knowledge, Indian Constitution & Current Affairs",
+      "name_gu": "સામાન્ય જ્ઞાન, ભારતનું બંધારણ અને વર્તમાન પ્રવાહો",
+      "default_question_count": 30,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "gk_gujarat_constitution", "name": "Gujarat History, Geography, Constitution & Public Health Policies", "name_gu": "ગુજરાતનો ઇતિહાસ, ભૂગોળ, બંધારણ અને જાહેર આરોગ્ય નીતિઓ", "weightage_hint": "High"},
+        {"id": "recent_health_events", "name": "Recent National & Gujarat Current Events (WHO themes, health summits)", "name_gu": "રાષ્ટ્રીય અને ગુજરાતના તાજેતરના પ્રવાહો અને સ્વાસ્થ્ય દિવસો", "weightage_hint": "High"}
+      ]
+    },
+    {
+      "id": "reasoning_quantitative_aptitude",
+      "name": "Reasoning and Quantitative Aptitude",
+      "name_gu": "તાર્કિક કસોટીઓ અને સામાન્ય ગણિત",
+      "default_question_count": 30,
+      "marks_per_question": 1.0,
+      "topics": [
+        {"id": "basic_reasoning_sn", "name": "Series, Coding-Decoding, Blood Relations, Direction", "name_gu": "સંખ્યા શ્રેણી, કોડિંગ-ડિકોડિંગ, લોહીના સંબંધો", "weightage_hint": "High"},
+        {"id": "basic_arithmetic_sn", "name": "Percentages, Ratio & Proportion, Averages, Profit & Loss", "name_gu": "ટકાવારી, ગુણોત્તર-પ્રમાણ, સરેરાશ અને નફો-ખોટ", "weightage_hint": "High"}
+      ]
+    }
+  ]
+}
