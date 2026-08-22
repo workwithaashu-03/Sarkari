@@ -129,6 +129,7 @@ if not os.getenv("GOOGLE_APPLICATION_CREDENTIALS"):
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 DB_PATH: str = os.getenv("DB_PATH", "exam_agent.db")
+DATABASE_URL: str = os.getenv("DATABASE_URL", "").strip()
 
 # Vector Store (Qdrant)
 QDRANT_URL: str = os.getenv("QDRANT_URL", "")

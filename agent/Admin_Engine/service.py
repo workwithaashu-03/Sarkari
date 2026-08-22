@@ -155,11 +155,13 @@ class AdminService:
             )
 
             # 6. Database Health & File Size
-            db_size_bytes = os.path.getsize(DB_PATH) if os.path.exists(DB_PATH) else 0
+            from constants import DATABASE_URL
+            is_pg = bool(DATABASE_URL and (DATABASE_URL.startswith("postgres://") or DATABASE_URL.startswith("postgresql://")))
+            db_size_bytes = os.path.getsize(DB_PATH) if (not is_pg and os.path.exists(DB_PATH)) else 0
             db_status = {
-                "engine": "SQLite 3 (WAL Mode)",
-                "database_path": DB_PATH,
-                "file_size_mb": round(db_size_bytes / (1024 * 1024), 2),
+                "engine": "Cloud PostgreSQL (Neon/Supabase)" if is_pg else "SQLite 3 (WAL Mode)",
+                "database_path": "Cloud Database" if is_pg else DB_PATH,
+                "file_size_mb": round(db_size_bytes / (1024 * 1024), 2) if not is_pg else "Cloud Managed",
                 "total_users_rows": total_users,
                 "total_exam_sessions_rows": total_sim,
                 "total_practice_sessions_rows": total_prac,
