@@ -826,13 +826,46 @@ async def serve_logo():
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-#  STATIC FRONTEND MOUNT
+#  STATIC FRONTEND & SPA CATCH-ALL ROUTING
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 from fastapi.staticfiles import StaticFiles
 
 frontend_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "frontend")
+
 if os.path.exists(frontend_dir):
-    app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="frontend")
+    # Mount static assets subdirectories
+    css_dir = os.path.join(frontend_dir, "css")
+    js_dir = os.path.join(frontend_dir, "js")
+    if os.path.exists(css_dir):
+        app.mount("/css", StaticFiles(directory=css_dir), name="css")
+    if os.path.exists(js_dir):
+        app.mount("/js", StaticFiles(directory=js_dir), name="js")
+
+    # Explicit Root Route
+    @app.get("/", include_in_schema=False)
+    async def serve_root():
+        index_path = os.path.join(frontend_dir, "index.html")
+        if os.path.exists(index_path):
+            return FileResponse(index_path, media_type="text/html")
+        raise HTTPException(status_code=404, detail="Frontend index.html not found")
+
+    # SPA Catch-All Fallback for client-side routing & static files
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def serve_spa_fallback(full_path: str):
+        # Never intercept backend /api routes
+        if full_path.startswith("api/") or full_path == "api" or full_path.startswith("docs") or full_path.startswith("openapi.json"):
+            raise HTTPException(status_code=404, detail="Endpoint not found")
+
+        # Check if the requested file exists in the frontend root (e.g. logo.svg, favicon.ico)
+        candidate_file = os.path.join(frontend_dir, full_path)
+        if os.path.isfile(candidate_file):
+            return FileResponse(candidate_file)
+
+        # Fallback to index.html for Single Page Application client-side routing
+        index_path = os.path.join(frontend_dir, "index.html")
+        if os.path.exists(index_path):
+            return FileResponse(index_path, media_type="text/html")
+        raise HTTPException(status_code=404, detail="Frontend index.html not found")
 
 
 
