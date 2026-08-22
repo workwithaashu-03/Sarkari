@@ -842,8 +842,10 @@ async def serve_favicon():
 async def serve_sitemap():
     """Serve the SEO sitemap for Google Search Console."""
     sitemap_path = os.path.join(_PROJECT_ROOT, "frontend", "sitemap.xml")
+    if not os.path.exists(sitemap_path):
+        sitemap_path = os.path.join(_PROJECT_ROOT, "sitemap.xml")
     if os.path.exists(sitemap_path):
-        return FileResponse(sitemap_path, media_type="application/xml")
+        return FileResponse(sitemap_path, media_type="application/xml; charset=utf-8")
     raise HTTPException(status_code=404, detail="Sitemap not found")
 
 
@@ -851,8 +853,10 @@ async def serve_sitemap():
 async def serve_robots():
     """Serve robots.txt for search engine crawlers."""
     robots_path = os.path.join(_PROJECT_ROOT, "frontend", "robots.txt")
+    if not os.path.exists(robots_path):
+        robots_path = os.path.join(_PROJECT_ROOT, "robots.txt")
     if os.path.exists(robots_path):
-        return FileResponse(robots_path, media_type="text/plain")
+        return FileResponse(robots_path, media_type="text/plain; charset=utf-8")
     raise HTTPException(status_code=404, detail="robots.txt not found")
 
 
