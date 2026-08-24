@@ -53,8 +53,8 @@ const Router = {
   },
 
   isProtectedRoute(path) {
-    // Public routes or dedicated auth routes (browsing syllabus, home, auth, admin portal)
-    if (path === '/' || path === '/login' || path === '/register' || path === '/forgot-password' || path === '/admin') {
+    // Public routes or dedicated auth routes (browsing syllabus, home, guide, auth, admin portal)
+    if (path === '/' || path === '/how-to-use' || path === '/login' || path === '/register' || path === '/forgot-password' || path === '/admin') {
       return false;
     }
     // Exam overview / syllabus browsing is public

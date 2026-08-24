@@ -69,6 +69,9 @@ const HomePage = {
             <button class="btn btn-accent btn-lg" id="hero-custom-builder-btn" style="box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35); font-weight: 700;">
               ✨ Build 100% Custom Test / Drill
             </button>
+            <button class="btn btn-secondary btn-lg" id="hero-guide-btn" style="background: rgba(255, 255, 255, 0.15); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 600;">
+              📖 How to Use Guide
+            </button>
           </div>
         </div>
       </section>
@@ -113,6 +116,11 @@ const HomePage = {
     // Hero custom builder button handler
     outlet.querySelector('#hero-custom-builder-btn')?.addEventListener('click', () => {
       Router.navigate('/custom-builder');
+    });
+
+    // Hero guide button handler
+    outlet.querySelector('#hero-guide-btn')?.addEventListener('click', () => {
+      Router.navigate('/how-to-use');
     });
 
     this.attachCardListeners(outlet);

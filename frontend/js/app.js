@@ -33,6 +33,9 @@ const App = {
         <!-- Desktop Navigation Items -->
         <div class="header-actions">
           <div class="desktop-nav-items" style="display: flex; align-items: center; gap: var(--space-2);">
+            <button class="btn btn-sm btn-ghost" id="nav-how-to-use-btn" title="How to Use SarkariAI Guide" style="font-weight: 600;">
+              📖 Guide
+            </button>
             <button class="btn btn-sm" id="nav-rank-climb-btn" style="box-shadow: var(--shadow-sm); font-weight: 700; background: linear-gradient(135deg, #e7a63c, #d97706); border-color: #e7a63c; color: #172341;">
               🏆 Rank Climb
             </button>
@@ -112,6 +115,10 @@ const App = {
               🏠 Home & Exam Tracks
             </button>
 
+            <button class="mobile-drawer-link" id="drawer-how-to-use-btn" style="color: var(--color-primary); font-weight: 700;">
+              📖 How to Use Guide
+            </button>
+
             <button class="mobile-drawer-link" id="drawer-rank-climb-btn" style="color: #e7a63c; font-weight: 700;">
               🏆 Sarkari Safar Rank Climb
             </button>
@@ -173,6 +180,7 @@ const App = {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeDrawer(); Router.navigate('/'); }
     });
 
+    document.getElementById('nav-how-to-use-btn')?.addEventListener('click', () => Router.navigate('/how-to-use'));
     document.getElementById('nav-rank-climb-btn')?.addEventListener('click', () => Router.navigate('/rank-climb'));
     document.getElementById('nav-custom-builder-btn')?.addEventListener('click', () => Router.navigate('/custom-builder'));
     document.getElementById('nav-login-btn')?.addEventListener('click', () => Router.navigate('/login'));
@@ -197,6 +205,7 @@ const App = {
     });
 
     document.getElementById('drawer-home-btn')?.addEventListener('click', () => { closeDrawer(); Router.navigate('/'); });
+    document.getElementById('drawer-how-to-use-btn')?.addEventListener('click', () => { closeDrawer(); Router.navigate('/how-to-use'); });
     document.getElementById('drawer-rank-climb-btn')?.addEventListener('click', () => { closeDrawer(); Router.navigate('/rank-climb'); });
     document.getElementById('drawer-custom-builder-btn')?.addEventListener('click', () => { closeDrawer(); Router.navigate('/custom-builder'); });
     document.getElementById('drawer-admin-btn')?.addEventListener('click', () => { closeDrawer(); Router.navigate('/admin'); });
@@ -338,6 +347,7 @@ const App = {
 
   registerRoutes() {
     Router.register('/', (outlet) => HomePage.render(outlet));
+    Router.register('/how-to-use', (outlet) => HowToUsePage.render(outlet));
     Router.register('/login', (outlet) => AuthPage.render(outlet, { mode: 'login' }));
     Router.register('/register', (outlet) => AuthPage.render(outlet, { mode: 'register' }));
     Router.register('/forgot-password', (outlet) => AuthPage.render(outlet, { mode: 'forgot' }));
