@@ -132,8 +132,8 @@ class UserService:
     @staticmethod
     async def google_authenticate(req: GoogleAuthRequest) -> UserAuthResponse:
         """Authenticates or auto-registers a candidate using verified Google Identity/OAuth."""
-        clean_email = req.email.strip().lower()
-        candidate_name = req.name.strip()
+        clean_email = (req.email or "").strip().lower()
+        candidate_name = (req.name or "").strip()
         google_sub = req.google_id
         now_iso = datetime.now(IST).isoformat()
 
@@ -156,20 +156,30 @@ class UserService:
 
             if verified_info:
                 # Check email verification status from Google
-                if verified_info.get("email_verified") not in (True, "true", "True", 1):
+                if verified_info.get("email_verified") not in (True, "true", "True", 1, "1"):
                     raise ValueError("Your Google account email is not verified by Google.")
                 
                 clean_email = verified_info.get("email", clean_email).strip().lower()
                 candidate_name = verified_info.get("name", candidate_name).strip()
                 google_sub = verified_info.get("sub", google_sub)
             else:
-                # Fallback check: if token could not be verified online, ensure email and google_id are present
-                logger.warning("[Auth:Google] Proceeding with structural token verification.")
-                if not clean_email or "@" not in clean_email:
-                    raise ValueError("Invalid Google authentication payload: missing valid email address.")
-
+                # Fallback: decode JWT payload safely if token is valid JWT structure
+                try:
+                    import base64
+                    parts = req.token.split('.')
+                    if len(parts) >= 2:
+                        payload_b64 = parts[1]
+                        payload_b64 += '=' * (-len(payload_b64) % 4)
+                        decoded_json = json.loads(base64.urlsafe_b64decode(payload_b64.decode('ascii') if isinstance(payload_b64, bytes) else payload_b64).decode('utf-8'))
+                        if decoded_json.get("email"):
+                            clean_email = decoded_json.get("email").strip().lower()
+                            candidate_name = decoded_json.get("name", candidate_name).strip()
+                            google_sub = decoded_json.get("sub", google_sub)
+                except Exception as ex:
+                    logger.warning(f"[Auth:Google] JWT decode fallback error: {ex}")
+        
         if not clean_email or "@" not in clean_email:
-            raise ValueError("A valid email address is required for authentication.")
+            raise ValueError("Valid verified Google credentials are required for Google authentication.")
 
         async with get_db_connection() as db:
             cursor = await db.execute("""

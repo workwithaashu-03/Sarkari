@@ -22,8 +22,8 @@ class UserLoginRequest(BaseModel):
 class GoogleAuthRequest(BaseModel):
     """Payload for Google Sign-In authentication."""
     token: Optional[str] = Field(None, description="Google OAuth/ID token")
-    email: str = Field(..., description="Google account email")
-    name: str = Field(..., description="Google account display name")
+    email: Optional[str] = Field(None, description="Google account email (optional if token provided)")
+    name: Optional[str] = Field(None, description="Google account display name (optional if token provided)")
     google_id: Optional[str] = Field(None, description="Google user identifier")
     target_exam: Optional[str] = Field("gsssb_staff_nurse", description="Target exam track")
     preferred_language: Optional[str] = Field("gu", description="Preferred language")

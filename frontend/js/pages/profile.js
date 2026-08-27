@@ -181,10 +181,14 @@ const ProfilePage = {
     const form = outlet.querySelector('#profile-update-form');
     const signoutBtn = outlet.querySelector('#profile-signout-btn');
 
-    signoutBtn?.addEventListener('click', () => {
+    signoutBtn?.addEventListener('click', async () => {
+      const confirmed = await Utils.confirm('Sign Out', 'Are you sure you want to sign out of your SarkariAI candidate account?');
+      if (!confirmed) return;
+
       Storage.logout();
       App.renderHeader();
-      Utils.toast('Signed out successfully.', 'info');
+      App.renderBottomNav();
+      Utils.toast('You have been signed out successfully.', 'info');
       Router.navigate('/');
     });
 

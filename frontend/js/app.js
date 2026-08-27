@@ -12,6 +12,16 @@ const App = {
     this.checkBackendStatus();
 
     window.addEventListener('hashchange', () => this.updateBottomNav());
+    
+    // Close user dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('user-dropdown-menu');
+      const toggle = document.getElementById('user-menu-toggle');
+      if (menu && toggle && !toggle.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.remove('show');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
   },
 
   renderHeader() {
@@ -21,6 +31,8 @@ const App = {
     const user = Storage.getUser();
     const isLoggedIn = Storage.isLoggedIn();
     const candidateInitial = user?.name ? user.name.charAt(0).toUpperCase() : 'C';
+    const candidateFirstName = user?.name ? user.name.split(' ')[0] : 'Candidate';
+    const targetExamLabel = user?.target_exam ? user.target_exam.replace(/_/g, ' ').toUpperCase() : 'GUJARAT EXAMS';
 
     header.innerHTML = `
       <div class="container header-inner">
@@ -47,18 +59,65 @@ const App = {
               <button class="btn btn-sm btn-secondary" id="nav-dashboard-btn" style="font-weight: 700;">
                 📊 Dashboard
               </button>
-              <button class="btn btn-sm btn-ghost" id="nav-profile-btn" title="Candidate Profile & Settings">
-                👤 Profile
-              </button>
-              <button class="btn btn-sm btn-ghost" id="nav-history-btn" title="View Test History">
-                📋 History
-              </button>
-              <button class="btn btn-sm btn-ghost" id="nav-admin-btn" title="Admin Telemetry & Health" style="opacity: 0.85;">
-                🛡️ Admin
-              </button>
-              <button class="btn btn-sm btn-ghost" id="nav-logout-btn" title="Sign Out (${Utils.escapeHtml(user.name)})" style="color: var(--color-danger);">
-                🚪
-              </button>
+
+              <!-- Candidate Account Dropdown Menu -->
+              <div class="user-menu-wrapper" style="position: relative;">
+                <button 
+                  type="button" 
+                  class="user-menu-toggle-btn" 
+                  id="user-menu-toggle"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  title="${Utils.escapeHtml(user.name)}"
+                >
+                  <div class="user-avatar-badge">${candidateInitial}</div>
+                  <span class="user-menu-name">${Utils.escapeHtml(candidateFirstName)}</span>
+                  <span class="user-menu-chevron">▾</span>
+                </button>
+
+                <div class="user-dropdown-menu" id="user-dropdown-menu">
+                  <div class="user-dropdown-header">
+                    <div class="user-dropdown-avatar">${candidateInitial}</div>
+                    <div class="user-dropdown-meta">
+                      <div class="user-dropdown-fullname">${Utils.escapeHtml(user.name)}</div>
+                      <div class="user-dropdown-email">${Utils.escapeHtml(user.email || '')}</div>
+                      <span class="user-dropdown-exam-tag">🎯 ${targetExamLabel}</span>
+                    </div>
+                  </div>
+
+                  <div class="user-dropdown-divider"></div>
+
+                  <div class="user-dropdown-body">
+                    <button type="button" class="user-dropdown-link" id="menu-item-dashboard">
+                      <span class="user-dropdown-icon">📊</span>
+                      <span>Candidate Dashboard</span>
+                    </button>
+                    <button type="button" class="user-dropdown-link" id="menu-item-profile">
+                      <span class="user-dropdown-icon">👤</span>
+                      <span>Profile & Exam Settings</span>
+                    </button>
+                    <button type="button" class="user-dropdown-link" id="menu-item-history">
+                      <span class="user-dropdown-icon">📋</span>
+                      <span>Past Test Archive</span>
+                    </button>
+                    <button type="button" class="user-dropdown-link" id="menu-item-rank">
+                      <span class="user-dropdown-icon">🏆</span>
+                      <span>Sarkari Rank Safar</span>
+                    </button>
+                    <button type="button" class="user-dropdown-link" id="menu-item-admin">
+                      <span class="user-dropdown-icon">🛡️</span>
+                      <span>Admin Telemetry</span>
+                    </button>
+                  </div>
+
+                  <div class="user-dropdown-divider"></div>
+
+                  <button type="button" class="user-dropdown-logout-btn" id="menu-item-logout">
+                    <span class="user-dropdown-icon">🚪</span>
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              </div>
             ` : `
               <button class="btn btn-sm btn-primary" id="nav-login-btn">
                 🔑 Sign In
@@ -100,64 +159,65 @@ const App = {
 
           <div class="mobile-drawer-body">
             ${isLoggedIn ? `
-              <div style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); background: var(--color-bg-alt); border-radius: var(--radius-md); margin-bottom: var(--space-2);">
-                <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--color-primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; flex-shrink: 0;">
+              <div class="mobile-drawer-user-card">
+                <div class="user-avatar-badge" style="width: 44px; height: 44px; font-size: 20px;">
                   ${candidateInitial}
                 </div>
-                <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;">
                   <div style="font-weight: 700; font-size: var(--font-size-sm); color: var(--color-text);">${Utils.escapeHtml(user.name)}</div>
                   <div style="font-size: var(--font-size-xs); color: var(--color-text-secondary);">${Utils.escapeHtml(user.email || '')}</div>
+                  <div style="font-size: 10px; font-weight: 700; color: var(--color-primary); margin-top: 2px;">🎯 ${targetExamLabel}</div>
                 </div>
               </div>
             ` : ''}
 
             <button class="mobile-drawer-link" id="drawer-home-btn">
-              🏠 Home & Exam Tracks
+              <span>🏠</span> <span>Home & Exam Tracks</span>
             </button>
 
             <button class="mobile-drawer-link" id="drawer-how-to-use-btn" style="color: var(--color-primary); font-weight: 700;">
-              📖 How to Use Guide
+              <span>📖</span> <span>How to Use Guide</span>
             </button>
 
             <button class="mobile-drawer-link" id="drawer-rank-climb-btn" style="color: #e7a63c; font-weight: 700;">
-              🏆 Sarkari Safar Rank Climb
+              <span>🏆</span> <span>Sarkari Safar Rank Climb</span>
             </button>
 
             <button class="mobile-drawer-link" id="drawer-custom-builder-btn" style="color: var(--color-accent); font-weight: 700;">
-              ✨ Create Custom Exam / Drill
-            </button>
-
-            <button class="mobile-drawer-link" id="drawer-admin-btn" style="color: var(--color-primary); font-weight: 700;">
-              🛡️ Admin Portal & Telemetry
+              <span>✨</span> <span>Create Custom Exam / Drill</span>
             </button>
 
             ${isLoggedIn ? `
               <button class="mobile-drawer-link" id="drawer-dashboard-btn">
-                📊 Candidate Dashboard
+                <span>📊</span> <span>Candidate Dashboard</span>
               </button>
               <button class="mobile-drawer-link" id="drawer-profile-btn">
-                👤 Candidate Profile & Settings
+                <span>👤</span> <span>Candidate Profile & Settings</span>
               </button>
               <button class="mobile-drawer-link" id="drawer-history-btn">
-                📋 Past Test Archive & History
+                <span>📋</span> <span>Past Test Archive & History</span>
               </button>
             ` : `
               <button class="mobile-drawer-link" id="drawer-login-btn" style="color: var(--color-primary); font-weight: 700;">
-                🔑 Sign In / Register
+                <span>🔑</span> <span>Sign In / Register</span>
               </button>
             `}
+
+            <button class="mobile-drawer-link" id="drawer-admin-btn" style="opacity: 0.85;">
+              <span>🛡️</span> <span>Admin Portal & Telemetry</span>
+            </button>
           </div>
 
           <div class="mobile-drawer-footer">
-            <div style="display: flex; align-items: center; justify-content: space-between;">
-              <span style="font-size: var(--font-size-xs); color: var(--color-text-secondary);">Theme:</span>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2);">
+              <span style="font-size: var(--font-size-xs); color: var(--color-text-secondary); font-weight: 600;">Display Theme:</span>
               <button class="btn btn-sm btn-secondary" id="drawer-theme-toggle" style="display: flex; align-items: center; gap: var(--space-2);">
                 <span id="drawer-theme-icon">🌙</span> <span id="drawer-theme-text">Dark Mode</span>
               </button>
             </div>
 
             ${isLoggedIn ? `
-              <button class="btn btn-sm btn-danger" id="drawer-logout-btn" style="width: 100%; margin-top: var(--space-1);">
+              <button class="btn btn-danger" id="drawer-logout-btn" style="width: 100%; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: var(--space-2);">
                 🚪 Sign Out
               </button>
             ` : ''}
@@ -173,6 +233,39 @@ const App = {
       document.getElementById('mobile-drawer-backdrop')?.classList.add('active');
     };
 
+    const handleSignOut = async () => {
+      const confirmed = await Utils.confirm('Sign Out', 'Are you sure you want to sign out of your SarkariAI account?');
+      if (!confirmed) return;
+
+      Storage.logout();
+      closeDrawer();
+      this.renderHeader();
+      this.renderBottomNav();
+      Utils.toast('You have been signed out successfully.', 'info');
+      Router.navigate('/');
+    };
+
+    // User dropdown toggle logic
+    const userMenuToggle = document.getElementById('user-menu-toggle');
+    const userDropdownMenu = document.getElementById('user-dropdown-menu');
+
+    userMenuToggle?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isExpanded = userDropdownMenu?.classList.toggle('show');
+      userMenuToggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+    });
+
+    // Dropdown items navigation
+    document.getElementById('menu-item-dashboard')?.addEventListener('click', () => { userDropdownMenu?.classList.remove('show'); Router.navigate('/dashboard'); });
+    document.getElementById('menu-item-profile')?.addEventListener('click', () => { userDropdownMenu?.classList.remove('show'); Router.navigate('/profile'); });
+    document.getElementById('menu-item-history')?.addEventListener('click', () => { userDropdownMenu?.classList.remove('show'); Router.navigate('/history'); });
+    document.getElementById('menu-item-rank')?.addEventListener('click', () => { userDropdownMenu?.classList.remove('show'); Router.navigate('/rank-climb'); });
+    document.getElementById('menu-item-admin')?.addEventListener('click', () => { userDropdownMenu?.classList.remove('show'); Router.navigate('/admin'); });
+    document.getElementById('menu-item-logout')?.addEventListener('click', () => {
+      userDropdownMenu?.classList.remove('show');
+      handleSignOut();
+    });
+
     // Desktop nav event handlers
     document.getElementById('logo-home')?.addEventListener('click', () => { closeDrawer(); Router.navigate('/'); });
     document.getElementById('drawer-logo-home')?.addEventListener('click', () => { closeDrawer(); Router.navigate('/'); });
@@ -185,17 +278,7 @@ const App = {
     document.getElementById('nav-custom-builder-btn')?.addEventListener('click', () => Router.navigate('/custom-builder'));
     document.getElementById('nav-login-btn')?.addEventListener('click', () => Router.navigate('/login'));
     document.getElementById('nav-dashboard-btn')?.addEventListener('click', () => Router.navigate('/dashboard'));
-    document.getElementById('nav-profile-btn')?.addEventListener('click', () => Router.navigate('/profile'));
-    document.getElementById('nav-history-btn')?.addEventListener('click', () => Router.navigate('/history'));
     document.getElementById('nav-admin-btn')?.addEventListener('click', () => Router.navigate('/admin'));
-
-    document.getElementById('nav-logout-btn')?.addEventListener('click', () => {
-      Storage.logout();
-      this.renderHeader();
-      this.renderBottomNav();
-      Utils.toast('Signed out successfully.', 'info');
-      Router.navigate('/');
-    });
 
     // Mobile drawer toggle & items
     document.getElementById('mobile-nav-toggle')?.addEventListener('click', openDrawer);
@@ -215,12 +298,7 @@ const App = {
     document.getElementById('drawer-login-btn')?.addEventListener('click', () => { closeDrawer(); Router.navigate('/login'); });
 
     document.getElementById('drawer-logout-btn')?.addEventListener('click', () => {
-      closeDrawer();
-      Storage.logout();
-      this.renderHeader();
-      this.renderBottomNav();
-      Utils.toast('Signed out successfully.', 'info');
-      Router.navigate('/');
+      handleSignOut();
     });
 
     // Theme toggling logic
@@ -381,4 +459,7 @@ const App = {
   },
 };
 
-document.addEventListener('DOMContentLoaded', () => App.init());
+// Start application when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+  App.init();
+});
