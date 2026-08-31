@@ -27,6 +27,9 @@ LOG_LEVEL: str = os.getenv("LOG_LEVEL", "DEBUG" if DEBUG_MODE else "INFO")
 # Admin Dashboard API Security Key
 ADMIN_API_KEY: str = os.getenv("ADMIN_API_KEY", "gujarat_exam_admin_secret_key_2026").strip()
 
+# Google OAuth Client ID for Client-Side Sign-in
+GOOGLE_CLIENT_ID: str = os.getenv("GOOGLE_CLIENT_ID", "").strip()
+
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 #  LLM CONFIGURATION (Dual Provider: Google Gemini API & GCP Vertex AI)
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

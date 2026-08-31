@@ -85,6 +85,10 @@ from model.admin_schema import (
     AdminTokenCostAnalytics,
     PaginatedCandidatesResponse,
     AdminLiveSessionFeed,
+    AdminCandidateDetailResponse,
+    AdminSessionInspectionResponse,
+    AdminResetPasswordRequest,
+    AdminUpdateTargetExamRequest,
 )
 from agent.Admin_Engine.service import admin_service
 from model.rank_climb_schema import (
@@ -559,6 +563,21 @@ def extract_user_id_from_request(
 #  CANDIDATE AUTHENTICATION & PROFILE APIS
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+@app.get("/api/v1/auth/config", response_model=StandardResponse[Dict[str, Any]], tags=["Candidate Authentication"])
+async def get_auth_public_config():
+    """Returns non-sensitive public configuration for frontend authentication initialization."""
+    from constants import GOOGLE_CLIENT_ID
+    return StandardResponse(
+        status=200,
+        message="Public auth configuration loaded",
+        data={
+            "google_client_id": GOOGLE_CLIENT_ID or "",
+            "auth_providers": ["local", "google"] if GOOGLE_CLIENT_ID else ["local"],
+            "app_name": "SarkariAI",
+            "version": "1.0.0"
+        }
+    )
+
 @app.post("/api/v1/auth/register", response_model=StandardResponse[UserAuthResponse], tags=["Candidate Authentication"])
 async def register_candidate(request: UserRegisterRequest):
     """Registers a new candidate account with secure PBKDF2 hashing and returns JWT token."""
@@ -760,8 +779,12 @@ async def get_admin_dashboard_overview(request: Request):
     top attempted exams, 7-day token trends, live candidate activity feed, and SQLite database health.
     """
     verify_admin_access(request)
-    data = await admin_service.get_dashboard_overview()
-    return StandardResponse(status=200, message="Admin dashboard metrics computed successfully", data=data)
+    try:
+        data = await admin_service.get_dashboard_overview()
+        return StandardResponse(status=200, message="Admin dashboard metrics computed successfully", data=data)
+    except Exception as e:
+        logger.error(f"[Admin] Dashboard overview computation error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Admin dashboard computation error: {str(e)}")
 
 
 @app.get("/api/v1/admin/analytics/exams", response_model=StandardResponse[List[ExamPopularityStats]], tags=["Admin Dashboard & System Monitoring"])
@@ -770,8 +793,12 @@ async def get_admin_exam_popularity(request: Request):
     Returns detailed popularity, average score, average accuracy, and completion rate breakdown per exam blueprint.
     """
     verify_admin_access(request)
-    stats = await admin_service.get_exam_popularity_analytics()
-    return StandardResponse(status=200, message="Exam popularity statistics retrieved", data=stats)
+    try:
+        stats = await admin_service.get_exam_popularity_analytics()
+        return StandardResponse(status=200, message="Exam popularity statistics retrieved", data=stats)
+    except Exception as e:
+        logger.error(f"[Admin] Exam popularity analytics error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Exam analytics error: {str(e)}")
 
 
 @app.get("/api/v1/admin/analytics/tokens", response_model=StandardResponse[AdminTokenCostAnalytics], tags=["Admin Dashboard & System Monitoring"])
@@ -780,8 +807,12 @@ async def get_admin_token_analytics(request: Request, days: int = Query(30, ge=1
     Returns granular daily LLM token consumption, estimated USD/INR expenditure, and LangGraph agent node-level breakdowns.
     """
     verify_admin_access(request)
-    analytics = await admin_service.get_token_cost_analytics(days=days)
-    return StandardResponse(status=200, message=f"Token cost analytics retrieved for last {days} days", data=analytics)
+    try:
+        analytics = await admin_service.get_token_cost_analytics(days=days)
+        return StandardResponse(status=200, message=f"Token cost analytics retrieved for last {days} days", data=analytics)
+    except Exception as e:
+        logger.error(f"[Admin] Token analytics error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Token analytics error: {str(e)}")
 
 
 @app.get("/api/v1/admin/candidates", response_model=StandardResponse[PaginatedCandidatesResponse], tags=["Admin Dashboard & System Monitoring"])
@@ -795,8 +826,12 @@ async def get_admin_candidates_list(
     Returns paginated directory of registered candidates with total tests attempted, questions solved, and overall accuracy.
     """
     verify_admin_access(request)
-    candidates = await admin_service.get_candidates_list(page=page, limit=limit, search=search)
-    return StandardResponse(status=200, message="Candidates list retrieved", data=candidates)
+    try:
+        candidates = await admin_service.get_candidates_list(page=page, limit=limit, search=search)
+        return StandardResponse(status=200, message="Candidates list retrieved", data=candidates)
+    except Exception as e:
+        logger.error(f"[Admin] Candidates list query error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Candidates query error: {str(e)}")
 
 
 @app.get("/api/v1/admin/sessions/live", response_model=StandardResponse[List[AdminLiveSessionFeed]], tags=["Admin Dashboard & System Monitoring"])
@@ -805,8 +840,110 @@ async def get_admin_live_sessions_feed(request: Request, limit: int = Query(25, 
     Returns real-time unified stream of recent test simulations and practice drills across all candidates.
     """
     verify_admin_access(request)
-    feed = await admin_service.get_recent_activity_feed(limit=limit)
-    return StandardResponse(status=200, message="Live test activity feed retrieved", data=feed)
+    try:
+        feed = await admin_service.get_recent_activity_feed(limit=limit)
+        return StandardResponse(status=200, message="Live test activity feed retrieved", data=feed)
+    except Exception as e:
+        logger.error(f"[Admin] Live sessions feed error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Live feed error: {str(e)}")
+
+
+@app.get("/api/v1/admin/candidate/{user_id}", response_model=StandardResponse[AdminCandidateDetailResponse], tags=["Admin Dashboard & System Monitoring"])
+async def get_admin_candidate_detail(request: Request, user_id: str):
+    """
+    Returns complete 360-degree profile, gamification XP status, performance metrics, and test history for a candidate.
+    """
+    verify_admin_access(request)
+    try:
+        data = await admin_service.get_candidate_deep_dive(user_id=user_id)
+        return StandardResponse(status=200, message="Candidate profile retrieved", data=data)
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        logger.error(f"[Admin] Candidate deep dive error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Candidate deep dive error: {str(e)}")
+
+
+@app.get("/api/v1/admin/sessions/{session_id}/inspect", response_model=StandardResponse[AdminSessionInspectionResponse], tags=["Admin Dashboard & System Monitoring"])
+async def get_admin_session_inspection(request: Request, session_id: str):
+    """
+    Returns full question-by-question audit of any simulation, practice, or rank climb test attempt.
+    """
+    verify_admin_access(request)
+    try:
+        data = await admin_service.get_session_inspection(session_id=session_id)
+        return StandardResponse(status=200, message="Session audit loaded", data=data)
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        logger.error(f"[Admin] Session inspection error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Session inspection error: {str(e)}")
+
+
+@app.post("/api/v1/admin/candidate/{user_id}/reset-password", response_model=StandardResponse[Dict[str, Any]], tags=["Admin Dashboard & System Monitoring"])
+async def admin_reset_candidate_password(request: Request, user_id: str, body: AdminResetPasswordRequest):
+    """
+    Overrides candidate password with administrative authorization.
+    """
+    verify_admin_access(request)
+    try:
+        data = await admin_service.admin_reset_user_password(user_id=user_id, new_password=body.new_password)
+        return StandardResponse(status=200, message="Password updated successfully", data=data)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        logger.error(f"[Admin] Password reset error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.put("/api/v1/admin/candidate/{user_id}/target-exam", response_model=StandardResponse[Dict[str, Any]], tags=["Admin Dashboard & System Monitoring"])
+async def admin_update_candidate_target_exam(request: Request, user_id: str, body: AdminUpdateTargetExamRequest):
+    """
+    Reassigns candidate primary target examination track.
+    """
+    verify_admin_access(request)
+    try:
+        data = await admin_service.admin_update_target_exam(user_id=user_id, target_exam=body.target_exam)
+        return StandardResponse(status=200, message="Target exam updated successfully", data=data)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        logger.error(f"[Admin] Target exam update error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.delete("/api/v1/admin/sessions/{session_id}", response_model=StandardResponse[Dict[str, Any]], tags=["Admin Dashboard & System Monitoring"])
+async def admin_delete_test_session(request: Request, session_id: str):
+    """
+    Deletes a test attempt from database records.
+    """
+    verify_admin_access(request)
+    try:
+        data = await admin_service.admin_delete_session(session_id=session_id)
+        return StandardResponse(status=200, message="Session deleted", data=data)
+    except Exception as e:
+        logger.error(f"[Admin] Session deletion error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+from fastapi.responses import PlainTextResponse
+
+@app.get("/api/v1/admin/candidates/export.csv", response_class=PlainTextResponse, tags=["Admin Dashboard & System Monitoring"])
+async def export_candidates_directory_csv(request: Request):
+    """
+    Generates and downloads full candidate directory as standard CSV file.
+    """
+    verify_admin_access(request)
+    try:
+        csv_content = await admin_service.export_candidates_csv()
+        return PlainTextResponse(
+            content=csv_content,
+            media_type="text/csv",
+            headers={"Content-Disposition": "attachment; filename=candidates_directory_export.csv"}
+        )
+    except Exception as e:
+        logger.error(f"[Admin] CSV export error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"CSV export error: {str(e)}")
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

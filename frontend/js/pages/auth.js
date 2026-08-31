@@ -15,6 +15,17 @@ const AuthPage = {
       this.activeTab = 'login';
     }
 
+    if (!CONFIG.GOOGLE_CLIENT_ID) {
+      try {
+        const authCfg = await API.getAuthConfig();
+        if (authCfg && authCfg.google_client_id) {
+          CONFIG.GOOGLE_CLIENT_ID = authCfg.google_client_id;
+        }
+      } catch {
+        // Backend config not reachable
+      }
+    }
+
     outlet.innerHTML = `
       <div class="container page-wrapper animate-fade-in" style="max-width: 500px; margin: var(--space-6) auto;">
         ${Utils.renderBreadcrumb([
@@ -293,7 +304,16 @@ const AuthPage = {
 
   initGoogleIdentity(outlet) {
     const googleClientId = CONFIG.GOOGLE_CLIENT_ID;
-    if (!googleClientId || !window.google || !window.google.accounts || !window.google.accounts.id) {
+    if (!googleClientId) {
+      return;
+    }
+
+    if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+      setTimeout(() => {
+        if (window.google && window.google.accounts && window.google.accounts.id) {
+          this.initGoogleIdentity(outlet);
+        }
+      }, 700);
       return;
     }
 

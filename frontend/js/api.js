@@ -29,16 +29,32 @@ const API = {
       throw new Error(`Cannot connect to backend at ${CONFIG.API_BASE_URL}. Make sure the server is running.`);
     }
 
-    let json;
+    let responseText = '';
     try {
-      json = await response.json();
+      responseText = await response.text();
     } catch {
-      throw new Error(`Invalid response from server (${response.status})`);
+      throw new Error(`Failed to read response from server (${response.status})`);
+    }
+
+    let json = null;
+    if (responseText && responseText.trim()) {
+      try {
+        json = JSON.parse(responseText);
+      } catch {
+        json = null;
+      }
     }
 
     if (!response.ok) {
-      const detail = json.detail || json.message || json.error || `HTTP ${response.status}`;
-      throw new Error(typeof detail === 'string' ? detail : JSON.stringify(detail));
+      if (json && (json.detail || json.message || json.error)) {
+        const detail = json.detail || json.message || json.error;
+        throw new Error(typeof detail === 'string' ? detail : JSON.stringify(detail));
+      }
+      throw new Error(responseText ? `Server Error (${response.status}): ${responseText.slice(0, 150)}` : `Server Error (${response.status})`);
+    }
+
+    if (json === null) {
+      return responseText;
     }
 
     if (json.success === false) {
@@ -103,6 +119,10 @@ const API = {
   },
 
   /* ── Candidate Auth & Profile ── */
+  getAuthConfig() {
+    return this.get('/api/v1/auth/config');
+  },
+
   register(payload) {
     return this.post('/api/v1/auth/register', payload);
   },
@@ -172,6 +192,37 @@ const API = {
   getAdminLiveSessions(limit = 25, customKey = null) {
     const headers = customKey ? { 'X-Admin-Key': customKey } : {};
     return this.request('GET', `/api/v1/admin/sessions/live?limit=${encodeURIComponent(limit)}`, null, headers);
+  },
+
+  /* ── Candidate 360 & Session Inspector (Feature F14) ── */
+  getAdminCandidateDetail(userId, customKey = null) {
+    const headers = customKey ? { 'X-Admin-Key': customKey } : {};
+    return this.request('GET', `/api/v1/admin/candidate/${encodeURIComponent(userId)}`, null, headers);
+  },
+
+  getAdminSessionInspection(sessionId, customKey = null) {
+    const headers = customKey ? { 'X-Admin-Key': customKey } : {};
+    return this.request('GET', `/api/v1/admin/sessions/${encodeURIComponent(sessionId)}/inspect`, null, headers);
+  },
+
+  adminResetCandidatePassword(userId, newPassword, customKey = null) {
+    const headers = customKey ? { 'X-Admin-Key': customKey } : {};
+    return this.request('POST', `/api/v1/admin/candidate/${encodeURIComponent(userId)}/reset-password`, { new_password: newPassword }, headers);
+  },
+
+  adminUpdateCandidateTargetExam(userId, targetExam, customKey = null) {
+    const headers = customKey ? { 'X-Admin-Key': customKey } : {};
+    return this.request('PUT', `/api/v1/admin/candidate/${encodeURIComponent(userId)}/target-exam`, { target_exam: targetExam }, headers);
+  },
+
+  adminDeleteSession(sessionId, customKey = null) {
+    const headers = customKey ? { 'X-Admin-Key': customKey } : {};
+    return this.request('DELETE', `/api/v1/admin/sessions/${encodeURIComponent(sessionId)}`, null, headers);
+  },
+
+  getAdminCandidatesCSVUrl(customKey = null) {
+    const key = customKey || Storage.getAdminKey() || '';
+    return `${CONFIG.API_BASE_URL}/api/v1/admin/candidates/export.csv?admin_key=${encodeURIComponent(key)}`;
   },
 
   /* ── Sarkari Safar Rank Climb (Gamification Engine) ── */

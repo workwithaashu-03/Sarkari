@@ -3,7 +3,7 @@
  */
 const CONFIG = {
   API_BASE_URL: localStorage.getItem('gepa_api_url') || (window.location.port === '3000' ? 'http://localhost:8888' : window.location.origin),
-  GOOGLE_CLIENT_ID: localStorage.getItem('gepa_google_client_id') || '',
+  GOOGLE_CLIENT_ID: localStorage.getItem('gepa_google_client_id') || '326873898554-bor6qutmc9pnvtf1onctprjmmub749v3.apps.googleusercontent.com',
   APP_NAME: 'SarkariAI',
   APP_VERSION: '1.0.0',
   DEFAULT_LANGUAGE: 'gu',

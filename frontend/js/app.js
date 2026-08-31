@@ -10,6 +10,7 @@ const App = {
     this.registerRoutes();
     Router.init();
     this.checkBackendStatus();
+    this.loadAuthConfig();
 
     window.addEventListener('hashchange', () => this.updateBottomNav());
     
@@ -456,6 +457,18 @@ const App = {
     text.textContent = online
       ? `Online · ${data?.supported_exams_count || 0} exams`
       : 'Backend Offline';
+  },
+
+  async loadAuthConfig() {
+    try {
+      const config = await API.getAuthConfig();
+      if (config && config.google_client_id) {
+        CONFIG.GOOGLE_CLIENT_ID = config.google_client_id;
+        localStorage.setItem('gepa_google_client_id', config.google_client_id);
+      }
+    } catch {
+      // Backend offline or config unavailable
+    }
   },
 };
 
