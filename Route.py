@@ -51,6 +51,7 @@ from model.question_schema import (
     ExamStartRequest,
     ExamSessionStartResponse,
     ExamSaveAnswerRequest,
+    ExamPauseRequest,
     ExamSubmitRequest,
     ExamReportCard,
     PracticeStartRequest,
@@ -420,6 +421,24 @@ async def get_exam_report_card(session_id: str = Path(..., description="Submitte
         raise HTTPException(status_code=404, detail="Exam report not found or session not submitted.")
     return StandardResponse(status=200, message="Report card retrieved", data=report)
 
+@app.get("/api/v1/exam/simulation/{session_id}/resume", response_model=StandardResponse[Dict[str, Any]], tags=["Exam Simulation Mode"])
+async def resume_exam_simulation(session_id: str = Path(..., description="In-progress exam session ID")):
+    """Restores an in-progress simulation exam session with saved answers and remaining time."""
+    try:
+        data = await simulation_service.get_session_for_resume(session_id)
+        return StandardResponse(status=200, message="Exam session restored", data=data)
+    except Exception as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+@app.post("/api/v1/exam/simulation/pause", response_model=StandardResponse[Dict[str, Any]], tags=["Exam Simulation Mode"])
+async def pause_exam_simulation(request: ExamPauseRequest):
+    """Persists remaining timer and current question index when pausing/leaving an active exam."""
+    try:
+        res = await simulation_service.pause_session(request.session_id, request.remaining_seconds, request.current_index or 0)
+        return StandardResponse(status=200, message="Exam progress saved", data=res)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 #  DRILL / PRACTICE MODE APIS (Immediate Per-Question Feedback)
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -458,6 +477,15 @@ async def end_practice_drill(session_id: str = Body(..., embed=True)):
         return StandardResponse(status=200, message="Practice session concluded", data=summary)
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+@app.get("/api/v1/exam/practice/{session_id}/resume", response_model=StandardResponse[Dict[str, Any]], tags=["Practice / Drill Mode"])
+async def resume_practice_drill(session_id: str = Path(..., description="In-progress practice session ID")):
+    """Restores an in-progress practice drill session from the database."""
+    try:
+        data = await practice_service.get_session_for_resume(session_id)
+        return StandardResponse(status=200, message="Practice session restored", data=data)
+    except Exception as e:
+        raise HTTPException(status_code=404, detail=str(e))
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 #  100% FULLY DYNAMIC CUSTOM EXAM / TEST BUILDER API
@@ -664,6 +692,7 @@ async def update_candidate_profile(request: Request, body: UserProfileUpdateRequ
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 #  CANDIDATE DASHBOARD, ANALYTICS & REVIEW APIS
+#ok
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -748,8 +777,12 @@ async def get_rank_climb_profile(request: Request, user_id: Optional[str] = Quer
     Returns candidate's current XP, Sarkari rank name, badge, and progress toward next rank tier.
     """
     uid = extract_user_id_from_request(request, user_id)
-    data = await rank_climb_service.get_user_xp_profile(uid)
-    return StandardResponse(status=200, message="XP Profile loaded", data=data)
+    try:
+        data = await rank_climb_service.get_user_xp_profile(uid)
+        return StandardResponse(status=200, message="XP Profile loaded", data=data)
+    except Exception as e:
+        logger.error(f"[RankClimb] Failed to load XP profile for {uid}: {e}\n{traceback.format_exc()}")
+        raise HTTPException(status_code=500, detail=f"Failed to load Rank Climb profile: {e}")
 
 
 @app.get("/api/v1/rank-climb/leaderboard", response_model=StandardResponse[RankClimbLeaderboardResponse], tags=["Sarkari Safar: Rank Climb"])

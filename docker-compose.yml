@@ -14,7 +14,7 @@ services:
       - HOST=0.0.0.0
       - DEBUG_MODE=false
       - GEMINI_API_KEY=${GEMINI_API_KEY}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.1-flash-lite}
       - JWT_SECRET_KEY=${JWT_SECRET_KEY:-sarkariai_production_super_secret_jwt_key_2026_gujarat_exam_platform}
       - ADMIN_API_KEY=${ADMIN_API_KEY:-gujarat_exam_admin_secret_key_2026}
       - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-*}

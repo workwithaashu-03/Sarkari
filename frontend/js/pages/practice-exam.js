@@ -3,13 +3,40 @@
  */
 const PracticeExamPage = {
   state: null,
+  _beforeUnloadHandler: null,
 
   async render(outlet, params) {
     const { examId, sessionId } = params;
-    const stored = Storage.getPracSession();
+    let stored = Storage.getPracSession();
 
     if (!stored || stored.sessionId !== sessionId) {
-      throw new Error('Practice session not found. Please start a new practice session.');
+      Utils.showLoading('Restoring Practice', 'Loading your saved practice drill...');
+      try {
+        const resumed = await API.resumePractice(sessionId);
+        Utils.hideLoading();
+        if (resumed?.status === 'completed') {
+          if (resumed.summary) {
+            sessionStorage.setItem(`prac_summary_${sessionId}`, JSON.stringify(resumed.summary));
+          }
+          Router.navigate(`/exam/${examId}/practice/summary/${sessionId}`);
+          return;
+        }
+        stored = {
+          sessionId: resumed.session_id,
+          examId: resumed.exam_id,
+          subject: resumed.subject,
+          topic: resumed.topic,
+          totalQuestions: resumed.total_questions,
+          currentIndex: resumed.current_index,
+          currentQuestion: resumed.current_question,
+          stats: resumed.stats,
+          answered: false,
+          completed: false,
+        };
+      } catch {
+        Utils.hideLoading();
+        throw new Error('Practice session not found. Please start a new practice session.');
+      }
     }
 
     this.state = {
@@ -32,10 +59,42 @@ const PracticeExamPage = {
       throw new Error('No question loaded. Please restart practice.');
     }
 
+    this.persistState();
     this.renderUI(outlet);
     this.bindEvents(outlet);
+    this.registerExitGuards();
 
-    return () => {};
+    return () => this.cleanup();
+  },
+
+  registerExitGuards() {
+    this._beforeUnloadHandler = (e) => {
+      if (this.state && !this.state.completed && !this.state.submitting) {
+        this.persistState();
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', this._beforeUnloadHandler);
+
+    Router.setLeaveGuard(async () => {
+      if (!this.state || this.state.completed || this.state.submitting) return true;
+      const ok = await Utils.confirm(
+        'Pause & Leave Practice?',
+        'Your progress is saved. You can resume this practice drill anytime from History.'
+      );
+      if (!ok) return false;
+      this.persistState();
+      return true;
+    });
+  },
+
+  cleanup() {
+    if (this._beforeUnloadHandler) {
+      window.removeEventListener('beforeunload', this._beforeUnloadHandler);
+      this._beforeUnloadHandler = null;
+    }
+    Router.clearLeaveGuard();
   },
 
   renderUI(outlet) {
@@ -126,7 +185,10 @@ const PracticeExamPage = {
           ` : ''}
 
           <div class="exam-nav-buttons">
-            <button class="btn btn-ghost" id="btn-end-practice">End Session</button>
+            <div class="flex gap-2">
+              <button class="btn btn-secondary" id="btn-pause-practice">⏸️ Save &amp; Exit</button>
+              <button class="btn btn-ghost" id="btn-end-practice">End Session</button>
+            </div>
             ${this.state.answered
               ? `<button class="btn btn-primary btn-lg" id="btn-next-q">
                   ${this.state.completed ? 'View Summary' : 'Next Question →'}
@@ -171,6 +233,19 @@ const PracticeExamPage = {
         }
       });
     }
+
+    // Save & Exit button pauses without ending the session
+    outlet.querySelector('#btn-pause-practice')?.addEventListener('click', async () => {
+      const ok = await Utils.confirm(
+        'Save & Exit Practice?',
+        'Your progress is saved. You can resume this drill anytime from History.'
+      );
+      if (!ok) return;
+      this.persistState();
+      Router.clearLeaveGuard();
+      Utils.toast('Practice saved! Resume anytime from History.', 'success');
+      Router.navigate('/history');
+    });
 
     // Manual End Session button explicitly asks for confirmation
     outlet.querySelector('#btn-end-practice')?.addEventListener('click', () => this.endSession(false));
@@ -254,6 +329,7 @@ const PracticeExamPage = {
     try {
       const summary = await API.endPractice({ session_id: this.state.sessionId });
       Storage.clearPracSession();
+      Router.clearLeaveGuard();
       Utils.hideLoading();
       sessionStorage.setItem(`prac_summary_${this.state.sessionId}`, JSON.stringify(summary));
       Router.navigate(`/exam/${this.state.examId}/practice/summary/${this.state.sessionId}`);

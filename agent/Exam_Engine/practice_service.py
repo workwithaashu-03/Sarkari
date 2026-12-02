@@ -287,4 +287,63 @@ class PracticeDrillService:
                 max_streak=row["max_streak"]
             )
 
+    @staticmethod
+    async def get_session_for_resume(session_id: str) -> Dict[str, Any]:
+        """Restores an in-progress practice drill session from the database."""
+        async with get_db_connection() as db:
+            cursor = await db.execute("""
+                SELECT session_id, user_id, exam_id, subject, topic, difficulty, language,
+                       status, current_index, total_questions, correct_count, wrong_count,
+                       current_score, streak, max_streak, questions_json
+                FROM practice_sessions WHERE session_id = ?
+            """, (session_id,))
+            row = await cursor.fetchone()
+            if not row:
+                raise ValueError("Practice session not found.")
+
+            if row["status"] == "completed":
+                summary = await PracticeDrillService.end_practice(session_id)
+                return {"status": "completed", "session_id": session_id, "exam_id": row["exam_id"], "summary": summary.model_dump()}
+
+            raw_questions = json.loads(row["questions_json"])
+            questions = [MCQQuestion.model_validate(q) for q in raw_questions]
+            if not questions:
+                raise ValueError("No questions found in this practice session.")
+
+            idx = max(0, min(len(questions) - 1, int(row["current_index"] or 0)))
+            cur_q = questions[idx]
+            cur_public = PublicQuestion(
+                id=cur_q.id,
+                exam_id=cur_q.exam_id,
+                subject=cur_q.subject,
+                topic=cur_q.topic,
+                difficulty=cur_q.difficulty,
+                language=cur_q.language,
+                marks=cur_q.marks,
+                negative_marks=cur_q.negative_marks,
+                question_text=cur_q.question_text,
+                options=cur_q.options,
+            ).model_dump()
+
+            return {
+                "status": "in_progress",
+                "session_id": row["session_id"],
+                "user_id": row["user_id"],
+                "exam_id": row["exam_id"],
+                "subject": row["subject"],
+                "topic": row["topic"],
+                "difficulty": row["difficulty"],
+                "language": row["language"],
+                "total_questions": len(questions),
+                "current_index": idx,
+                "current_question": cur_public,
+                "stats": {
+                    "correct": row["correct_count"],
+                    "wrong": row["wrong_count"],
+                    "streak": row["streak"],
+                    "maxStreak": row["max_streak"],
+                    "score": row["current_score"],
+                },
+            }
+
 practice_service = PracticeDrillService()

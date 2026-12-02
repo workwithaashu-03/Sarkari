@@ -47,8 +47,8 @@ if GEMINI_API_KEY:
     os.environ["GOOGLE_API_KEY"] = GEMINI_API_KEY
 
 # Models
-GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-GEMINI_MODEL_ROUTER: str = os.getenv("GEMINI_MODEL_ROUTER", "gemini-2.5-flash-lite")
+GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
+GEMINI_MODEL_ROUTER: str = os.getenv("GEMINI_MODEL_ROUTER", "gemini-3.1-flash-lite")
 GEMINI_MODEL_EMBEDDING: str = os.getenv("GEMINI_MODEL_EMBEDDING", "text-embedding-004")
 
 # Temperatures

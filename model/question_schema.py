@@ -112,6 +112,14 @@ class ExamSaveAnswerRequest(BaseModel):
     selected_option_id: Optional[str] = Field(None, description="'A', 'B', 'C', 'D' or null to clear answer")
     time_spent_seconds: Optional[int] = Field(0, description="Time spent on this question")
     is_marked_for_review: Optional[bool] = Field(False, description="Flagged for review")
+    remaining_seconds: Optional[int] = Field(None, description="Remaining timer seconds to persist for pause/resume")
+    current_index: Optional[int] = Field(None, description="Current question index to persist for resume")
+
+class ExamPauseRequest(BaseModel):
+    """Persists remaining timer and current index when pausing/leaving an active exam."""
+    session_id: str = Field(..., description="Active exam session ID")
+    remaining_seconds: int = Field(..., ge=0, description="Remaining seconds on exam timer")
+    current_index: Optional[int] = Field(0, ge=0, description="Current question index")
 
 class ExamSubmitRequest(BaseModel):
     """Final submission payload for the whole exam paper."""
@@ -177,7 +185,7 @@ class PracticeStartRequest(BaseModel):
     topic: Optional[str] = Field(None, description="Specific topic to drill (e.g. 'Solanki Dynasty')")
     difficulty: str = Field("medium", description="Difficulty tier")
     language: str = Field("gu", description="Language medium")
-    question_count: int = Field(10, description="Total questions to drill in this session (e.g. 5, 10, 20)")
+    question_count: int = Field(10, ge=1, le=200, description="Total questions to drill in this session (any number 1-200)")
     custom_topics: Optional[List[str]] = Field(None, description="Specific custom topics candidate wants to drill with top priority")
     custom_topics_text: Optional[str] = Field(None, description="Raw text of candidate custom focus topics")
     grounding_notes: Optional[str] = Field(None, description="Optional study notes/syllabus to synthesize questions strictly from")
@@ -245,7 +253,7 @@ class CustomExamStartRequest(BaseModel):
     subject: str = Field(..., description="Subject domain name (e.g. 'Critical Care & Emergency')")
     topics: Optional[List[str]] = Field(None, description="List of specific sub-topics/scenarios")
     topics_text: Optional[str] = Field(None, description="Raw comma/line separated string of topics")
-    question_count: int = Field(10, description="Total questions to generate (e.g. 5, 10, 20, 50)")
+    question_count: int = Field(10, ge=1, le=200, description="Total questions to generate (any number 1-200)")
     marks_per_question: float = Field(1.0, description="Marks awarded for correct answer")
     negative_marking: float = Field(0.25, description="Penalty deducted per wrong answer")
     duration_minutes: Optional[int] = Field(None, description="Time limit in minutes (for simulation mode)")

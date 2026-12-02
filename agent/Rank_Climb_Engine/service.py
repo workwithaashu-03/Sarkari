@@ -144,8 +144,9 @@ class RankClimbService:
                 # Default initialize for candidate
                 now_iso = datetime.now(IST).isoformat()
                 await db.execute("""
-                    INSERT OR IGNORE INTO user_xp (user_id, total_xp, rank_index, all_time_best_streak, total_rank_climb_sessions, updated_at)
+                    INSERT INTO user_xp (user_id, total_xp, rank_index, all_time_best_streak, total_rank_climb_sessions, updated_at)
                     VALUES (?, 0, 0, 0, 0, ?)
+                    ON CONFLICT(user_id) DO NOTHING
                 """, (user_id, now_iso))
                 await db.commit()
                 total_xp = 0
@@ -448,7 +449,7 @@ class RankClimbService:
                 ON CONFLICT(user_id) DO UPDATE SET
                     total_xp = excluded.total_xp,
                     rank_index = excluded.rank_index,
-                    all_time_best_streak = MAX(user_xp.all_time_best_streak, excluded.all_time_best_streak),
+                    all_time_best_streak = excluded.all_time_best_streak,
                     total_rank_climb_sessions = user_xp.total_rank_climb_sessions + ?,
                     last_session_date = excluded.last_session_date,
                     updated_at = excluded.updated_at

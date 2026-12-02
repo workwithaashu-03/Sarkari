@@ -146,10 +146,13 @@ Before writing each question, silently check it against every other question in 
 Ensure each question includes:
 - Unique question ID string (e.g. "q_{exam_id[:4]}_{topic_name[:4]}_1")
 - question_text (the full stem)
-- 4 options with id "A", "B", "C", "D" and their text
-- correct_option_id ("A", "B", "C", or "D")
-- detailed explanation
+- correct_answer_text (MUST be determined FIRST: the exact verbatim text of the single factually correct option)
+- 4 options with id "A", "B", "C", "D" and their text (one option MUST have text identical to correct_answer_text)
+- correct_option_id ("A", "B", "C", or "D" — MUST match the exact id of the option whose text equals correct_answer_text)
+- detailed explanation (MUST justify why correct_answer_text / correct_option_id is right and why the other options are wrong)
 - bloom_taxonomy_level ("recall", "comprehension", "application", or "analysis")
+
+CRITICAL CONSISTENCY CHECK: Before outputting each question, verify that options[correct_option_id].text == correct_answer_text AND that explanation agrees with that exact option. Never put a wrong letter in correct_option_id!
 
 Generate ONLY valid JSON matching this schema:
 {{
@@ -164,13 +167,14 @@ Generate ONLY valid JSON matching this schema:
       "marks": {marks_per_q},
       "negative_marks": {negative_marks},
       "question_text": "...",
+      "correct_answer_text": "Exact verbatim text of the correct option",
       "options": [
         {{"id": "A", "text": "..."}},
         {{"id": "B", "text": "..."}},
         {{"id": "C", "text": "..."}},
         {{"id": "D", "text": "..."}}
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "C",
       "explanation": "...",
       "bloom_taxonomy_level": "comprehension"
     }}

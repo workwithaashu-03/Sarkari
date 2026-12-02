@@ -114,11 +114,15 @@ const HistoryPage = {
                 </div>
                 <div style="display: flex; align-items: center; gap: var(--space-2);">
                   <span class="badge ${badgeClass}" style="font-size: 11px;">
-                    ${acc}%
+                    ${s.status === 'Pending' || s.status === 'In Progress' ? '⏳ Pending' : `${acc}%`}
                   </span>
-                  <button class="btn btn-sm btn-primary" onclick="Router.navigate('/review/${s.session_id}')" style="font-size: 11px; padding: 4px 10px; min-height: 32px;">
-                    🔍 Review
-                  </button>
+                  ${s.status === 'Pending' || s.status === 'In Progress'
+                    ? `<button class="btn btn-sm btn-accent" onclick="Router.navigate('/exam/${s.exam_id}/${s.mode === 'simulation' ? 'simulation' : 'practice'}/${s.session_id}')" style="font-size: 11px; padding: 4px 10px; min-height: 32px; font-weight: 700;">
+                        ▶ Resume
+                       </button>`
+                    : `<button class="btn btn-sm btn-primary" onclick="Router.navigate('/review/${s.session_id}')" style="font-size: 11px; padding: 4px 10px; min-height: 32px;">
+                        🔍 Review
+                       </button>`}
                 </div>
               </div>
             </div>
@@ -190,14 +194,18 @@ const HistoryPage = {
                     </span>
                   </td>
                   <td style="text-align: center;">
-                    <span class="badge" style="font-size: 10px; background: rgba(16, 185, 129, 0.1); color: #059669;">
-                      ${s.status}
+                    <span class="badge" style="font-size: 10px; ${s.status === 'Pending' || s.status === 'In Progress' ? 'background: rgba(245, 158, 11, 0.15); color: #b45309;' : 'background: rgba(16, 185, 129, 0.1); color: #059669;'}">
+                      ${s.status === 'Pending' || s.status === 'In Progress' ? '⏳ Pending' : s.status}
                     </span>
                   </td>
                   <td style="text-align: right;">
-                    <button class="btn btn-sm btn-secondary" onclick="Router.navigate('/review/${s.session_id}')" style="font-size: 11px; padding: 4px 10px;">
-                      🔍 Review Paper
-                    </button>
+                    ${s.status === 'Pending' || s.status === 'In Progress'
+                      ? `<button class="btn btn-sm btn-accent" onclick="Router.navigate('/exam/${s.exam_id}/${s.mode === 'simulation' ? 'simulation' : 'practice'}/${s.session_id}')" style="font-size: 11px; padding: 4px 10px; font-weight: 700;">
+                          ▶ Resume Test
+                         </button>`
+                      : `<button class="btn btn-sm btn-secondary" onclick="Router.navigate('/review/${s.session_id}')" style="font-size: 11px; padding: 4px 10px;">
+                          🔍 Review Paper
+                         </button>`}
                   </td>
                 </tr>
               `;

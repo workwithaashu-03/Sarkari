@@ -5,24 +5,31 @@ const SimulationExamPage = {
   state: null,
   timerInterval: null,
   sessionData: null,
+  _beforeUnloadHandler: null,
 
   async render(outlet, params) {
     const { examId, sessionId } = params;
     const stored = Storage.getSimSession();
+    let resumedMeta = null;
 
     if (stored?.fullSession?.session_id === sessionId) {
       this.sessionData = stored.fullSession;
     } else {
-      Utils.showLoading('Loading Exam', 'Fetching your question paper...');
+      Utils.showLoading('Loading Exam', 'Restoring your question paper and saved progress...');
       try {
-        this.sessionData = await API.getReport(sessionId);
-        if (this.sessionData?.status === 'submitted') {
+        const resumed = await API.resumeSimulation(sessionId);
+        if (resumed?.status === 'submitted') {
           Utils.hideLoading();
-          sessionStorage.setItem(`report_${sessionId}`, JSON.stringify(this.sessionData));
+          if (resumed.report) {
+            sessionStorage.setItem(`report_${sessionId}`, JSON.stringify(resumed.report));
+          }
           Router.navigate(`/exam/${examId}/simulation/report/${sessionId}`);
           return;
         }
+        this.sessionData = resumed;
+        resumedMeta = resumed;
       } catch {
+        Utils.hideLoading();
         throw new Error('Session not found. Please start a new exam from the setup page.');
       }
       Utils.hideLoading();
@@ -32,36 +39,72 @@ const SimulationExamPage = {
       throw new Error('No questions in session. Please start a new exam.');
     }
 
+    const timeLimitSec = this.sessionData.time_limit_seconds || stored?.timeLimitSeconds || 3600;
+    const initialRemaining = resumedMeta?.remaining_seconds != null
+      ? resumedMeta.remaining_seconds
+      : (stored?.remainingSeconds != null ? stored.remainingSeconds : timeLimitSec);
+
     this.state = {
       examId,
       sessionId,
       questions: this.sessionData.questions,
-      currentIndex: stored?.currentIndex || 0,
-      answers: stored?.answers || {},
-      marked: stored?.marked || {},
-      timeSpent: stored?.timeSpent || {},
+      currentIndex: resumedMeta?.current_index ?? stored?.currentIndex ?? 0,
+      answers: resumedMeta?.answers || stored?.answers || {},
+      marked: resumedMeta?.marked || stored?.marked || {},
+      timeSpent: resumedMeta?.time_spent || stored?.timeSpent || {},
       questionStartTime: Date.now(),
-      timeLimitSeconds: this.sessionData.time_limit_seconds || stored?.timeLimitSeconds || 3600,
+      timeLimitSeconds: timeLimitSec,
+      remainingSeconds: Math.max(1, initialRemaining),
       startedAt: stored?.startedAt || Date.now(),
       title: this.sessionData.title || 'Mock Exam',
       negativeMarking: this.sessionData.negative_marking || 0.33,
       submitting: false,
     };
 
-    Storage.saveSimSession({
-      ...stored,
-      sessionId,
-      examId,
-      fullSession: this.sessionData,
-      timeLimitSeconds: this.state.timeLimitSeconds,
-      startedAt: this.state.startedAt,
-    });
+    this.persistState();
 
     this.renderUI(outlet);
     this.startTimer();
     this.bindEvents(outlet);
+    this.registerExitGuards();
 
     return () => this.cleanup();
+  },
+
+  registerExitGuards() {
+    this._beforeUnloadHandler = (e) => {
+      if (this.state && !this.state.submitting) {
+        this.persistState();
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', this._beforeUnloadHandler);
+
+    Router.setLeaveGuard(async () => {
+      if (!this.state || this.state.submitting) return true;
+      const ok = await Utils.confirm(
+        'Pause & Leave Exam?',
+        'Your answers and remaining time are saved. You will NOT lose progress and can resume this test anytime from History or Dashboard.'
+      );
+      if (!ok) return false;
+      await this.pauseAndSave();
+      return true;
+    });
+  },
+
+  async pauseAndSave() {
+    if (!this.state) return;
+    this.persistState();
+    try {
+      await API.pauseSimulation({
+        session_id: this.state.sessionId,
+        remaining_seconds: this.state.remainingSeconds,
+        current_index: this.state.currentIndex,
+      });
+    } catch {
+      // Best-effort sync; localStorage still holds latest state
+    }
   },
 
   renderPaletteButtons() {
@@ -81,8 +124,7 @@ const SimulationExamPage = {
     const idx = this.state.currentIndex;
     const selected = this.state.answers[q.id];
     const isMarked = this.state.marked[q.id];
-    const elapsed = Math.floor((Date.now() - this.state.startedAt) / 1000);
-    const remaining = Math.max(0, this.state.timeLimitSeconds - elapsed);
+    const remaining = Math.max(0, this.state.remainingSeconds);
     const answeredCount = Object.keys(this.state.answers).length;
     const paletteHtml = this.renderPaletteButtons();
 
@@ -97,6 +139,9 @@ const SimulationExamPage = {
               </div>
 
               <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
+                <button class="btn btn-sm btn-secondary" id="btn-pause-exam" title="Save progress and resume later">
+                  ⏸️ Save &amp; Exit
+                </button>
                 <button class="btn btn-sm btn-secondary hide-on-desktop" id="mobile-palette-toggle-btn" style="font-weight: 700; border-color: var(--color-primary-light);">
                   📑 Palette (${answeredCount}/${total})
                 </button>
@@ -217,6 +262,17 @@ const SimulationExamPage = {
       }
     });
 
+    outlet.querySelector('#btn-pause-exam')?.addEventListener('click', async () => {
+      const ok = await Utils.confirm(
+        'Save & Exit Exam?',
+        'Your answers and remaining time are saved. You can resume this test anytime from History or Dashboard.'
+      );
+      if (!ok) return;
+      await this.pauseAndSave();
+      Router.clearLeaveGuard();
+      Utils.toast('Progress saved! You can resume this exam from History.', 'success');
+      Router.navigate('/history');
+    });
     outlet.querySelector('#btn-prev')?.addEventListener('click', () => this.goTo(this.state.currentIndex - 1));
     outlet.querySelector('#btn-next')?.addEventListener('click', () => this.goTo(this.state.currentIndex + 1));
     outlet.querySelector('#btn-mark')?.addEventListener('click', () => this.toggleMark());
@@ -271,6 +327,8 @@ const SimulationExamPage = {
       selected_option_id: optionId,
       time_spent_seconds: timeSpent,
       is_marked_for_review: !!this.state.marked[q.id],
+      remaining_seconds: this.state.remainingSeconds,
+      current_index: this.state.currentIndex,
     }).catch(() => Utils.toast('Failed to auto-save answer', 'warning'));
 
     const outlet = document.getElementById('app-outlet');
@@ -329,6 +387,7 @@ const SimulationExamPage = {
       timeSpent: this.state.timeSpent,
       startedAt: this.state.startedAt,
       timeLimitSeconds: this.state.timeLimitSeconds,
+      remainingSeconds: this.state.remainingSeconds,
       fullSession: this.sessionData,
     });
   },
@@ -336,10 +395,12 @@ const SimulationExamPage = {
   startTimer() {
     this.updateTimerDisplay();
     this.timerInterval = setInterval(() => {
-      const elapsed = Math.floor((Date.now() - this.state.startedAt) / 1000);
-      const remaining = this.state.timeLimitSeconds - elapsed;
+      this.state.remainingSeconds = Math.max(0, this.state.remainingSeconds - 1);
+      if (this.state.remainingSeconds % 5 === 0) {
+        this.persistState();
+      }
 
-      if (remaining <= 0) {
+      if (this.state.remainingSeconds <= 0) {
         this.cleanup();
         Utils.toast('Time is up! Auto-submitting your exam.', 'warning');
         this.submitExam(true);
@@ -350,8 +411,7 @@ const SimulationExamPage = {
   },
 
   updateTimerDisplay() {
-    const elapsed = Math.floor((Date.now() - this.state.startedAt) / 1000);
-    const remaining = Math.max(0, this.state.timeLimitSeconds - elapsed);
+    const remaining = Math.max(0, this.state.remainingSeconds);
     const timerEl = document.getElementById('timer-display');
     const timerText = document.getElementById('timer-text');
     if (!timerText) return;
@@ -384,6 +444,7 @@ const SimulationExamPage = {
       });
 
       Storage.clearSimSession();
+      Router.clearLeaveGuard();
       Utils.hideLoading();
       sessionStorage.setItem(`report_${this.state.sessionId}`, JSON.stringify(report));
       Router.navigate(`/exam/${this.state.examId}/simulation/report/${this.state.sessionId}`);
@@ -400,5 +461,10 @@ const SimulationExamPage = {
       clearInterval(this.timerInterval);
       this.timerInterval = null;
     }
+    if (this._beforeUnloadHandler) {
+      window.removeEventListener('beforeunload', this._beforeUnloadHandler);
+      this._beforeUnloadHandler = null;
+    }
+    Router.clearLeaveGuard();
   },
 };

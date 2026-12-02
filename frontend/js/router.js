@@ -4,6 +4,17 @@
 const Router = {
   routes: {},
   currentCleanup: null,
+  leaveGuard: null,
+  currentHash: window.location.hash || '#/',
+  _restoringHash: false,
+
+  setLeaveGuard(fn) {
+    this.leaveGuard = fn;
+  },
+
+  clearLeaveGuard() {
+    this.leaveGuard = null;
+  },
 
   register(path, handler) {
     this.routes[path] = handler;
@@ -66,6 +77,23 @@ const Router = {
   },
 
   async render() {
+    if (this._restoringHash) {
+      this._restoringHash = false;
+      return;
+    }
+
+    const nextHash = window.location.hash || '#/';
+    if (this.leaveGuard && nextHash !== this.currentHash) {
+      const allowLeave = await this.leaveGuard(nextHash);
+      if (!allowLeave) {
+        this._restoringHash = true;
+        window.location.hash = this.currentHash;
+        return;
+      }
+      this.leaveGuard = null;
+    }
+    this.currentHash = nextHash;
+
     const path = this.getPath();
 
     // Enforce candidate login on protected routes

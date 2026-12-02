@@ -152,6 +152,14 @@ class ExamSimulationService:
                 "is_marked_for_review": request.is_marked_for_review,
                 "saved_at": datetime.now(IST).isoformat()
             }
+            if request.remaining_seconds is not None or request.current_index is not None:
+                meta = current_answers.get("__meta__", {})
+                if request.remaining_seconds is not None:
+                    meta["remaining_seconds"] = max(0, int(request.remaining_seconds))
+                if request.current_index is not None:
+                    meta["current_index"] = max(0, int(request.current_index))
+                meta["updated_at"] = datetime.now(IST).isoformat()
+                current_answers["__meta__"] = meta
 
             await db.execute(
                 "UPDATE exam_sessions SET answers_json = ? WHERE session_id = ?",
@@ -160,6 +168,119 @@ class ExamSimulationService:
             await db.commit()
 
         return {"status": "saved", "question_id": request.question_id, "session_id": request.session_id}
+
+    @staticmethod
+    async def pause_session(session_id: str, remaining_seconds: int, current_index: int = 0) -> Dict[str, Any]:
+        """Persists remaining timer and current question index so an in-progress exam can be resumed safely."""
+        async with get_db_connection() as db:
+            cursor = await db.execute("SELECT status, answers_json FROM exam_sessions WHERE session_id = ?", (session_id,))
+            row = await cursor.fetchone()
+            if not row:
+                raise ValueError("Session not found.")
+            if row["status"] != "in_progress":
+                return {"status": row["status"], "session_id": session_id}
+
+            current_answers = json.loads(row["answers_json"]) if row["answers_json"] else {}
+            current_answers["__meta__"] = {
+                "remaining_seconds": max(30, int(remaining_seconds)),
+                "current_index": max(0, int(current_index)),
+                "paused_at": datetime.now(IST).isoformat(),
+            }
+            await db.execute(
+                "UPDATE exam_sessions SET answers_json = ? WHERE session_id = ?",
+                (json.dumps(current_answers, ensure_ascii=False), session_id)
+            )
+            await db.commit()
+
+        return {"status": "paused", "session_id": session_id, "remaining_seconds": max(30, int(remaining_seconds))}
+
+    @staticmethod
+    async def get_session_for_resume(session_id: str) -> Dict[str, Any]:
+        """Restores an in-progress simulation exam (or returns report if already submitted)."""
+        async with get_db_connection() as db:
+            cursor = await db.execute("""
+                SELECT session_id, user_id, exam_id, language, status, total_questions,
+                       total_marks, time_limit_seconds, started_at, questions_json,
+                       answers_json, score_summary_json
+                FROM exam_sessions WHERE session_id = ?
+            """, (session_id,))
+            row = await cursor.fetchone()
+            if not row:
+                raise ValueError("Session not found.")
+
+            if row["status"] == "submitted":
+                report = json.loads(row["score_summary_json"]) if row["score_summary_json"] else None
+                return {"status": "submitted", "session_id": session_id, "exam_id": row["exam_id"], "report": report}
+
+            bp = get_blueprint(row["exam_id"])
+            title = bp.title if bp else row["exam_id"].replace("_", " ").title()
+            neg_marking = bp.rules.negative_marking if bp else 0.33
+
+            raw_questions = json.loads(row["questions_json"])
+            questions = [MCQQuestion.model_validate(q) for q in raw_questions]
+            public_questions = [
+                PublicQuestion(
+                    id=q.id,
+                    exam_id=q.exam_id,
+                    subject=q.subject,
+                    topic=q.topic,
+                    difficulty=q.difficulty,
+                    language=q.language,
+                    marks=q.marks,
+                    negative_marks=q.negative_marks,
+                    question_text=q.question_text,
+                    options=q.options,
+                ).model_dump()
+                for q in questions
+            ]
+
+            raw_answers = json.loads(row["answers_json"]) if row["answers_json"] else {}
+            meta = raw_answers.get("__meta__", {})
+            answers_map: Dict[str, str] = {}
+            marked_map: Dict[str, bool] = {}
+            time_spent_map: Dict[str, int] = {}
+
+            for q_id, entry in raw_answers.items():
+                if q_id == "__meta__":
+                    continue
+                if isinstance(entry, dict):
+                    if entry.get("selected_option"):
+                        answers_map[q_id] = entry["selected_option"]
+                    if entry.get("is_marked_for_review"):
+                        marked_map[q_id] = True
+                    if entry.get("time_spent_seconds"):
+                        time_spent_map[q_id] = int(entry["time_spent_seconds"])
+                elif isinstance(entry, str):
+                    answers_map[q_id] = entry
+
+            time_limit_sec = int(row["time_limit_seconds"] or 3600)
+            if isinstance(meta, dict) and meta.get("remaining_seconds") is not None:
+                remaining_sec = max(30, min(time_limit_sec, int(meta["remaining_seconds"])))
+            else:
+                remaining_sec = time_limit_sec
+
+            current_index = 0
+            if isinstance(meta, dict) and meta.get("current_index") is not None:
+                current_index = max(0, min(len(public_questions) - 1, int(meta["current_index"]))) if public_questions else 0
+
+            return {
+                "status": "in_progress",
+                "session_id": row["session_id"],
+                "user_id": row["user_id"],
+                "exam_id": row["exam_id"],
+                "title": title,
+                "total_questions": len(public_questions),
+                "total_marks": float(row["total_marks"]),
+                "time_limit_seconds": time_limit_sec,
+                "remaining_seconds": remaining_sec,
+                "negative_marking": neg_marking,
+                "started_at": row["started_at"],
+                "current_index": current_index,
+                "answers": answers_map,
+                "marked": marked_map,
+                "time_spent": time_spent_map,
+                "questions": public_questions,
+            }
 
     @staticmethod
     async def submit_exam(request: ExamSubmitRequest) -> ExamReportCard:

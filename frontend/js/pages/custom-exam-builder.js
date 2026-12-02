@@ -96,16 +96,22 @@ const CustomExamBuilderPage = {
               <!-- 5. Question Count & Marks -->
               <div class="form-row">
                 <div class="form-group">
-                  <label class="form-label" for="custom-count">Number of Questions</label>
-                  <select class="form-select" id="custom-count">
-                    <option value="5">5 Questions (Quick Test)</option>
-                    <option value="10" selected>10 Questions</option>
-                    <option value="15">15 Questions</option>
-                    <option value="20">20 Questions</option>
-                    <option value="25">25 Questions</option>
-                    <option value="50">50 Questions (Deep Drill)</option>
-                    <option value="100">100 Questions (Full Paper)</option>
-                  </select>
+                  <label class="form-label" for="custom-count">Number of Questions (Any: 1 – 200) *</label>
+                  <input
+                    type="number"
+                    class="form-input"
+                    id="custom-count"
+                    min="1"
+                    max="200"
+                    step="1"
+                    value="10"
+                    placeholder="Enter any number (e.g. 7, 15, 35, 120)"
+                    required
+                  >
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;" id="count-quick-chips">
+                    ${[5, 10, 20, 25, 50, 100].map(n => `<button type="button" class="btn btn-sm btn-secondary count-chip-btn" data-count="${n}" style="padding: 2px 10px; font-size: 11px; min-height: 26px;">${n}</button>`).join('')}
+                  </div>
+                  <p class="form-hint">Type any custom number of questions (1–200) or tap a quick preset.</p>
                 </div>
 
                 <div class="form-group">
@@ -240,7 +246,8 @@ const CustomExamBuilderPage = {
     const sumDur = outlet.querySelector('#sum-dur');
 
     const updateSummary = () => {
-      const count = parseInt(countSelect.value, 10);
+      const parsedCount = parseInt(countSelect.value, 10);
+      const count = Number.isFinite(parsedCount) && parsedCount > 0 ? parsedCount : 0;
       const marksPerQ = parseFloat(marksSelect.value);
       const negMarks = parseFloat(negSelect.value);
       const lang = langSelect.options[langSelect.selectedIndex].text;
@@ -288,9 +295,21 @@ const CustomExamBuilderPage = {
       updateSummary();
     });
 
-    // Inputs change listeners
+    // Inputs change listeners (including live typing on dynamic question count)
     [countSelect, marksSelect, negSelect, langSelect, diffSelect, durationInput].forEach(el => {
       el.addEventListener('change', updateSummary);
+      el.addEventListener('input', updateSummary);
+    });
+
+    // Quick-select count chips
+    outlet.querySelectorAll('.count-chip-btn').forEach(chip => {
+      chip.addEventListener('click', () => {
+        countSelect.value = chip.dataset.count;
+        if (this.currentMode === 'simulation') {
+          durationInput.value = Math.max(5, Math.round(parseInt(chip.dataset.count, 10) * 0.9));
+        }
+        updateSummary();
+      });
     });
 
     // Presets
@@ -332,6 +351,11 @@ const CustomExamBuilderPage = {
       const subject = outlet.querySelector('#custom-subject').value.trim();
       const topicsText = outlet.querySelector('#custom-topics').value.trim();
       const count = parseInt(countSelect.value, 10);
+      if (!Number.isFinite(count) || count < 1 || count > 200) {
+        Utils.toast('Please enter a valid number of questions between 1 and 200.', 'warning');
+        btn.disabled = false;
+        return;
+      }
       const marksPerQ = parseFloat(marksSelect.value);
       const negMarks = parseFloat(negSelect.value);
       const duration = parseInt(durationInput.value, 10);

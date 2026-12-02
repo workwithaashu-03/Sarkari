@@ -100,6 +100,14 @@ const API = {
     return this.get(`/api/v1/exam/simulation/${sessionId}/report`);
   },
 
+  resumeSimulation(sessionId) {
+    return this.get(`/api/v1/exam/simulation/${sessionId}/resume`);
+  },
+
+  pauseSimulation(payload) {
+    return this.post('/api/v1/exam/simulation/pause', payload);
+  },
+
   /* ── Practice ── */
   startPractice(payload) {
     return this.post('/api/v1/exam/practice/start', payload);
@@ -111,6 +119,10 @@ const API = {
 
   endPractice(payload) {
     return this.post('/api/v1/exam/practice/end', payload);
+  },
+
+  resumePractice(sessionId) {
+    return this.get(`/api/v1/exam/practice/${sessionId}/resume`);
   },
 
   /* ── Custom Exam Builder ── */

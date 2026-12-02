@@ -186,12 +186,17 @@ const DashboardPage = {
                         </div>
                       </div>
                       <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
-                        <span class="badge ${s.accuracy_percentage >= 60 ? 'badge-success' : 'badge-warning'}" style="font-size: 11px;">
-                          ${s.score.toFixed(1)} / ${s.total_marks.toFixed(0)} (${s.accuracy_percentage}%)
-                        </span>
-                        <button class="btn btn-sm btn-secondary" onclick="Router.navigate('/review/${s.session_id}')" style="font-size: 11px; padding: 4px 10px;">
-                          🔍 Review
-                        </button>
+                        ${s.status === 'Pending' || s.status === 'In Progress'
+                          ? `<span class="badge badge-warning" style="font-size: 11px;">⏳ Pending</span>
+                             <button class="btn btn-sm btn-accent" onclick="Router.navigate('/exam/${s.exam_id}/${s.mode === 'simulation' ? 'simulation' : 'practice'}/${s.session_id}')" style="font-size: 11px; padding: 4px 10px; font-weight: 700;">
+                               ▶ Resume
+                             </button>`
+                          : `<span class="badge ${s.accuracy_percentage >= 60 ? 'badge-success' : 'badge-warning'}" style="font-size: 11px;">
+                               ${s.score.toFixed(1)} / ${s.total_marks.toFixed(0)} (${s.accuracy_percentage}%)
+                             </span>
+                             <button class="btn btn-sm btn-secondary" onclick="Router.navigate('/review/${s.session_id}')" style="font-size: 11px; padding: 4px 10px;">
+                               🔍 Review
+                             </button>`}
                       </div>
                     </div>
                   `).join('')}

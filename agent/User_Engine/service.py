@@ -543,7 +543,7 @@ class UserService:
                 score=sc,
                 total_marks=tot_m,
                 accuracy_percentage=acc,
-                status="Completed" if pr["status"] == "completed" else "In Progress",
+                status="Completed" if pr["status"] == "completed" else "Pending",
                 timestamp=pr["updated_at"] or pr["started_at"]
             ))
 
@@ -632,9 +632,9 @@ class UserService:
             cur_sim = await db.execute("""
                 SELECT session_id, user_id, exam_id, mode, language, status,
                        total_questions, total_marks, started_at, submitted_at,
-                       score_summary_json
+                       answers_json, score_summary_json
                 FROM exam_sessions 
-                WHERE user_id = ? AND status = 'submitted'
+                WHERE user_id = ?
                 ORDER BY started_at DESC
             """, (user_id,))
             exam_rows = await cur_sim.fetchall()
@@ -652,10 +652,27 @@ class UserService:
         history_list: List[RecentSessionSummary] = []
 
         for r in exam_rows:
-            score_data = json.loads(r["score_summary_json"]) if r["score_summary_json"] else {}
             bp = get_blueprint(r["exam_id"])
             title = bp.title if bp else r["exam_id"].replace("_", " ").title()
 
+            if r["status"] != "submitted":
+                raw_ans = json.loads(r["answers_json"]) if r["answers_json"] else {}
+                answered_cnt = sum(1 for k, v in raw_ans.items() if k != "__meta__" and (v.get("selected_option") if isinstance(v, dict) else v))
+                history_list.append(RecentSessionSummary(
+                    session_id=r["session_id"],
+                    exam_id=r["exam_id"],
+                    exam_title=title,
+                    mode="simulation",
+                    subject=f"Full Exam Paper ({answered_cnt}/{r['total_questions']} answered)",
+                    score=0.0,
+                    total_marks=float(r["total_marks"]),
+                    accuracy_percentage=0.0,
+                    status="Pending",
+                    timestamp=r["started_at"]
+                ))
+                continue
+
+            score_data = json.loads(r["score_summary_json"]) if r["score_summary_json"] else {}
             c_count = score_data.get("correct_count") if score_data.get("correct_count") is not None else score_data.get("correct_answers", 0)
             w_count = score_data.get("wrong_count") if score_data.get("wrong_count") is not None else score_data.get("wrong_answers", 0)
             att = c_count + w_count
@@ -698,7 +715,7 @@ class UserService:
                 score=sc,
                 total_marks=tot_m,
                 accuracy_percentage=acc,
-                status="Completed" if pr["status"] == "completed" else "In Progress",
+                status="Completed" if pr["status"] == "completed" else "Pending",
                 timestamp=pr["updated_at"] or pr["started_at"]
             ))
 
