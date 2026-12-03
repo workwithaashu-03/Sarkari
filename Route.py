@@ -1058,8 +1058,20 @@ if os.path.exists(frontend_dir):
     async def serve_root():
         index_path = os.path.join(frontend_dir, "index.html")
         if os.path.exists(index_path):
-            return FileResponse(index_path, media_type="text/html")
+            return FileResponse(
+                index_path,
+                media_type="text/html",
+                headers={"Cache-Control": "no-cache, no-store, must-revalidate", "Pragma": "no-cache", "Expires": "0"},
+            )
         raise HTTPException(status_code=404, detail="Frontend index.html not found")
+
+    @app.middleware("http")
+    async def add_static_no_cache_headers(request: Request, call_next):
+        response = await call_next(request)
+        path = request.url.path
+        if path == "/" or path.endswith((".html", ".js", ".css")):
+            response.headers["Cache-Control"] = "no-cache, must-revalidate"
+        return response
 
     # Fallback mount for other root assets (e.g. logo.svg)
     app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="frontend")
