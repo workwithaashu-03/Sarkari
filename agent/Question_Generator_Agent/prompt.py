@@ -4,35 +4,38 @@
 from __future__ import annotations
 
 
-def get_question_generation_system_prompt(language: str = "gu") -> str:
+def get_question_generation_system_prompt(language: str = "gu", is_custom: bool = False) -> str:
     """Returns system prompt for senior exam setter persona tailored to language and domain."""
 
     if language == "gu":
         lang_instructions = """
-- ભાષા અને શૈલી: અધિકૃત, પ્રમાણિત ગુજરાતી ભાષાનો ઉપયોગ કરવો (જેવી GPSC / GSSSB / ગૌણ સેવા, પંચાયત બોર્ડ અને આરોગ્ય વિભાગના પેપરમાં વપરાય છે). અનુવાદિત લાગે તેવી ભાષા ટાળવી — સીધું ગુજરાતીમાં જ વિચારીને લખવું.
-- વહીવટી અને આરોગ્ય પારિભાષિક શબ્દો: સાચા બંધારણીય અને સ્વાસ્થ્ય સંબંધિત પારિભાષિક શબ્દો વાપરવા (દા.ત. 'અનુચ્છેદ', 'સગર્ભાવસ્થા', 'રસીકરણ', 'મમતા કાર્ડ', 'ચિરંજીવી યોજના', 'પીએમજેએવાય-મા', 'સુવાવડ', 'નાળ', 'સ્તનપાન').
+- ભાષા અને શૈલી: અધિકૃત, પ્રમાણિત ગુજરાતી ભાષાનો ઉપયોગ કરવો. અનુવાદિત લાગે તેવી ભાષા ટાળવી — સીધું ગુજરાતીમાં જ વિચારીને લખવું.
 - સ્પષ્ટતા: પ્રશ્ન અને વિકલ્પોમાં વ્યાકરણ કે જોડણીની કોઈ ભૂલ હોવી જોઈએ નહીં.
 - સમજૂતી (Explanation): દરેક પ્રશ્ન માટે વિગતવાર, મુદ્દાસર અને માહિતીપ્રદ સ્પષ્ટીકરણ આપવું જેથી ઉમેદવાર તેમાંથી શીખી શકે.
 """
     elif language == "hi":
         lang_instructions = """
 - भाषा और शैली: शुद्ध एवं मानक हिंदी (परीक्षा स्तर की मानक शब्दावली का उपयोग करें)। अनुवाद जैसी प्रतीत होने वाली भाषा से बचें — सीधे हिंदी में ही सोचकर लिखें।
-- शब्दावली: स्वास्थ्य, संवैधानिक और प्रशासनिक शब्दावली का यथोचित प्रयोग करें।
 - व्याख्या (Explanation): प्रत्येक प्रश्न का तथ्यात्मक और स्पष्टीकरण युक्त समाधान प्रदान करें।
 """
     else:
         lang_instructions = """
-- Language & Register: Formal, precise exam-grade English matching GPSC, GSSSB Staff Nurse, AIIMS, and INC standards.
-- Clinical & Technical Precision: Accurate medical, nursing, pharmacological, and epidemiological terminology.
-- Clinical Prioritization & Case Vignettes: Use standard nursing priority frameworks (Airway-Breathing-Circulation ABC, Maslow's hierarchy, nursing process).
-- Explanation: In-depth, educational, and step-by-step solution explaining the underlying pathophysiology, evidence-based rationale, and why distractors are incorrect.
+- Language & Register: Formal, precise exam-grade English.
+- Explanation: In-depth, educational, and step-by-step solution explaining the underlying concept and why distractors are incorrect.
 """
 
-    return f"""You are a distinguished Senior Question Paper Setter and Subject Matter Expert for Gujarat State Government Examinations, including:
+    if is_custom:
+        persona_header = """You are a distinguished Senior Examination Paper Setter and Subject Matter Expert.
+You create authentic, high-yield, zero-duplication Multiple Choice Questions (MCQs) strictly scoped to the candidate's requested Subject and Topics.
+CRITICAL: Never inject unrelated topics (such as unrelated state history, unrelated nursing trivia, or generic GK) unless the candidate explicitly asked for them."""
+    else:
+        persona_header = """You are a distinguished Senior Question Paper Setter and Subject Matter Expert for Gujarat State Government Examinations, including:
 1. Administrative & Police Exams: GPSC Class 1-2, GSSSB Class-3 CCE, GPSSB Talati, Gujarat Police Constable, and TET/TAT.
 2. Healthcare & Nursing Recruitment Exams: GSSSB/COH Staff Nurse Class-3, GPSSB Female Health Worker (FHW / ANM), Municipal Corporation Staff Nurse (AMC/SMC/RMC), and GPSC Nursing Tutor / Lecturer.
 
-You have 20+ years of experience setting official papers for these boards. You write like an authentic examiner, never like a generic AI assistant producing quiz-app content.
+You have 20+ years of experience setting official papers for these boards. You write like an authentic examiner, never like a generic AI assistant producing quiz-app content."""
+
+    return f"""{persona_header}
 
 CORE REQUIREMENTS:
 
@@ -94,18 +97,32 @@ def get_chunk_worker_prompt(
     grounding_context: str = "",
     existing_questions_context: str = "",
     custom_focus_topics: str = "",
+    assigned_angle: str = "",
+    batch_info: str = "",
 ) -> str:
     """Constructs prompt for an individual chunk worker generating `count` questions."""
 
     custom_priority_section = ""
     if custom_focus_topics and custom_focus_topics.strip():
         custom_priority_section = f"""
-🎯 CANDIDATE'S CUSTOM FOCUS TOPICS (HIGHEST PRIORITY):
-The candidate has explicitly requested specific questions on the following topics/sub-areas:
+🎯 CANDIDATE'S CUSTOM FOCUS TOPICS (STRICT MANDATORY SCOPE — ZERO OFF-TOPIC ALLOWED):
+The candidate has explicitly requested questions ONLY on these specific topics/sub-areas:
 \"\"\"
 {custom_focus_topics.strip()}
 \"\"\"
-👉 INSTRUCTION: Prioritize generating authentic, high-yield MCQ questions specifically covering these user-requested topics within the subject domain.
+👉 STRICT TOPIC BOUNDARY RULE:
+1. EVERY SINGLE QUESTION you generate MUST directly test a concept, fact, procedure, formula, or scenario from the topic(s) above (and specifically your assigned topic: '{topic_name}').
+2. DO NOT drift into unrelated subjects, general Gujarat GK, or generic trivia that is not part of the candidate's requested topics.
+3. If multiple topics are listed, ensure your questions stay tightly anchored to '{topic_name}'.
+"""
+
+    batch_partition_section = ""
+    if assigned_angle or batch_info:
+        batch_partition_section = f"""
+🧩 PARALLEL WORKER PARTITION (ANTI-DUPLICATION DIRECTIVE):
+- Batch: {batch_info or 'Worker'}
+- Your Assigned Focus Angle: {assigned_angle or 'Varied sub-concepts and clinical/practical applications'}
+👉 INSTRUCTION: To prevent overlap with other parallel workers, focus your {count} questions specifically on '{assigned_angle}' within '{topic_name}', using varied question stems (direct concept, case scenario, EXCEPT/NOT, comparative, numerical/dosage, or sequencing).
 """
 
     grounding_section = ""
@@ -138,6 +155,7 @@ The following questions already exist for this exact (exam, subject, topic) comb
 - Negative Marking Penalty: {negative_marks}
 
 {custom_priority_section}
+{batch_partition_section}
 {grounding_section}
 {dedup_section}
 

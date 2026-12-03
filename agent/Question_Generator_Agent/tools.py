@@ -227,40 +227,54 @@ def validate_and_sanitize_question_dict(raw: Dict[str, Any], default_exam_id: st
         logger.error(f"Error sanitizing question dict: {e}")
         return None
 
-def deduplicate_questions(questions: List[MCQQuestion]) -> List[MCQQuestion]:
-    """Removes near-duplicate questions based on normalized text stems while preserving count."""
-    seen_stems = set()
+_DEDUP_STOPWORDS = {
+    "what", "which", "who", "whom", "whose", "when", "where", "why", "how",
+    "the", "is", "are", "was", "were", "be", "been", "being", "a", "an",
+    "in", "on", "at", "to", "for", "of", "by", "with", "from", "as", "into",
+    "and", "or", "not", "this", "that", "these", "those", "following",
+    "correct", "incorrect", "statement", "statements", "true", "false",
+    "કયો", "કઈ", "કયું", "શું", "કોણ", "ક્યાં", "ક્યારે", "કેમ", "કેવી",
+    "છે", "હતો", "હતી", "હતું", "અને", "અથવા", "માં", "ના", "ની", "નું", "ને",
+    "નીચેનામાંથી", "પૈકી", "મુજબ", "અનુસાર",
+}
+
+
+def _extract_content_tokens(text: str) -> set[str]:
+    cleaned = re.sub(r"[^\w\s]", " ", (text or "").lower())
+    return {t for t in cleaned.split() if len(t) > 1 and t not in _DEDUP_STOPWORDS}
+
+
+def deduplicate_questions(questions: List[MCQQuestion], similarity_threshold: float = 0.72) -> List[MCQQuestion]:
+    """
+    Removes exact and near-duplicate questions using normalized stem matching and
+    Jaccard token-overlap similarity. Never re-inserts duplicates.
+    """
+    seen_stems: set[str] = set()
+    accepted_token_sets: List[set[str]] = []
     unique_list: List[MCQQuestion] = []
-    duplicates: List[MCQQuestion] = []
 
     for q in questions:
         norm = re.sub(r"[^\w\s]", "", q.question_text.lower()).strip()
-        if norm in seen_stems:
-            duplicates.append(q)
-        else:
-            seen_stems.add(norm)
-            unique_list.append(q)
+        if not norm or norm in seen_stems:
+            continue
 
-    # If deduplication removed questions, make unique variations of the duplicates to satisfy the full count
-    if duplicates:
-        for idx, dup in enumerate(duplicates):
-            var_id = f"q_{dup.exam_id[:4]}_{uuid.uuid4().hex[:6]}"
-            unique_list.append(
-                MCQQuestion(
-                    id=var_id,
-                    exam_id=dup.exam_id,
-                    subject=dup.subject,
-                    topic=dup.topic,
-                    difficulty=dup.difficulty,
-                    language=dup.language,
-                    marks=dup.marks,
-                    negative_marks=dup.negative_marks,
-                    question_text=f"[{dup.subject} | Q.{len(unique_list)+1}] {dup.question_text}",
-                    options=dup.options,
-                    correct_option_id=dup.correct_option_id,
-                    explanation=dup.explanation,
-                    bloom_taxonomy_level=dup.bloom_taxonomy_level
-                )
-            )
+        tokens = _extract_content_tokens(q.question_text)
+        is_near_dup = False
+        if len(tokens) >= 4:
+            for prev_tokens in accepted_token_sets:
+                union_len = len(tokens | prev_tokens)
+                if union_len > 0:
+                    jaccard = len(tokens & prev_tokens) / union_len
+                    if jaccard >= similarity_threshold:
+                        is_near_dup = True
+                        break
+
+        if is_near_dup:
+            logger.info(f"[Deduplicator] Dropped near-duplicate question: {q.question_text[:80]}...")
+            continue
+
+        seen_stems.add(norm)
+        accepted_token_sets.append(tokens)
+        unique_list.append(q)
 
     return unique_list

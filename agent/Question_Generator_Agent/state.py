@@ -25,6 +25,8 @@ class ChunkTask(TypedDict):
     custom_topics: Optional[List[str]]
     custom_focus_text: Optional[str]
     grounding_notes: Optional[str]
+    assigned_angle: Optional[str]
+    total_chunks: Optional[int]
 
 class TopicWorkerOutput(TypedDict):
     """Result returned by a single topic worker."""

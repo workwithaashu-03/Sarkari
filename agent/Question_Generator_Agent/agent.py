@@ -4,11 +4,12 @@
 from __future__ import annotations
 
 import os
+import re
 import json
 import time
 import uuid
 import asyncio
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Send
@@ -55,22 +56,28 @@ from agent.Question_Generator_Agent.tools import (
 #  LLM INITIALIZATION (Dual Provider: Google Gemini API & GCP Vertex AI)
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-def get_llm(temperature: float = GEMINI_TEMPERATURE_GENERATOR) -> Optional[ChatGoogleGenerativeAI]:
+def get_llm(
+    temperature: float = GEMINI_TEMPERATURE_GENERATOR,
+    model_override: Optional[str] = None,
+    location_override: Optional[str] = None,
+) -> Optional[ChatGoogleGenerativeAI]:
     """
     Instantiates Google Generative AI / GCP Vertex AI chat model based on LLM_PROVIDER.
     Supports both Google AI Studio (API Key) and Google Cloud Vertex AI (Service Account ADC).
     """
     provider = (LLM_PROVIDER or "").lower()
+    target_model = model_override or os.getenv("GEMINI_MODEL", GEMINI_MODEL)
+    target_location = location_override or os.getenv("GEMINI_LOCATION", GEMINI_LOCATION)
 
     # 1. Vertex AI Mode (GCP Service Account / ADC)
     if provider == "vertexai" or os.getenv("GOOGLE_APPLICATION_CREDENTIALS") or os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "").lower() == "true":
         try:
             return ChatGoogleGenerativeAI(
-                model=GEMINI_MODEL,
+                model=target_model,
                 temperature=temperature,
                 max_retries=LLM_MAX_RETRIES,
-                timeout=60,
-                location=GEMINI_LOCATION,
+                timeout=90,
+                location=target_location,
                 project=GOOGLE_CLOUD_PROJECT,
             )
         except Exception as e:
@@ -80,15 +87,199 @@ def get_llm(temperature: float = GEMINI_TEMPERATURE_GENERATOR) -> Optional[ChatG
     api_key = os.getenv("GEMINI_API_KEY", GEMINI_API_KEY)
     if api_key:
         return ChatGoogleGenerativeAI(
-            model=GEMINI_MODEL,
+            model=target_model,
             google_api_key=api_key,
             temperature=temperature,
             max_retries=LLM_MAX_RETRIES,
-            timeout=60,
+            timeout=90,
         )
 
     logger.warning("Neither Vertex AI credentials nor GEMINI_API_KEY is configured. Fallback mode enabled.")
     return None
+
+
+_RESOLVED_VERTEX_TARGET: Optional[Tuple[Optional[str], Optional[str]]] = None
+
+
+def _extract_text_from_llm_content(content: Any) -> str:
+    """
+    Extracts plain JSON/text from LangChain AIMessage.content across Gemini 2.x (str)
+    and Gemini 3.x (list of content blocks such as [{'type': 'text', 'text': '...'}]).
+    """
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts: List[str] = []
+        for item in content:
+            if isinstance(item, str):
+                parts.append(item)
+            elif isinstance(item, dict):
+                btype = str(item.get("type", "")).lower()
+                if btype in ("", "text", "output_text") and isinstance(item.get("text"), str):
+                    parts.append(item["text"])
+        return "\n".join(parts).strip()
+    return str(content or "")
+
+
+def _parse_questions_json(content: Any) -> List[Dict[str, Any]]:
+    """
+    Parses raw LLM content (str or Gemini 3.x list of blocks) into a list of question dicts.
+    Automatically repairs common LLM JSON quirks (markdown fences, trailing commas)
+    before raising if completely unparseable.
+    """
+    raw_text = _extract_text_from_llm_content(content).strip()
+    if not raw_text:
+        return []
+    # Strip optional markdown code fences
+    if raw_text.startswith("```"):
+        lines = raw_text.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        raw_text = "\n".join(lines).strip()
+
+    try:
+        parsed = json.loads(raw_text)
+    except json.JSONDecodeError:
+        # Repair trailing commas before } or ] (common LLM JSON quirk)
+        repaired = re.sub(r",\s*([}\]])", r"\1", raw_text)
+        try:
+            parsed = json.loads(repaired)
+        except json.JSONDecodeError:
+            # Extract individual complete JSON question objects if array was truncated
+            objs: List[Dict[str, Any]] = []
+            decoder = json.JSONDecoder()
+            idx = repaired.find("{")
+            # If outer object starts with {"questions": [, jump inside array
+            q_arr_idx = repaired.find('"questions"')
+            if q_arr_idx != -1:
+                bracket_idx = repaired.find("[", q_arr_idx)
+                if bracket_idx != -1:
+                    idx = repaired.find("{", bracket_idx)
+            while idx != -1 and idx < len(repaired):
+                try:
+                    obj, end_idx = decoder.raw_decode(repaired, idx)
+                    if isinstance(obj, dict) and "question_text" in obj and "options" in obj:
+                        objs.append(obj)
+                    idx = repaired.find("{", end_idx)
+                except json.JSONDecodeError:
+                    idx = repaired.find("{", idx + 1)
+            if objs:
+                logger.warning(f"[JSONParser] Salvaged {len(objs)} complete question(s) from partially malformed JSON.")
+                return objs
+            raise
+
+    if isinstance(parsed, dict) and "questions" in parsed and isinstance(parsed["questions"], list):
+        return parsed["questions"]
+    if isinstance(parsed, list):
+        return parsed
+    return []
+
+
+async def _invoke_llm_json(
+    sys_prompt: str,
+    user_prompt: str,
+    node_name: str,
+    task_desc: str,
+    sid: str,
+    rid: str,
+) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    """
+    Invokes Gemini with structured JSON output. Handles Gemini 3.x list content blocks
+    and automatically retries Vertex global location / fallback model if needed.
+    """
+    global _RESOLVED_VERTEX_TARGET
+    attempts: List[Tuple[Optional[str], Optional[str]]] = []
+    if _RESOLVED_VERTEX_TARGET is not None:
+        attempts.append(_RESOLVED_VERTEX_TARGET)
+    attempts.append((None, None))
+
+    is_vertex = (LLM_PROVIDER or "").lower() == "vertexai" or os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "").lower() == "true"
+    if is_vertex:
+        if GEMINI_LOCATION != "global":
+            attempts.append((None, "global"))
+        if GEMINI_MODEL != "gemini-2.5-flash":
+            attempts.append(("gemini-2.5-flash", None))
+            if GEMINI_LOCATION != "global":
+                attempts.append(("gemini-2.5-flash", "global"))
+    elif GEMINI_MODEL != "gemini-2.5-flash":
+        attempts.append(("gemini-2.5-flash", None))
+
+    # Deduplicate attempt order while preserving sequence
+    seen_attempts: set[Tuple[Optional[str], Optional[str]]] = set()
+    ordered_attempts: List[Tuple[Optional[str], Optional[str]]] = []
+    for a in attempts:
+        if a not in seen_attempts:
+            seen_attempts.add(a)
+            ordered_attempts.append(a)
+
+    for attempt_idx, (m_ovr, loc_ovr) in enumerate(ordered_attempts):
+        llm = get_llm(model_override=m_ovr, location_override=loc_ovr)
+        if not llm:
+            break
+        used_model = m_ovr or GEMINI_MODEL
+        used_loc = loc_ovr or GEMINI_LOCATION
+        log_llm_call_start(
+            node_name=node_name,
+            model_name=used_model,
+            task_desc=f"{task_desc} (loc={used_loc})",
+            temperature=GEMINI_TEMPERATURE_GENERATOR,
+        )
+        start_time = time.perf_counter()
+        try:
+            structured_llm = llm.bind(response_format={"type": "json_object"})
+            response = await structured_llm.ainvoke([
+                SystemMessage(content=sys_prompt),
+                HumanMessage(content=user_prompt),
+            ])
+            duration = time.perf_counter() - start_time
+            full_prompt = f"{sys_prompt}\n{user_prompt}"
+            resp_content = getattr(response, "content", "")
+            resp_text = _extract_text_from_llm_content(resp_content)
+            token_usage = extract_token_counts(response, prompt_text=full_prompt, completion_text=resp_text)
+            token_usage["model_used"] = used_model
+            token_usage["location_used"] = used_loc
+
+            await record_token_usage(
+                node_name=node_name,
+                model_name=used_model,
+                prompt_tokens=token_usage["prompt_tokens"],
+                completion_tokens=token_usage["completion_tokens"],
+                session_id=sid,
+                request_id=rid,
+            )
+            log_llm_call_end(
+                node_name=node_name,
+                model_name=used_model,
+                prompt_tokens=token_usage["prompt_tokens"],
+                completion_tokens=token_usage["completion_tokens"],
+                duration_sec=duration,
+                status="SUCCESS",
+            )
+
+            parsed_questions = _parse_questions_json(resp_content)
+            if parsed_questions:
+                _RESOLVED_VERTEX_TARGET = (m_ovr, loc_ovr)
+                return parsed_questions, token_usage
+            logger.warning(f"[{node_name}] Parsed 0 questions from response content type={type(resp_content).__name__}.")
+            return [], token_usage
+        except Exception as e:
+            duration = time.perf_counter() - start_time
+            log_llm_call_end(
+                node_name=node_name,
+                model_name=used_model,
+                prompt_tokens=0,
+                completion_tokens=0,
+                duration_sec=duration,
+                status="FAILED",
+                error_msg=str(e),
+            )
+            logger.error(f"[{node_name}] Attempt #{attempt_idx + 1} ({used_model}, loc={used_loc}) failed: {e}")
+            if "not allowed by policy" in str(e).lower():
+                break
+
+    return [], {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 #  NODE 1: PLANNER & FAN-OUT DISPATCHER
@@ -104,7 +295,8 @@ def planner_node(state: OverallGeneratorState) -> Dict[str, Any]:
     language = state.get("language", "gu")
     difficulty = state.get("difficulty", "medium")
     total_q = state.get("total_questions")
-    chunk_size = state.get("chunk_size", 5)
+    is_custom_flow = exam_id.startswith("custom_") or bool(state.get("custom_topics") or state.get("custom_topics_text"))
+    chunk_size = 15 if is_custom_flow else state.get("chunk_size", 5)
     subject_overrides = state.get("subject_overrides")
     custom_topics = state.get("custom_topics") or []
     custom_topics_text = state.get("custom_topics_text") or ""
@@ -126,6 +318,16 @@ def planner_node(state: OverallGeneratorState) -> Dict[str, Any]:
     )
     req_id = state.get("request_id") or f"gen_{uuid.uuid4().hex[:8]}"
     focus_str = ", ".join(custom_topics) if custom_topics else custom_topics_text
+    total_chunks = len(chunk_tasks)
+
+    worker_angles = [
+        "Core definitions, mechanisms, and foundational principles",
+        "Clinical/practical application scenarios and case vignettes",
+        "Diagnostic criteria, normal values, formulas, and calculations",
+        "Management protocols, drug/procedure guidelines, and priority actions",
+        "Contraindications, exceptions (EXCEPT/NOT), and differential comparisons",
+        "Complications, emergency interventions, and advanced analysis",
+    ]
 
     for idx, t in enumerate(chunk_tasks):
         t["request_id"] = req_id
@@ -133,19 +335,108 @@ def planner_node(state: OverallGeneratorState) -> Dict[str, Any]:
         t["custom_topics"] = custom_topics
         t["custom_focus_text"] = focus_str
         t["grounding_notes"] = grounding_notes
-        if custom_topics and idx < len(custom_topics):
-            # Prioritize custom topic name directly in the task
-            t["topic_name"] = f"{custom_topics[idx % len(custom_topics)]} ({t['topic_name']})"
+        t["assigned_angle"] = worker_angles[idx % len(worker_angles)]
+        t["total_chunks"] = total_chunks
+        if custom_topics:
+            # Cycle custom topics across ALL chunks so every worker stays strictly on-topic
+            assigned_topic = custom_topics[idx % len(custom_topics)]
+            if assigned_topic.lower() not in t["topic_name"].lower():
+                t["topic_name"] = assigned_topic
 
     return {"chunk_tasks": chunk_tasks}
 
-def continue_to_chunk_workers(state: OverallGeneratorState) -> List[Send]:
+def continue_to_chunk_workers(state: OverallGeneratorState):
     """
-    LangGraph dynamic edge: fans out execution to parallel Topic Workers via Send API.
+    LangGraph dynamic edge:
+    - Custom tests / custom topics: route to sequential context-carrying worker so Batch N sees all prior stems.
+    - Official exams: fan out in parallel via Send API.
     """
     tasks = state.get("chunk_tasks", [])
+    exam_id = state.get("exam_id", "")
+    is_custom_flow = exam_id.startswith("custom_") or bool(state.get("custom_topics") or state.get("custom_topics_text"))
+    if is_custom_flow:
+        logger.info(f"[Planner] Routing {len(tasks)} custom batch(es) through sequential context-carrying generator.")
+        return "custom_sequential_worker_node"
     logger.info(f"[Fan-Out] Dispatching {len(tasks)} parallel topic workers.")
     return [Send("topic_worker_node", task) for task in tasks]
+
+
+async def custom_sequential_worker_node(state: OverallGeneratorState) -> Dict[str, List[TopicWorkerOutput]]:
+    """
+    Processes custom exam batches sequentially, passing ALL previously generated question stems
+    into `existing_questions_context` of each subsequent batch to eliminate duplicates.
+    """
+    tasks = state.get("chunk_tasks", [])
+    outputs: List[TopicWorkerOutput] = []
+    seen_stems: List[str] = []
+
+    for task in tasks:
+        chunk_idx = task["chunk_index"]
+        exam_id = task["exam_id"]
+        subject_name = task["subject_name"]
+        topic_name = task["topic_name"]
+        count = task["count"]
+        custom_focus = task.get("custom_focus_text") or ""
+        grounding_notes = task.get("grounding_notes") or ""
+        assigned_angle = task.get("assigned_angle") or ""
+        total_chunks = task.get("total_chunks") or len(tasks)
+        batch_info = f"Batch {chunk_idx + 1} of {total_chunks}"
+
+        existing_ctx = "\n".join(f"- {s}" for s in seen_stems)
+        sys_prompt = get_question_generation_system_prompt(language=task["language"], is_custom=True)
+        user_prompt = get_chunk_worker_prompt(
+            exam_id=exam_id,
+            subject_name=subject_name,
+            topic_name=topic_name,
+            count=count,
+            difficulty=task["difficulty"],
+            marks_per_q=task["marks_per_q"],
+            negative_marks=task["negative_marks"],
+            language=task["language"],
+            grounding_context=grounding_notes,
+            existing_questions_context=existing_ctx,
+            custom_focus_topics=custom_focus,
+            assigned_angle=assigned_angle,
+            batch_info=batch_info,
+        )
+
+        sid = task.get("session_id") or task.get("request_id") or f"chunk_{chunk_idx}"
+        rid = task.get("request_id") or sid
+        generated_raw_questions, token_usage = await _invoke_llm_json(
+            sys_prompt=sys_prompt,
+            user_prompt=user_prompt,
+            node_name=f"custom_worker_{chunk_idx}",
+            task_desc=f"Generate {count} custom Qs for {subject_name} -> {topic_name}",
+            sid=sid,
+            rid=rid,
+        )
+
+        if not generated_raw_questions:
+            logger.warning(f"[CustomWorker #{chunk_idx}] LLM unavailable/failed; falling back to domain generator.")
+            generated_raw_questions = _generate_fallback_questions(task)
+
+        valid_questions = []
+        for q_dict in generated_raw_questions:
+            sanitized = validate_and_sanitize_question_dict(
+                q_dict,
+                default_exam_id=exam_id,
+                default_subject=subject_name,
+                default_topic=topic_name,
+            )
+            if sanitized:
+                valid_questions.append(sanitized.model_dump())
+                seen_stems.append(sanitized.question_text)
+
+        outputs.append({
+            "chunk_index": chunk_idx,
+            "subject": subject_name,
+            "topic": topic_name,
+            "questions": valid_questions,
+            "tokens": token_usage,
+            "error": None,
+        })
+
+    return {"worker_outputs": outputs}
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 #  NODE 2: PARALLEL TOPIC WORKER
@@ -168,20 +459,28 @@ async def topic_worker_node(task: ChunkTask) -> Dict[str, List[TopicWorkerOutput
     neg_marks = task["negative_marks"]
     custom_focus = task.get("custom_focus_text") or ""
     grounding_notes = task.get("grounding_notes") or ""
+    assigned_angle = task.get("assigned_angle") or ""
+    total_chunks = task.get("total_chunks") or 1
+    batch_info = f"Batch {chunk_idx + 1} of {total_chunks}"
 
     logger.info(f"[Worker #{chunk_idx}] Generating {count} Qs for {subject_name} -> {topic_name} (Custom Focus: '{custom_focus}')")
 
-    # 1. Retrieve RAG grounding
-    grounding = await retrieve_grounding_context(
-        exam_id=exam_id,
-        subject=subject_name,
-        topic=topic_name,
-        language=language,
-        top_k=2
-    )
+    # 1. Retrieve RAG grounding ONLY for official exams (skip for 100% custom tests to avoid off-topic corpus pollution)
+    is_custom_exam = exam_id.startswith("custom_")
+    grounding = ""
+    if not is_custom_exam:
+        grounding = await retrieve_grounding_context(
+            exam_id=exam_id,
+            subject=subject_name,
+            topic=topic_name,
+            language=language,
+            top_k=2
+        )
 
     if grounding_notes:
-        grounding = f"=== CANDIDATE SOURCE REFERENCE NOTES ===\n{grounding_notes}\n\n=== GENERAL KNOWLEDGE ===\n{grounding}".strip()
+        grounding = f"=== CANDIDATE SOURCE REFERENCE NOTES ===\n{grounding_notes}" + (
+            f"\n\n=== GENERAL KNOWLEDGE ===\n{grounding}" if grounding else ""
+        )
 
     # 2. Build prompts
     sys_prompt = get_question_generation_system_prompt(language=language)
@@ -195,75 +494,21 @@ async def topic_worker_node(task: ChunkTask) -> Dict[str, List[TopicWorkerOutput
         negative_marks=neg_marks,
         language=language,
         grounding_context=grounding,
-        custom_focus_topics=custom_focus
+        custom_focus_topics=custom_focus,
+        assigned_angle=assigned_angle,
+        batch_info=batch_info,
     )
 
-    llm = get_llm()
-    generated_raw_questions: List[Dict[str, Any]] = []
-    token_usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
-
-    if llm:
-        log_llm_call_start(
-            node_name=f"topic_worker_{chunk_idx}",
-            model_name=GEMINI_MODEL,
-            task_desc=f"Generate {task['count']} Qs for {subject_name} -> {topic_name}",
-            temperature=GEMINI_TEMPERATURE_GENERATOR
-        )
-        start_time = time.perf_counter()
-        try:
-            # Request JSON structured output
-            structured_llm = llm.bind(response_format={"type": "json_object"})
-            response = await structured_llm.ainvoke([
-                SystemMessage(content=sys_prompt),
-                HumanMessage(content=user_prompt)
-            ])
-            duration = time.perf_counter() - start_time
-            full_prompt = f"{sys_prompt}\n{user_prompt}"
-            resp_content = getattr(response, "content", "")
-            token_usage = extract_token_counts(response, prompt_text=full_prompt, completion_text=resp_content)
-            
-            sid = task.get("session_id") or task.get("request_id") or f"chunk_{chunk_idx}"
-            rid = task.get("request_id") or sid
-
-            await record_token_usage(
-                node_name=f"topic_worker_{chunk_idx}",
-                model_name=GEMINI_MODEL,
-                prompt_tokens=token_usage["prompt_tokens"],
-                completion_tokens=token_usage["completion_tokens"],
-                session_id=sid,
-                request_id=rid
-            )
-
-            log_llm_call_end(
-                node_name=f"topic_worker_{chunk_idx}",
-                model_name=GEMINI_MODEL,
-                prompt_tokens=token_usage["prompt_tokens"],
-                completion_tokens=token_usage["completion_tokens"],
-                duration_sec=duration,
-                status="SUCCESS"
-            )
-
-            # Parse JSON content
-            content_str = response.content
-            if isinstance(content_str, str):
-                parsed = json.loads(content_str)
-                if isinstance(parsed, dict) and "questions" in parsed:
-                    generated_raw_questions = parsed["questions"]
-                elif isinstance(parsed, list):
-                    generated_raw_questions = parsed
-        except Exception as e:
-            duration = time.perf_counter() - start_time
-            log_llm_call_end(
-                node_name=f"topic_worker_{chunk_idx}",
-                model_name=GEMINI_MODEL,
-                prompt_tokens=0,
-                completion_tokens=0,
-                duration_sec=duration,
-                status="FAILED",
-                error_msg=str(e)
-            )
-            logger.error(f"[Worker #{chunk_idx}] LLM invocation failed: {e}. Falling back to domain generator.")
-            generated_raw_questions = []
+    sid = task.get("session_id") or task.get("request_id") or f"chunk_{chunk_idx}"
+    rid = task.get("request_id") or sid
+    generated_raw_questions, token_usage = await _invoke_llm_json(
+        sys_prompt=sys_prompt,
+        user_prompt=user_prompt,
+        node_name=f"topic_worker_{chunk_idx}",
+        task_desc=f"Generate {task['count']} Qs for {subject_name} -> {topic_name}",
+        sid=sid,
+        rid=rid,
+    )
 
     # If LLM unavailable or failed, fallback to synthetic domain generator
     if not generated_raw_questions:
@@ -331,25 +576,78 @@ async def reducer_node(state: OverallGeneratorState) -> Dict[str, Any]:
             except Exception as e:
                 logger.error(f"[Reducer] Failed to parse question into model: {e}")
 
-    # Deduplicate questions
+    # Deduplicate questions (strictly removes exact & near-duplicates without re-inserting them)
     final_questions = deduplicate_questions(all_raw_questions)
-    logger.info(f"[Reducer] Total questions assembled: {len(final_questions)} (from {len(all_raw_questions)} raw).")
+    logger.info(f"[Reducer] Total unique questions assembled: {len(final_questions)} (from {len(all_raw_questions)} raw).")
 
-    # Persist into question bank
+    # Top-up pass if deduplication removed items and LLM is available
+    expected_total = state.get("total_questions") or sum(t.get("count", 0) for t in state.get("chunk_tasks", []))
+    deficit = max(0, expected_total - len(final_questions))
+    if deficit > 0 and state.get("chunk_tasks"):
+        sample_task = state["chunk_tasks"][0]
+        is_custom_flow = sample_task["exam_id"].startswith("custom_") or bool(sample_task.get("custom_focus_text"))
+        existing_stems = "\n".join(f"- {q.question_text}" for q in final_questions)
+        topup_prompt = get_chunk_worker_prompt(
+            exam_id=sample_task["exam_id"],
+            subject_name=sample_task["subject_name"],
+            topic_name=sample_task["topic_name"],
+            count=min(deficit, 15),
+            difficulty=sample_task["difficulty"],
+            marks_per_q=sample_task["marks_per_q"],
+            negative_marks=sample_task["negative_marks"],
+            language=sample_task["language"],
+            grounding_context=sample_task.get("grounding_notes") or "",
+            existing_questions_context=existing_stems,
+            custom_focus_topics=sample_task.get("custom_focus_text") or "",
+            assigned_angle="Fresh, non-overlapping sub-concepts and advanced scenarios",
+            batch_info="Top-up Replacement Batch",
+        )
+        sys_prompt = get_question_generation_system_prompt(language=sample_task["language"], is_custom=is_custom_flow)
+        sid = state.get("request_id") or sample_task.get("session_id") or "topup"
+        raw_topup, topup_tokens = await _invoke_llm_json(
+            sys_prompt=sys_prompt,
+            user_prompt=topup_prompt,
+            node_name="reducer_topup",
+            task_desc=f"Generate {min(deficit, 15)} replacement unique Qs",
+            sid=sid,
+            rid=sid,
+        )
+        total_prompt_tokens += topup_tokens.get("prompt_tokens", 0)
+        total_completion_tokens += topup_tokens.get("completion_tokens", 0)
+        for q_dict in raw_topup:
+            sanitized = validate_and_sanitize_question_dict(
+                q_dict,
+                default_exam_id=sample_task["exam_id"],
+                default_subject=sample_task["subject_name"],
+                default_topic=sample_task["topic_name"],
+            )
+            if sanitized:
+                all_raw_questions.append(sanitized)
+        final_questions = deduplicate_questions(all_raw_questions)[:expected_total]
+        logger.info(f"[Reducer] After top-up: {len(final_questions)}/{expected_total} unique questions.")
+
+    # Persist into question bank (SQLite + PostgreSQL compatible)
     try:
+        from datetime import datetime, timezone
+        now_iso = datetime.now(timezone.utc).isoformat()
         async with get_db_connection() as db:
             for q in final_questions:
                 await db.execute("""
-                    INSERT OR REPLACE INTO question_bank (
+                    INSERT INTO question_bank (
                         id, exam_id, subject, topic, difficulty, language,
                         marks, negative_marks, question_text, options_json,
                         correct_option_id, explanation, bloom_taxonomy_level, created_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(id) DO UPDATE SET
+                        question_text = excluded.question_text,
+                        options_json = excluded.options_json,
+                        correct_option_id = excluded.correct_option_id,
+                        explanation = excluded.explanation
                 """, (
                     q.id, q.exam_id, q.subject, q.topic, q.difficulty, q.language,
                     q.marks, q.negative_marks, q.question_text,
                     json.dumps([opt.model_dump() for opt in q.options], ensure_ascii=False),
-                    q.correct_option_id, q.explanation, q.bloom_taxonomy_level
+                    q.correct_option_id, q.explanation, q.bloom_taxonomy_level, now_iso
                 ))
             await db.commit()
     except Exception as e:
@@ -605,7 +903,7 @@ def _generate_fallback_questions(task: ChunkTask) -> List[Dict[str, Any]]:
 
     if any(k in sub_lower or k in top_lower for k in ["obstetric", "gynaec", "pediatric", "midwifery", "maternal", "child", "nicu", "eclampsia", "labor"]):
         selected_pool = OBSTETRICS_PEDIATRICS_POOL
-    elif any(k in sub_lower or k in top_lower for k in ["medical", "surgical", "critical", "icu", "burn", "cpr", "wound", "triage", "fundament", "bmwm"]):
+    elif any(k in sub_lower or k in top_lower for k in ["medical", "surgical", "critical", "icu", "burn", "cpr", "wound", "triage", "fundamentals of nursing", "bmwm"]):
         selected_pool = CLINICAL_MEDSURG_POOL
     elif any(k in sub_lower or k in top_lower for k in ["scheme", "pmjay", "uip", "immuniz", "vaccin", "community", "fhw", "health", "mamta", "techo"]):
         selected_pool = COMMUNITY_HEALTH_GUJARAT_POOL
@@ -659,12 +957,18 @@ def build_question_generator_graph():
     # Add Nodes
     builder.add_node("planner_node", planner_node)
     builder.add_node("topic_worker_node", topic_worker_node)
+    builder.add_node("custom_sequential_worker_node", custom_sequential_worker_node)
     builder.add_node("reducer_node", reducer_node)
 
     # Add Edges
     builder.add_edge(START, "planner_node")
-    builder.add_conditional_edges("planner_node", continue_to_chunk_workers, ["topic_worker_node"])
+    builder.add_conditional_edges(
+        "planner_node",
+        continue_to_chunk_workers,
+        ["topic_worker_node", "custom_sequential_worker_node"],
+    )
     builder.add_edge("topic_worker_node", "reducer_node")
+    builder.add_edge("custom_sequential_worker_node", "reducer_node")
     builder.add_edge("reducer_node", END)
 
     # Compile with memory checkpointer
